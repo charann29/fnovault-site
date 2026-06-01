@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-30';
+
+// Glossary of F&O tax terms with DefinedTerm + DefinedTermSet schema.
+// Engineered to win definition-style queries ("what is f&o turnover",
+// "what is section 44ab", etc.) and to feed AI Overview answer panels.
+// Each term names its source section under both the 1961 Act and the
+// 2025 Act where applicable, with the AY cut-over.
+const terms = [
+  {
+    id: 'fno-turnover',
+    name: 'F&O turnover',
+    short: 'Favourable and unfavourable F&O trade differences plus option-sale premium under ICAI GN 2025, with anti-double-counting where premium is already included in the transaction result. Used to test Section 44AB / Section 63 audit applicability.',
+    long: 'F&O turnover for income-tax purposes is not full contract value. For AY 2026-27 onward, the ICAI GN 2025 method includes favourable and unfavourable differences and option-sale premium, but the premium should not be counted twice where the broker P&L already includes it in the trade result.',
+    source: 'ICAI Guidance Note on Tax Audit (Revised 2025), with 2022 guidance relevant for prior assessment years.',
+    link: '/articles/how-is-fo-turnover-calculated-for-income-tax-ay-2026-27-guide/',
+  },
+  {
+    id: 'section-43-5',
+    name: 'Section 43(5) — speculative transaction',
+    short: 'The 1961 Act definition of "speculative transaction". The proviso (d) carves F&O on a recognised stock exchange out of speculative treatment, making it non-speculative business income. Successor: Sections 2(31) and 2(33) of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 43(5)(d); Income-tax Act 2025, Sections 2(31) and 2(33).',
+    link: '/articles/fo-trading-losses-the-ultimate-guide-to-set-off-and-carry-forward-ay-2026-27/',
+  },
+  {
+    id: 'section-44ab',
+    name: 'Section 44AB — tax audit',
+    short: 'Statutory tax audit requirement for businesses. Default turnover threshold ₹1 crore; raised to ₹10 crore where aggregate cash receipts and payments are each ≤ 5%. Successor: Section 63 of the Income-tax Act 2025 from AY 2026-27, with identical thresholds.',
+    source: 'Income-tax Act 1961, Section 44AB; Income-tax Act 2025, Section 63.',
+    link: '/articles/fo-tax-audit-limit-2026-is-the-turnover-threshold-1-crore-or-10-crore/',
+  },
+  {
+    id: 'section-44ad',
+    name: 'Section 44AD — presumptive taxation',
+    short: 'Presumptive taxation scheme for eligible resident individuals, HUFs and firms (excluding LLPs) with turnover up to ₹2 crore (₹3 crore where cash receipts ≤ 5%). Declared profit must be at least 6% of digital turnover or 8% of cash turnover. Successor: Section 58 of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 44AD; Income-tax Act 2025, Section 58.',
+    link: '/articles/fo-presumptive-taxation-section-44ad-the-definitive-2026-guide/',
+  },
+  {
+    id: 'section-44ad-4',
+    name: 'Section 44AD(4) — 5-year lock-in',
+    short: 'If a taxpayer opts into Section 44AD and later opts out (declares profit below the deemed rate), Section 44AD cannot be re-elected for the next five AYs. If total income in the opt-out year exceeds the basic exemption, books must be maintained under Section 44AA and audited under Section 44AB(e).',
+    source: 'Income-tax Act 1961, Section 44AD(4) and 44AD(5).',
+    link: '/articles/section-44ad-what-if-my-actual-profit-is-higher-than-6-or-8/',
+  },
+  {
+    id: 'section-271b',
+    name: 'Section 271B — audit-failure penalty (1961 Act)',
+    short: 'Penalty for failure to get accounts audited under Section 44AB: 0.5% of turnover or ₹1,50,000, whichever is lower. Section 273B reasonable-cause defence available. Replaced from AY 2026-27 by Section 428(c) of the 2025 Act, which is structured as a fee, not a penalty.',
+    source: 'Income-tax Act 1961, Section 271B; Section 273B.',
+    link: '/articles/what-is-a-tax-audit-the-ultimate-beginners-guide-ay-2026-27/',
+  },
+  {
+    id: 'section-428c',
+    name: 'Section 428(c) — audit-failure fee (2025 Act)',
+    short: 'Fee (not penalty) for failure to get accounts audited under Section 63 of the Income-tax Act 2025: ₹75,000 if delay does not exceed one month, ₹1,50,000 thereafter. No Section 273B-equivalent reasonable-cause defence. Applies from AY 2026-27.',
+    source: 'Income-tax Act 2025, Section 428(c), as substituted by the Finance Act 2026 w.e.f. 1 April 2026.',
+    link: '/articles/what-is-actually-mentioned-in-an-fo-tax-audit-report-a-clause-by-clause-guide-20/',
+  },
+  {
+    id: 'itr-3',
+    name: 'ITR-3',
+    short: 'Income-tax return form for individuals and HUFs having income from business or profession. The correct form for F&O traders because F&O income is treated as non-speculative business income. ITR-4 (Sugam) is not suitable for most F&O traders because it cannot carry forward business losses.',
+    source: 'Rule 12 of the Income-tax Rules 1962; e-Filing portal AY 2025-26 / AY 2026-27 utilities.',
+    link: '/articles/filing-itr-3-for-fo-traders-the-ultimate-2026-step-by-step-guide/',
+  },
+  {
+    id: 'speculative-business',
+    name: 'Speculative business',
+    short: 'A business in which a contract for the purchase or sale of any commodity is periodically or ultimately settled otherwise than by actual delivery. Intraday equity trading is speculative business. F&O on a recognised stock exchange is carved out and is non-speculative under Section 43(5)(d) of the 1961 Act / Section 2(33) of the 2025 Act.',
+    source: 'Income-tax Act 1961, Section 43(5); Income-tax Act 2025, Section 2(31) and Section 2(33).',
+    link: '/articles/fo-tax-audit-rules-2026-when-to-audit-speculative-non-speculative-losses/',
+  },
+  {
+    id: 'section-73',
+    name: 'Section 73 — speculative loss',
+    short: 'Speculative business losses (e.g. intraday equity loss) can be set off only against speculative business income and carried forward for only 4 assessment years. Successor: Section 113 of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 73; Income-tax Act 2025, Section 113.',
+    link: '/articles/fo-loss-set-off-and-carry-forward-rules-the-definitive-2026-guide/',
+  },
+  {
+    id: 'section-72',
+    name: 'Section 72 — non-speculative business loss carry-forward',
+    short: 'Non-speculative business losses (including F&O loss) can be carried forward for 8 assessment years and set off against any business income in those years. Successor: Section 112 of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 72; Income-tax Act 2025, Section 112.',
+    link: '/articles/fo-loss-set-off-carry-forward-rules-2026-guide/',
+  },
+  {
+    id: 'section-71-2a',
+    name: 'Section 71(2A) — salary set-off bar',
+    short: 'Business losses (including F&O loss) cannot be set off against salary income. Applies to both speculative and non-speculative business losses. Successor: Section 110 of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 71(2A); Income-tax Act 2025, Section 110.',
+    link: '/articles/can-you-set-off-fo-losses-against-salary-income-2026-guide/',
+  },
+  {
+    id: 'section-80',
+    name: 'Section 80 — timely return rule',
+    short: 'Carry-forward of business loss (Section 72) and speculative loss (Section 73) requires filing the original return within the Section 139(1) due date. A belated return loses the carry-forward right. Successor: Section 117 of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 80; Income-tax Act 2025, Section 117.',
+    link: '/articles/do-i-need-to-declare-fo-loss-and-carry-it-forward-2026-guide/',
+  },
+  {
+    id: 'section-139-1',
+    name: 'Section 139(1) — return filing',
+    short: 'Statutory due dates for filing an income-tax return. For F&O traders subject to audit, due date is 30 September following the financial year (extended by CBDT circulars for AY 2025-26). For non-audit cases, 31 July (extended to 15 September 2025 for AY 2025-26 by Circular 6/2025). Successor: Section 263(1) of the Income-tax Act 2025.',
+    source: 'Income-tax Act 1961, Section 139(1); CBDT Circulars 6/2025 and 15/2025; Income-tax Act 2025, Section 263(1).',
+    link: '/articles/where-to-show-fo-loss-and-gains-in-itr-ay-2026-27-guide/',
+  },
+  {
+    id: 'ais',
+    name: 'AIS — Annual Information Statement',
+    short: 'Comprehensive statement of taxpayer financial transactions reported under SFT (Statement of Financial Transactions) and other heads, published on the e-Filing portal. F&O turnover is generally not reported in AIS the way brokers report it — it must be computed independently from broker P&L using the ICAI method.',
+    source: 'CBDT Notification 30/2020; e-Filing portal AIS module.',
+    link: '/articles/fo-turnover-not-showing-in-aistis-where-to-find-it-2026-guide/',
+  },
+  {
+    id: 'section-148ab',
+    name: 'Section 148AB — voluntary disclosure',
+    short: 'Conditional penalty immunity mechanism for genuine voluntary disclosure following an AIS-based notice. Inserted into the 1961 Act and preserved in the 2025 Act. Provides a structured way for traders to respond to AIS-vs-return mismatch notices without escalating to full reassessment proceedings.',
+    source: 'Income-tax Act 1961, Section 148AB; Income-tax Act 2025, corresponding successor section.',
+    link: '/articles/section-148ab-notice-for-fo-traders-penalty-immunity-tax-rules-ay-2026-27/',
+  },
+  {
+    id: 'form-3cd',
+    name: 'Form 3CD',
+    short: 'Statement of particulars required to be furnished under Section 44AB. Filed by the auditor along with Form 3CA or 3CB (the audit report). Contains 44 clauses covering business details, payments to specified persons, depreciation, deductions, presumptive taxation interaction and TDS compliance. Replaced by Form 26 under the Income-tax (No. 2) Rules 2026.',
+    source: 'Income-tax Rules 1962, Rule 6G; Income-tax (No. 2) Rules 2026.',
+    link: '/articles/what-is-actually-mentioned-in-an-fo-tax-audit-report-a-clause-by-clause-guide-20/',
+  },
+  {
+    id: 'form-26',
+    name: 'Form 26 (2025 Act)',
+    short: 'Tax audit report under Section 63 of the Income-tax Act 2025, prescribed by the Income-tax (No. 2) Rules 2026. Replaces Form 3CA / 3CB / 3CD of the 1961 framework from AY 2026-27. Due date for TY 2026-27: 30 September 2027.',
+    source: 'Income-tax Act 2025, Section 63; Income-tax (No. 2) Rules 2026, CBDT Notification 22/2026.',
+    link: '/articles/who-can-perform-a-tax-audit-the-definitive-guide-for-fo-traders-2026/',
+  },
+];
+
+const definedTermSetSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTermSet',
+  '@id': 'https://fnotax.com/glossary/#set',
+  name: 'F&O Tax Glossary (India)',
+  inLanguage: 'en-IN',
+  url: 'https://fnotax.com/glossary/',
+  hasDefinedTerm: terms.map((t) => ({
+    '@type': 'DefinedTerm',
+    '@id': `https://fnotax.com/glossary/#${t.id}`,
+    name: t.name,
+    description: t.short,
+    inDefinedTermSet: 'https://fnotax.com/glossary/#set',
+    url: `https://fnotax.com/glossary/#${t.id}`,
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fnotax.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Glossary', item: 'https://fnotax.com/glossary/' },
+  ],
+};
+---
+<BaseLayout
+  title="F&O Tax Glossary — definitions for turnover, audit, ITR-3, Section 44AD (AY 2026-27)"
+  description="Definitions of every F&O tax term Indian retail traders need: turnover, Section 43(5), Section 44AB, Section 44AD, ITR-3, speculative business, Section 271B, Section 428(c), AIS, Form 3CD, Form 26 and more. Cited to the 1961 Act and the 2025 Act."
+  schema={[definedTermSetSchema, breadcrumbSchema]}
+  ay="AY 2026-27"
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Glossary', href: '/glossary/' }]} />
+
+  <article class="prose">
+    <h1>F&O Tax Glossary</h1>
+    <p class="lede">
+      Source-verified definitions of every term Indian F&O traders encounter — cited to the
+      Income-tax Act 1961 and the Income-tax Act 2025. Click any term to read the full deep-dive.
+    </p>
+
+    <nav class="glossary-toc" aria-label="Glossary terms">
+      {terms.map((t) => (
+        <a href={`#${t.id}`}>{t.name}</a>
+      ))}
+    </nav>
+
+    {terms.map((t) => (
+      <section id={t.id} class="glossary-term" itemscope itemtype="https://schema.org/DefinedTerm">
+        <h2 itemprop="name">{t.name}</h2>
+        <p itemprop="description">{t.short}</p>
+        {t.long && <p>{t.long}</p>}
+        <p class="source"><strong>Source:</strong> {t.source}</p>
+        {t.link && <p><a href={t.link}>Read the full article →</a></p>}
+      </section>
+    ))}
+
+    <h2>Looking for something else?</h2>
+    <ul>
+      <li>Search the <a href="/articles/">article library</a>.</li>
+      <li>Check the <a href="/faq/">FAQs</a>.</li>
+      <li>Read our <a href="/methodology/">verification methodology</a>.</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .glossary-toc {
+    background: var(--color-card);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
+    margin: 1rem 0 2rem;
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+  .glossary-toc a { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-muted-2); }
+  .glossary-toc a:hover { text-decoration: underline; }
+  .glossary-term {
+    border-top: 1px solid var(--color-border-soft);
+    padding-top: 1.25rem;
+    margin-top: 1.5rem;
+    scroll-margin-top: 80px;
+  }
+  .glossary-term h2 {
+    margin-bottom: 0.5rem;
+  }
+  .glossary-term .source {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+</style>

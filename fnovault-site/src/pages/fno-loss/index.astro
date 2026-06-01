@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import HubArticlesList from '../../components/HubArticlesList.astro';
+import { hubCollectionSchema } from '../../lib/articles';
+
+const allArticles = await getCollection('articles');
+const collectionSchema = hubCollectionSchema(allArticles, {
+  url: 'https://fnotax.com/fno-loss/',
+  hub: 'fno-loss',
+  name: 'F&O Loss — set-off, carry forward, salary interaction',
+  description:
+    'Hub for F&O loss treatment under the Income-tax Act: same-year set-off (s.71 / 2025 Act s.109), 8-year carry forward (s.72 / s.112), the s.139(1) due-date trap, salary-bar (s.71(2A) / s.110), and ITR-3 filing.',
+  breadcrumbLabel: 'F&O Loss',
+});
+
+const faqs = [
+  {
+    q: 'Can I set off F&O loss against salary?',
+    a: 'No. Under Section 71(2A), business loss cannot be set off against salary income. Same-year set-off against eligible non-salary income can be considered under Section 71.',
+  },
+  {
+    q: 'How many years can I carry forward F&O loss?',
+    a: 'Up to 8 assessment years under Section 72, but only against future business income — and only if you file the loss return before the due date under Section 139(1).',
+  },
+  {
+    q: 'If I do not file before the due date, do I lose the carry forward forever?',
+    a: 'Section 80 and Section 139(3) make return timing critical for carry-forward. Verify the current due date from official sources before filing.',
+  },
+  {
+    q: 'I am a salaried trader with F&O losses. What should I do?',
+    a: 'Report salary and the F&O business result under the correct return schedules. Do not net F&O business loss against salary. If you want carry-forward, check the Section 139(1) due date before filing.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Loss — set-off, carry forward, salary interaction (AY 2026-27)"
+  description="Hub for F&O loss treatment: same-year set-off, 8-year carry forward, the due-date trap, salary interaction, and the right way to file ITR-3."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={collectionSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'F&O Loss' },
+  ]} />
+
+  <h1>F&O Loss</h1>
+  <p class="lede">
+    How to report, set off, and carry forward F&O losses — without losing
+    them to a late filing or a wrong-head set-off.
+  </p>
+
+  <h2>Quick answer</h2>
+  <div class="callout">
+    <ul style="margin:0">
+      <li>F&O loss is <strong>non-speculative business loss</strong>.</li>
+      <li>Set off in the <strong>same year</strong> against any head <em>except salary</em>.</li>
+      <li>Carry forward up to <strong>8 years</strong> against future business income.</li>
+      <li>Carry forward only works if you file <strong>before the due date</strong>.</li>
+      <li>Verify the current filing due date from official sources before relying on carry-forward.</li>
+    </ul>
+  </div>
+
+  <h2>Articles in this hub</h2>
+  <div class="grid">
+    <a href="/articles/can-you-set-off-fo-losses-against-salary-income-2026-guide/" class="card">
+      <h3>How to show F&O loss in ITR with salary</h3>
+      <p>The full filing path for a salaried trader, schedule by schedule.</p>
+    </a>
+    <a href="/articles/do-i-need-to-declare-fo-loss-and-carry-it-forward-2026-guide/" class="card">
+      <h3>How to report F&O loss if you don't want to carry it forward</h3>
+      <p>Skipping carry forward is a choice — and it changes which fields you need.</p>
+    </a>
+    <a href="/articles/what-is-setting-off-of-losses-the-ultimate-2026-guide-for-fo-traders/" class="card">
+      <h3>Can F&O loss be set off against salary, interest, rent, capital gains?</h3>
+      <p>Head-by-head breakdown with the right Section 71 / 72 citations.</p>
+    </a>
+    <a href="/articles/fo-trading-losses-the-ultimate-guide-to-set-off-and-carry-forward-ay-2026-27/" class="card">
+      <h3>What happens if you file your F&O loss return late?</h3>
+      <p>Return timing, carry-forward risk, and how to review the position.</p>
+    </a>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid">
+    <a href="/tools/fno-loss-set-off-checker/" class="card">
+      <h3>Loss set-off checker</h3>
+      <p>Tell us your income heads. We tell you what offsets what.</p>
+    </a>
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>Turnover calculator</h3>
+      <p>Needed even for loss filing — for audit applicability.</p>
+    </a>
+  </div>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar</a></li>
+    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
+    <li><a href="/itr-3-for-traders/">ITR-3 for traders</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+  <HubArticlesList hub="fno-loss" heading="More guides in this hub" />
+</BaseLayout>

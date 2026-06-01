@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+
+const comparisonSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'TaxBuddy vs FnOTax India for F&O traders',
+  description: 'A practical comparison of a service-led tax filing platform and a source-first F&O tax research site.',
+  datePublished: '2026-05-29',
+  dateModified: '2026-05-30',
+  author: { '@type': 'Organization', name: 'FnOTax India' },
+};
+---
+<BaseLayout
+  title="TaxBuddy vs FnOTax India — gaps for active F&O traders"
+  description="TaxBuddy is a tax-filing service. FnOTax India is a focused F&O tax research and self-check workspace for traders who want source-backed guidance before filing."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={comparisonSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Compare', href: '/' },
+    { label: 'vs TaxBuddy' },
+  ]} />
+
+  <h1>TaxBuddy vs FnOTax India</h1>
+  <p class="lede">
+    TaxBuddy is built around assisted tax filing. FnOTax India is built around
+    source-backed F&O tax decisions before you file.
+  </p>
+
+  <div class="callout ok">
+    <h4>Short answer</h4>
+    <p>
+      Use TaxBuddy if you want a service team to help prepare or review your
+      return. Use FnOTax India if you want to understand F&O turnover, audit,
+      ITR-3, and loss treatment using source-linked explanations before you
+      speak to a preparer or CA.
+    </p>
+  </div>
+
+  <h2>What each product is trying to solve</h2>
+  <table>
+    <thead>
+      <tr><th>Need</th><th>TaxBuddy</th><th>FnOTax India</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Return preparation</td>
+        <td>Service-led filing and professional assistance.</td>
+        <td>Educational guidance only; not return filing or representation.</td>
+      </tr>
+      <tr>
+        <td>F&O turnover decision</td>
+        <td>Depends on the service workflow and preparer review.</td>
+        <td>Dedicated guides and calculators focused on ICAI turnover mechanics.</td>
+      </tr>
+      <tr>
+        <td>Audit applicability</td>
+        <td>Handled as part of a broader tax-filing workflow.</td>
+        <td>Separate audit decision tree for turnover, cash tests, and 44AD history.</td>
+      </tr>
+      <tr>
+        <td>Learning before filing</td>
+        <td>Useful when you want assistance rather than self-research.</td>
+        <td>Useful when you want source-backed explanations and issue spotting.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Where FnOTax India is intentionally narrower</h2>
+  <p>
+    FnOTax India does not claim to replace a CA or filing service. The site is
+    narrower by design: it focuses on the recurring F&O tax questions that cause
+    wrong form choice, wrong turnover, wrong audit assumptions, and lost loss
+    carry-forward.
+  </p>
+  <p>
+    If your fact pattern involves notices, multi-business books, foreign assets,
+    partnership allocations, or an actual audit report, treat FnOTax India as a
+    checklist and source trail, then get professional advice.
+  </p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
+    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
+  </ul>
+</BaseLayout>

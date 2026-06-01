@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FAQ from '../../../components/FAQ.astro';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'F&O Audit Applicability Checker',
+  url: 'https://fnotax.com/tools/fno-audit-checker/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  description: '7-scenario decision tree to check whether an F&O trader needs a tax audit under Section 44AB, including the 44AD(4) 5-year lock-in trap.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+
+const faqs = [
+  {
+    q: 'What scenarios does this checker cover?',
+    a: '44AB(a) basic turnover thresholds, the ≥95% digital relaxation, 44AB(e) when 44AD(4) is triggered, 44AB(b) for professionals, the books-of-account threshold under 44AA, and the 8-year carry-forward dependency on filing before the due date.',
+  },
+  {
+    q: 'What is the 44AD(4) trap?',
+    a: 'If you ever opted into 44AD presumptive and then declared income lower than 6%/8% of turnover in any of the next 5 years, you fall under 44AB(e) audit, even if your turnover is well below ₹1 crore.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Audit Applicability Checker (44AB + 44AD(4) trap) — Free"
+  description="Free decision-tree tool: does this F&O trader need a tax audit? Handles 44AB(a) thresholds, ≥95% digital relaxation, and the 44AD(4) 5-year lock-in trap."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={webAppSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Audit Applicability Checker' },
+  ]} />
+
+  <h1>F&O Audit Applicability Checker</h1>
+  <p class="lede">
+    7-scenario decision tree, including the 44AD(4) trap that most blogs miss.
+  </p>
+
+  <div class="callout ok">
+    <h4>Manual checker</h4>
+    <p>
+      Start with turnover. Then test the cash-condition proviso. Separately test
+      whether Section 44AD(4) history creates an audit route even when turnover
+      is low.
+    </p>
+  </div>
+
+  <h2>Decision table</h2>
+  <table>
+    <thead>
+      <tr><th>Your fact pattern</th><th>Audit signal</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Turnover exceeds Rs. 10 crore</td>
+        <td>Audit route should be reviewed under Section 44AB(a) / 2025 Act s.63.</td>
+      </tr>
+      <tr>
+        <td>Turnover exceeds Rs. 1 crore and both 5% cash tests are not satisfied</td>
+        <td>Audit route should be reviewed under the base business threshold.</td>
+      </tr>
+      <tr>
+        <td>Used 44AD earlier, opted out within the lock-in period, and total income exceeds the basic exemption limit</td>
+        <td>Audit route should be reviewed under Section 44AB(e) / 44AD(5).</td>
+      </tr>
+      <tr>
+        <td>F&O loss only, with no turnover trigger and no 44AD lockout</td>
+        <td>Loss alone is not the audit trigger.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>What it asks</h2>
+  <ol>
+    <li>What is your F&O turnover for this FY?</li>
+    <li>Are ≥95% of your trading receipts/payments digital? (For F&O, almost always yes.)</li>
+    <li>Have you ever opted into Section 44AD in the last 5 years?</li>
+    <li>If yes, did you declare income lower than 6%/8% of turnover in any of those years?</li>
+    <li>Do you have any other business or professional income?</li>
+    <li>Do you want to carry forward this year's F&O loss?</li>
+    <li>When will you file your return?</li>
+  </ol>
+
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
+    <li><a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a></li>
+    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+</BaseLayout>

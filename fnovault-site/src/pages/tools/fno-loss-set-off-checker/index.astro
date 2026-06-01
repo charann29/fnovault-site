@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FAQ from '../../../components/FAQ.astro';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'F&O Loss Set-off & Carry Forward Checker',
+  url: 'https://fnotax.com/tools/fno-loss-set-off-checker/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  description: 'Free tool: which income heads can you set off your F&O loss against this year, and can you carry forward what is left?',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+
+const faqs = [
+  {
+    q: 'Can F&O loss be set off against salary?',
+    a: 'No. Section 71 disallows business loss set-off against salary income.',
+  },
+  {
+    q: 'Can I carry forward F&O loss without filing on time?',
+    a: 'No. Section 139(1) due-date filing is mandatory for carry forward under Section 72. Late = forfeit.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Loss Set-off & Carry Forward Checker — Free"
+  description="Free tool to check F&O loss set-off rules: which income heads offset what, and whether you preserve the 8-year carry forward."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={webAppSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Loss Set-off Checker' },
+  ]} />
+
+  <h1>F&O Loss Set-off & Carry Forward Checker</h1>
+  <p class="lede">
+    What you can set off this year, what you can carry forward, and the
+    deadline you cannot miss.
+  </p>
+
+  <div class="callout ok">
+    <h4>Quick rule</h4>
+    <p>
+      Current-year non-speculative F&O business loss can be set off against
+      eligible non-salary income. Once carried forward, it is restricted to
+      future business or profession income.
+    </p>
+  </div>
+
+  <h2>The rules in one table</h2>
+  <table>
+    <thead>
+      <tr><th>Same-year set-off against</th><th>Allowed?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Salary</td><td>No</td></tr>
+      <tr><td>House property</td><td>Yes</td></tr>
+      <tr><td>Business income (other)</td><td>Yes</td></tr>
+      <tr><td>Short-term capital gains</td><td>Yes</td></tr>
+      <tr><td>Long-term capital gains</td><td>Yes</td></tr>
+      <tr><td>Interest / other sources</td><td>Yes</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
+    <li><a href="/tools/fno-audit-checker/">Audit applicability checker</a></li>
+    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+</BaseLayout>

@@ -1,0 +1,174 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ay?: string;
+  updated?: string;
+  schema?: object | object[];
+  noindex?: boolean;
+  verified?: boolean;
+  wide?: boolean;          // marketing-width container (homepage, hubs, tools)
+  articleGrid?: boolean;   // 760px body + 280px sticky right rail (article pages)
+  hideMeta?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ay = 'AY 2026-27',
+  updated,
+  schema,
+  noindex = false,
+  verified = false,
+  wide = false,
+  articleGrid = false,
+  hideMeta = false,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://fnotax.com';
+const canonicalUrl = canonical
+  ? new URL(canonical, site).toString()
+  : new URL(Astro.url.pathname, site).toString();
+
+const schemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+
+// Only inject the default Organization schema if the page hasn't already
+// supplied its own Organization or WebSite schema (either top-level or
+// nested via mainEntity / publisher / isPartOf / about). Prevents duplicate
+// Organization entities flagged by Rich Results Test.
+const serialized = JSON.stringify(schemas);
+const hasOrgOrSite =
+  /"@type"\s*:\s*"(Organization|WebSite)"/.test(serialized);
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site}/#organization`,
+  name: 'FnOTax India',
+  url: site,
+  description: "India's focused F&O tax compliance and filing workspace for retail traders.",
+};
+
+const allSchemas = hasOrgOrSite ? schemas : [orgSchema, ...schemas];
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter+Tight:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FnOTax India" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {allSchemas.map((s) => (
+      <script type="application/ld+json" set:html={JSON.stringify(s)} />
+    ))}
+  </head>
+  <body>
+    <header class="site">
+      <div class="container-wide row">
+        <a href="/" class="brand">FnOTax India</a>
+        <nav>
+          <a href="/fno-tax/">Pillar</a>
+          <a href="/fno-loss/">Loss</a>
+          <a href="/fno-tax-audit/">Audit</a>
+          <a href="/fno-turnover/">Turnover</a>
+          <a href="/itr-3-for-traders/">ITR-3</a>
+          <a href="/tools/fno-turnover-calculator/">Calculator</a>
+          <a href="/search/">Search</a>
+          <a href="/faq/">FAQ</a>
+          <a href="/about/">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class={wide ? 'marketing' : ''}>
+      {articleGrid ? (
+        <div class="article-grid">
+          <div class="article-body">
+            {!hideMeta && (
+              <div class="meta">
+                {ay && <span class="pill ok">{ay}</span>}
+                {updated && <span class="pill">Updated {updated}</span>}
+                {verified && <span class="pill ok">Source verified</span>}
+              </div>
+            )}
+            <slot />
+          </div>
+          <aside class="article-rail">
+            <slot name="rail" />
+          </aside>
+        </div>
+      ) : (
+        <div class={wide ? '' : 'container'}>
+          {!hideMeta && (
+            <div class="meta">
+              {ay && <span class="pill ok">{ay}</span>}
+              {updated && <span class="pill">Updated {updated}</span>}
+              {verified && <span class="pill ok">Source verified against official references</span>}
+            </div>
+          )}
+          <slot />
+        </div>
+      )}
+    </main>
+
+    <footer class="site">
+      <div class="container-wide">
+        <div class="row footer-links">
+          <div class="footer-col">
+            <h4>Guides</h4>
+            <a href="/fno-tax/">F&amp;O tax pillar</a>
+            <a href="/fno-loss/">F&amp;O loss</a>
+            <a href="/fno-tax-audit/">F&amp;O tax audit</a>
+            <a href="/fno-turnover/">F&amp;O turnover</a>
+            <a href="/itr-3-for-traders/">ITR-3 for traders</a>
+          </div>
+          <div class="footer-col">
+            <h4>Tools</h4>
+            <a href="/tools/fno-turnover-calculator/">Turnover calculator</a>
+            <a href="/tools/fno-audit-checker/">Audit checker</a>
+            <a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a>
+            <a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4</a>
+          </div>
+          <div class="footer-col">
+            <h4>About</h4>
+            <a href="/about/">About</a>
+            <a href="/about/editorial/">Editorial board</a>
+            <a href="/methodology/">Methodology</a>
+            <a href="/faq/">FAQ</a>
+            <a href="/glossary/">Glossary</a>
+            <a href="/contact/">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <a href="/privacy/">Privacy policy</a>
+            <a href="/terms/">Terms of use</a>
+            <a href="/disclaimer/">Disclaimer</a>
+            <a href="/sitemap-index.xml">Sitemap</a>
+          </div>
+        </div>
+        <div class="row footer-bottom">
+          <div>© 2026 FnOTax India. Source-backed F&amp;O tax research for Indian traders.</div>
+          <div>Educational content only. Not tax filing, audit, or representation services.</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

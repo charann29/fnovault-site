@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-30';
+
+// 30 most-asked questions across the F&O tax space, grouped for navigation,
+// flattened for FAQPage schema. Answers are short, sourced and link out
+// to the deep article where appropriate. This page is engineered to:
+//   (a) win zero-click FAQ rich results
+//   (b) act as an internal-link hub for every cluster
+//   (c) feed AI Overview / SGE answers with structured Q&A
+const groups = [
+  {
+    title: 'F&O turnover',
+    items: [
+      {
+        q: 'What is F&O turnover for income-tax purposes in India?',
+        a: 'For AY 2026-27 onward, F&O turnover follows ICAI GN 2025: favourable and unfavourable trade differences plus premium received on sale of options, with an anti-double-counting check where premium is already included in the transaction result. F&O is a non-speculative business under Section 43(5)(d) of the Income-tax Act 1961 and Section 2(31)/2(33) of the Income-tax Act 2025.',
+        link: '/articles/how-is-fo-turnover-calculated-for-income-tax-ay-2026-27-guide/',
+      },
+      {
+        q: 'Is the option premium included in F&O turnover?',
+        a: 'For AY 2026-27 onward, ICAI GN 2025 includes premium received on sale of options, but it should not be counted twice where the broker P&L already includes it in the transaction result.',
+        link: '/articles/how-is-total-turnover-calculated-for-options-trading-2026-guide/',
+      },
+      {
+        q: 'Is F&O turnover the same as trading turnover on Zerodha Console?',
+        a: 'No. Zerodha Console (and similar broker P&L reports) typically report scrip-wise turnover using their own conventions. The ICAI tax-turnover method is trade-by-trade absolute profit/loss. Reconcile the broker P&L against the ICAI method before using either number for Section 44AB tax-audit thresholds.',
+        link: '/articles/is-zerodhas-fo-turnover-calculation-incorrect-a-cas-guide-ay-2026-27/',
+      },
+    ],
+  },
+  {
+    title: 'Tax audit',
+    items: [
+      {
+        q: 'When is a tax audit required for F&O trading in India?',
+        a: 'A tax audit under Section 44AB of the Income-tax Act 1961 (Section 63 of the 2025 Act from AY 2026-27) is required when turnover exceeds ₹1 crore — or ₹10 crore if 95% of receipts and payments are digital. A separate Section 44AB(e) trigger arises if you opted into Section 44AD presumptive taxation in any of the preceding five years and now declare profit below 6% / 8% with total income above the basic exemption.',
+        link: '/articles/do-i-need-a-tax-audit-for-fo-the-ultimate-2026-diagnostic-guide/',
+      },
+      {
+        q: 'Is the F&O tax audit threshold ₹1 crore or ₹10 crore?',
+        a: 'Both apply, conditionally. The default Section 44AB(a) threshold is ₹1 crore. It is raised to ₹10 crore by the third proviso when aggregate cash receipts ≤ 5% and aggregate cash payments ≤ 5% — which is effectively automatic for F&O trading settled through bank-linked broker accounts.',
+        link: '/articles/fo-tax-audit-limit-2026-is-the-turnover-threshold-1-crore-or-10-crore/',
+      },
+      {
+        q: 'What is the penalty for failing to get a tax audit done?',
+        a: 'Under Section 271B of the 1961 Act (AY 2025-26): 0.5% of turnover or ₹1,50,000, whichever is lower, with a reasonable-cause defence under Section 273B. Under Section 428(c) of the 2025 Act (AY 2026-27 onwards): a flat fee of ₹75,000 if delay does not exceed one month and ₹1,50,000 thereafter — with no Section 273B-equivalent defence. The character changed from penalty to fee in the 2025 Act.',
+        link: '/articles/what-is-a-tax-audit-the-ultimate-beginners-guide-ay-2026-27/',
+      },
+      {
+        q: 'Who can perform a tax audit for F&O traders?',
+        a: 'Only a Chartered Accountant in practice with a valid Certificate of Practice from the Institute of Chartered Accountants of India (ICAI) can sign Form 3CA/3CB and Form 3CD (Form 26 under the 2025 Act). Number of audits a CA can sign per year is capped by ICAI Council Guidelines.',
+        link: '/articles/who-can-perform-a-tax-audit-the-definitive-guide-for-fo-traders-2026/',
+      },
+    ],
+  },
+  {
+    title: 'ITR form selection',
+    items: [
+      {
+        q: 'Which ITR form should F&O traders file?',
+        a: 'ITR-3, because F&O income is treated as non-speculative business income, not capital gains. ITR-4 (Sugam, presumptive) is generally unsuitable because it cannot report carry-forward of business losses and restricts the kinds of income that can be combined.',
+        link: '/articles/can-we-file-itr-4-for-fo-income-why-itr-3-is-the-only-logical-choice-ay-2026-27/',
+      },
+      {
+        q: 'Can I file ITR-4 for F&O income under Section 44AD?',
+        a: 'ITR-4 supports Section 44AD declaration, but it cannot carry forward business losses and has eligibility restrictions. For most F&O traders — especially those with losses or expecting losses — ITR-3 is the right form even if you opt into presumptive taxation.',
+        link: '/articles/cant-find-itr-3-why-filing-itr-4-for-fo-is-a-compliance-trap-ay-2026-27/',
+      },
+      {
+        q: 'Which ITR for F&O plus intraday plus STCG/LTCG?',
+        a: 'ITR-3. F&O is non-speculative business, intraday equity is speculative business, and STCG/LTCG are capital gains. Only ITR-3 supports all three schedules in one return.',
+        link: '/articles/which-itr-for-fo-intraday-stcg-and-ltcg-ay-2026-27-guide/',
+      },
+    ],
+  },
+  {
+    title: 'Loss set-off and carry-forward',
+    items: [
+      {
+        q: 'Can F&O losses be set off against salary income?',
+        a: 'No. Section 71(2A) of the 1961 Act (Section 110 of the 2025 Act from AY 2026-27) bars set-off of any business loss — including F&O loss — against salary income. F&O loss can set off against other non-speculative business income and (subject to head-wise rules) other heads except salary.',
+        link: '/articles/can-you-set-off-fo-losses-against-salary-income-2026-guide/',
+      },
+      {
+        q: 'How long can F&O losses be carried forward?',
+        a: 'F&O loss is a non-speculative business loss and can be carried forward for 8 assessment years under Section 72 of the 1961 Act (Section 112 of the 2025 Act). Carry-forward requires filing the original return within the Section 139(1) / Section 263(1) due date and reporting the loss in the return.',
+        link: '/articles/fo-loss-set-off-carry-forward-rules-2026-guide/',
+      },
+      {
+        q: 'Do I need a tax audit to carry forward F&O losses?',
+        a: 'No. Carry-forward of F&O loss requires only that the return is filed within the original Section 139(1) / Section 263(1) due date and the loss is reported. A tax audit is required only when turnover or presumptive-taxation rules independently trigger Section 44AB / Section 63.',
+        link: '/articles/can-i-carry-forward-fo-losses-without-a-tax-audit-ay-2026-27-guide/',
+      },
+    ],
+  },
+  {
+    title: 'Section 44AD presumptive taxation',
+    items: [
+      {
+        q: 'Is Section 44AD applicable to F&O trading?',
+        a: 'Yes for eligible resident individuals, HUFs and partnership firms (excluding LLPs) with turnover up to ₹2 crore (₹3 crore where cash receipts ≤ 5%). The declared profit must be at least 6% of digital turnover or 8% of cash turnover. From AY 2026-27, Section 58 of the 2025 Act replaces Section 44AD with the same thresholds.',
+        link: '/articles/fo-presumptive-taxation-section-44ad-the-definitive-2026-guide/',
+      },
+      {
+        q: 'What is the 5-year lock-in under Section 44AD(4)?',
+        a: 'If you opt into Section 44AD and later opt out (declare profit below the deemed rate in any of the next five AYs), you cannot return to Section 44AD for five subsequent AYs. If your total income in the opt-out year exceeds the basic exemption, you must maintain books under Section 44AA and get them audited under Section 44AB(e).',
+        link: '/articles/section-44ad-what-if-my-actual-profit-is-higher-than-6-or-8/',
+      },
+    ],
+  },
+  {
+    title: 'AIS / Form 26AS / notices',
+    items: [
+      {
+        q: 'My F&O turnover does not show in AIS — where do I find it?',
+        a: 'The Annual Information Statement (AIS) does not report F&O turnover the way brokers do. AIS typically reports SFT-005 transactions (off-market and on-market large trades) and TDS entries. F&O turnover must be computed independently from your broker P&L using the ICAI absolute-profit-and-loss method.',
+        link: '/articles/fo-turnover-not-showing-in-aistis-where-to-find-it-2026-guide/',
+      },
+      {
+        q: 'I got a Section 148A or 148AB notice for F&O trading — what now?',
+        a: 'A Section 148A / 148AB notice typically arises from an AIS-vs-return mismatch on turnover, value of transactions or unreported speculative business. Respond within the timeline stated in the notice with a turnover reconciliation (ICAI method), broker P&L, contract notes and bank statement. Section 148AB of the 1961 Act (preserved in the 2025 Act) offers conditional penalty immunity for genuine voluntary disclosure.',
+        link: '/articles/section-148ab-notice-for-fo-traders-penalty-immunity-tax-rules-ay-2026-27/',
+      },
+    ],
+  },
+];
+
+const allFaqs = groups.flatMap((g) => g.items);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'en-IN',
+  url: 'https://fnotax.com/faq/',
+  mainEntity: allFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fnotax.com/' },
+    { '@type': 'ListItem', position: 2, name: 'FAQs', item: 'https://fnotax.com/faq/' },
+  ],
+};
+---
+<BaseLayout
+  title="F&O Tax FAQs — turnover, audit, ITR-3, loss carry-forward (AY 2026-27)"
+  description="Source-verified answers to the most common F&O tax questions for Indian retail traders: turnover calculation, Section 44AB tax audit, ITR-3 vs ITR-4, loss set-off and carry-forward, Section 44AD, AIS reconciliation and notice response."
+  schema={[faqSchema, breadcrumbSchema]}
+  ay="AY 2026-27"
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQs', href: '/faq/' }]} />
+
+  <article class="prose">
+    <h1>F&O Tax FAQs</h1>
+    <p class="lede">
+      The questions Indian F&O traders ask most, answered against the Income-tax Act 1961, the
+      Income-tax Act 2025, CBDT circulars and the ICAI Guidance Note on Tax Audit. Every answer
+      links to the deep-dive article with the full source citations.
+    </p>
+
+    <nav class="faq-toc" aria-label="FAQ topics">
+      <strong>Jump to:</strong>
+      {groups.map((g) => (
+        <a href={`#${g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{g.title}</a>
+      ))}
+    </nav>
+
+    {groups.map((g) => (
+      <section id={g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="faq-group">
+        <h2>{g.title}</h2>
+        {g.items.map((item) => (
+          <details class="faq-item">
+            <summary>{item.q}</summary>
+            <div class="faq-answer">
+              <p>{item.a}</p>
+              {item.link && <p><a href={item.link}>Read the full article →</a></p>}
+            </div>
+          </details>
+        ))}
+      </section>
+    ))}
+
+    <h2>Didn't find your question?</h2>
+    <ul>
+      <li>Browse the <a href="/articles/">full article library</a>.</li>
+      <li>Look up a term in the <a href="/glossary/">glossary</a>.</li>
+      <li>Write to <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>.</li>
+    </ul>
+  </article>
+</BaseLayout>
+
+<style>
+  .faq-toc {
+    background: var(--color-card);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
+    margin: 1rem 0 2rem;
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+  .faq-toc a { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-muted-2); }
+  .faq-toc a:hover { text-decoration: underline; }
+  .faq-group { margin: 2.5rem 0; }
+  .faq-item {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0;
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+  }
+  .faq-item[open] { background: var(--color-card); }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-fg);
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::before {
+    content: '+';
+    display: inline-block;
+    width: 1.2em;
+    color: var(--color-fg);
+    font-weight: 700;
+  }
+  .faq-item[open] summary::before { content: '−'; }
+  .faq-answer {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border-soft);
+    color: var(--color-fg);
+    line-height: 1.65;
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-29';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: 'https://fnotax.com/about/',
+  name: 'About FnOTax India',
+  description:
+    'FnOTax India is a source-verified publication for Indian retail futures and options traders, covering turnover, tax audit, ITR-3 filing, loss carry-forward and reassessment notices under the Income-tax Act 1961 and the Income-tax Act 2025.',
+  inLanguage: 'en-IN',
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'FnOTax India',
+    alternateName: 'fnotax.com',
+    url: 'https://fnotax.com',
+    logo: 'https://fnotax.com/logo.png',
+    foundingDate: '2026',
+    areaServed: { '@type': 'Country', name: 'India' },
+    knowsLanguage: ['en-IN'],
+    knowsAbout: [
+      'Income-tax Act 1961',
+      'Income-tax Act 2025',
+      'Income-tax Rules 1962',
+      'Income-tax (No. 2) Rules 2026',
+      'F&O turnover calculation under ICAI Guidance Note',
+      'Section 44AB tax audit and successor Section 63',
+      'Section 44AD presumptive taxation and successor Section 58',
+      'ITR-3 filing for retail F&O traders',
+      'AIS and Form 26AS reconciliation',
+      'Sections 148, 148A and 148AB reassessment',
+    ],
+    contactPoint: [{
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      email: 'editorial@fnotax.com',
+      areaServed: 'IN',
+      availableLanguage: ['en-IN'],
+    }],
+  },
+};
+---
+<BaseLayout
+  title="About FnOTax India — Source-verified F&O tax guidance for India"
+  description="FnOTax India is an independent, source-verified publication for Indian retail F&O traders. Learn who we are, what we cover, and how we verify every claim against the Income-tax Act 1961 and the Income-tax Act 2025."
+  schema={aboutSchema}
+  ay="AY 2026-27"
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]} />
+
+  <article class="prose">
+    <h1>About FnOTax India</h1>
+
+    <aside class="answer-box" aria-label="Quick answer">
+      <strong>Quick answer:</strong> FnOTax India is an independent, source-verified publication for
+      Indian retail futures and options traders. We translate the Income-tax Act 1961, the Income-tax
+      Act 2025, CBDT circulars and ICAI guidance into practical answers on turnover, tax audit, ITR-3
+      filing and loss carry-forward — with every indexable article citing the underlying gov.in source.
+    </aside>
+
+    <h2>Why we exist</h2>
+    <p>
+      India had roughly 9.6 million active F&O traders in FY 2024-25. The income-tax treatment of
+      their trading — what counts as turnover, when an audit is triggered, which ITR form applies,
+      how losses set off and carry forward — is decided by a handful of sections in the Income-tax
+      Act and a single ICAI Guidance Note. Most popular guidance online still cites outdated
+      thresholds, mis-applies the 2022 ICAI turnover revision, or hasn't yet caught up with the
+      Income-tax Act 2025 that commences on 1 April 2026.
+    </p>
+    <p>
+      FnOTax India exists to close that gap. Every indexable article cites the primary source
+      directly, names both the 1961 Act and the 2025 Act sections that apply, and flags the
+      assessment year from which each change takes effect.
+    </p>
+
+    <h2>How we are different</h2>
+    <ul>
+      <li>
+        <strong>Source-first.</strong> No claim ships without a pinned <code>gov.in</code> citation.
+        See <a href="/methodology/">methodology</a>.
+      </li>
+      <li>
+        <strong>Dual-citation framing.</strong> Every article names the 1961 Act section, its 2025
+        Act successor, and the AY from which the change takes effect.
+      </li>
+      <li>
+        <strong>Honest review labels.</strong> Articles read by the Editorial Board only carry the
+        <em>Source verified</em> badge. The <em>CA reviewed</em> badge is reserved for articles
+        reviewed by a named Chartered Accountant with a verifiable ICAI Member Registration Number.
+        We do not blur the two.
+      </li>
+      <li>
+        <strong>No paid editorial.</strong> We do not accept guest posts or paid placements. See
+        <a href="/about/editorial/">editorial standards</a>.
+      </li>
+      <li>
+        <strong>Tools that match the law.</strong> Our F&O turnover calculator, audit applicability
+        checker, loss set-off checker and ITR-3 vs ITR-4 checker use the same formulae cited in our
+        articles — not the rule-of-thumb shortcuts used by some popular calculators.
+      </li>
+    </ul>
+
+    <h2>What you can do here</h2>
+    <ul>
+      <li>Read the pillar guides: <a href="/fno-tax/">F&O tax</a>, <a href="/fno-loss/">F&O loss</a>, <a href="/fno-tax-audit/">F&O tax audit</a>, <a href="/fno-turnover/">F&O turnover</a>, <a href="/itr-3-for-traders/">ITR-3 for traders</a>.</li>
+      <li>Use the calculators: <a href="/tools/fno-turnover-calculator/">turnover</a>, <a href="/tools/fno-audit-checker/">audit</a>, <a href="/tools/fno-loss-set-off-checker/">loss set-off</a>, <a href="/tools/itr-3-vs-itr-4-checker/">ITR form selector</a>.</li>
+      <li>Browse the full <a href="/articles/">article library</a> or the <a href="/glossary/">glossary</a>.</li>
+      <li>Read our <a href="/faq/">FAQs</a> for the questions traders ask most.</li>
+    </ul>
+
+    <h2>What we are not</h2>
+    <ul>
+      <li>We are not a CA firm. We do not perform statutory audits or sign Form 26 / Form 3CA-3CD.</li>
+      <li>We are not a filing service. We do not file ITR-3 on your behalf.</li>
+      <li>We are not authorised representatives. We do not appear before the income-tax department on your behalf.</li>
+      <li>We are not a substitute for personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <ul>
+      <li>Editorial enquiries and corrections: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a></li>
+      <li>General contact: <a href="/contact/">/contact/</a></li>
+      <li>Methodology: <a href="/methodology/">/methodology/</a></li>
+      <li>Editorial board and standards: <a href="/about/editorial/">/about/editorial/</a></li>
+    </ul>
+  </article>
+</BaseLayout>

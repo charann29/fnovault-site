@@ -1,0 +1,110 @@
+---
+/**
+ * HubArticlesList.astro
+ *
+ * Lists all articles tagged for a given hub. Drop into any hub page.
+ */
+import { getCollection } from 'astro:content';
+import { visibleArticles } from '../lib/articles';
+
+export interface Props {
+  hub: string;
+  heading?: string;
+  limit?: number;
+}
+
+const { hub, heading = 'Latest guides in this hub', limit } = Astro.props;
+
+const all = visibleArticles(await getCollection('articles'));
+let articles = all
+  .filter((a) => a.data.hub === hub)
+  .sort((a, b) => (b.data.updated ?? '').localeCompare(a.data.updated ?? ''));
+
+if (limit) articles = articles.slice(0, limit);
+---
+
+{articles.length > 0 ? (
+  <section class="hub-articles">
+    <h2>{heading} <span class="count">({articles.length})</span></h2>
+    <ul>
+      {articles.map((a) => (
+        <li>
+          <a href={`/articles/${a.slug}/`}>
+            <span class="t">{a.data.title}</span>
+            {a.data.meta_description && (
+              <span class="d">{a.data.meta_description}</span>
+            )}
+            {a.data.updated && <span class="m">Updated {a.data.updated}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+) : (
+  <section class="hub-articles empty">
+    <h2>{heading}</h2>
+    <p class="empty-state">
+      No source-verified guides are listed for this hub yet.
+      Start with the hub summary and tools above.
+    </p>
+  </section>
+)}
+
+<style>
+  .hub-articles { margin: 2.5rem 0; }
+  .hub-articles h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    border-top: 1px solid #000;
+    padding-top: 1rem;
+  }
+  .count { color: #888; font-size: 0.85em; font-weight: 400; }
+  .hub-articles ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; border-top: 1px solid #ebebeb; }
+  .hub-articles a {
+    display: block;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ebebeb;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.12s;
+  }
+  .hub-articles a:hover {
+    background: #f6f6f6;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  .t {
+    display: block;
+    color: #000;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .d {
+    display: block;
+    color: #555;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  .m {
+    display: block;
+    color: #888;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.72rem;
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .empty-state {
+    color: #555;
+    font-style: italic;
+    padding: 1rem 0;
+    border-top: 1px solid #ebebeb;
+    border-bottom: 1px solid #ebebeb;
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-29';
+
+const privacySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: 'https://fnotax.com/privacy/',
+  name: 'Privacy Policy — FnOTax India',
+  description: 'Privacy policy for FnOTax India under the Digital Personal Data Protection Act 2023 (India). Covers what we collect, why, retention, third-party processors, and your rights.',
+  inLanguage: 'en-IN',
+  datePublished: updated,
+  dateModified: updated,
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+};
+---
+<BaseLayout
+  title="Privacy Policy — FnOTax India"
+  description="How FnOTax India handles personal data under the Digital Personal Data Protection Act 2023 (India)."
+  schema={privacySchema}
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy', href: '/privacy/' }]} />
+  <article class="prose">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: {updated}.</em></p>
+
+    <p>
+      This privacy policy explains how FnOTax India ("we", "us", "our") collects, uses and
+      protects personal data when you visit <a href="https://fnotax.com">fnotax.com</a>. It is
+      written to comply with the Digital Personal Data Protection Act 2023 (DPDP Act) of India.
+    </p>
+
+    <h2>1. Who is the data fiduciary</h2>
+    <p>
+      FnOTax India is the data fiduciary for personal data processed through this site. For data
+      grievances, contact <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>.
+    </p>
+
+    <h2>2. What we collect</h2>
+    <ul>
+      <li><strong>Server logs.</strong> IP address, user agent, request path, timestamp — retained for security and abuse-prevention for 30 days.</li>
+      <li><strong>Analytics events.</strong> Page-view and basic interaction events (no personal identifiers). We use privacy-preserving analytics that do not set cookies for individual tracking.</li>
+      <li><strong>Calculator inputs.</strong> If you use our tools (turnover, audit, loss set-off, ITR-3 vs ITR-4), inputs are processed in your browser. We do not transmit calculator inputs to our servers unless you explicitly submit them with an enquiry.</li>
+      <li><strong>Voluntary email contact.</strong> If you write to us, your email address and message body are stored only as long as needed to respond.</li>
+    </ul>
+
+    <h2>3. What we do not collect</h2>
+    <ul>
+      <li>We do not collect your PAN, Aadhaar, or income-tax credentials.</li>
+      <li>We do not collect your broker account details or trading data unless you voluntarily share them in a support enquiry.</li>
+      <li>We do not buy or rent personal data from third parties.</li>
+    </ul>
+
+    <h2>4. Why we process the data we collect</h2>
+    <ul>
+      <li>To operate, secure and improve the website (legitimate use under DPDP Act).</li>
+      <li>To respond to enquiries you initiate (consent-based processing under DPDP Act).</li>
+      <li>To comply with applicable law, including responding to lawful requests by public authorities.</li>
+    </ul>
+
+    <h2>5. Third-party processors</h2>
+    <p>
+      We use a small number of third-party processors. Each is bound by data-processing terms and
+      processes only the data needed to deliver the service:
+    </p>
+    <ul>
+      <li>Hosting and content delivery — to serve the website.</li>
+      <li>Privacy-preserving analytics — to understand aggregate usage without individual tracking.</li>
+      <li>Email — to receive and reply to messages sent to our contact addresses.</li>
+    </ul>
+    <p>
+      A current list of processors is available on request from <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>.
+    </p>
+
+    <h2>6. Your rights under the DPDP Act</h2>
+    <ul>
+      <li><strong>Access.</strong> You may request a copy of personal data we hold about you.</li>
+      <li><strong>Correction.</strong> You may request correction of inaccurate personal data.</li>
+      <li><strong>Erasure.</strong> You may request deletion of your personal data where it is no longer needed for the purpose collected.</li>
+      <li><strong>Withdrawal of consent.</strong> Where processing is based on consent, you may withdraw that consent at any time.</li>
+      <li><strong>Grievance redressal.</strong> Unresolved grievances may be escalated to the Data Protection Board of India under Section 27 of the DPDP Act.</li>
+    </ul>
+    <p>
+      To exercise any of these rights, write to <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>.
+      We will respond within 30 calendar days.
+    </p>
+
+    <h2>7. Cookies</h2>
+    <p>
+      We do not set advertising or tracking cookies. We may set essential, non-tracking cookies
+      strictly necessary for the site to function (for example, remembering a viewport preference).
+    </p>
+
+    <h2>8. Data retention</h2>
+    <ul>
+      <li>Server logs — 30 days.</li>
+      <li>Aggregate analytics — retained indefinitely in anonymised form.</li>
+      <li>Email correspondence — retained only as long as needed to respond, then deleted on request or within 12 months of the last correspondence, whichever is sooner.</li>
+    </ul>
+
+    <h2>9. Children</h2>
+    <p>
+      Our content is intended for adults filing their own (or assisting with) income-tax returns.
+      We do not knowingly collect personal data from children under 18. Where consent is required
+      from a child or a person with a disability under the DPDP Act, processing will only occur
+      with verifiable consent of the lawful guardian.
+    </p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>
+      We may update this policy. Material changes will be reflected in the <em>Last updated</em>
+      date at the top of this page. Where required by law, we will notify users of material
+      changes through the website.
+    </p>
+
+    <h2>11. Contact</h2>
+    <p>
+      Data Protection enquiries: <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>.<br />
+      General contact: <a href="/contact/">/contact/</a>.
+    </p>
+  </article>
+</BaseLayout>

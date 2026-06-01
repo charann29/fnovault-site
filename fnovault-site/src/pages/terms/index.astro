@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-29';
+
+const termsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: 'https://fnotax.com/terms/',
+  name: 'Terms of Use — FnOTax India',
+  description: 'Terms of use for fnotax.com, including educational-content disclaimer, no-tax-advice notice, and limitation of liability.',
+  inLanguage: 'en-IN',
+  datePublished: updated,
+  dateModified: updated,
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+};
+---
+<BaseLayout
+  title="Terms of Use — FnOTax India"
+  description="Terms of use for fnotax.com."
+  schema={termsSchema}
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms', href: '/terms/' }]} />
+  <article class="prose">
+    <h1>Terms of Use</h1>
+    <p><em>Last updated: {updated}.</em></p>
+
+    <p>
+      These Terms of Use govern your access to and use of <a href="https://fnotax.com">fnotax.com</a>
+      (the "Site") operated by FnOTax India ("we", "us", "our"). By accessing the Site you agree
+      to these terms. If you do not agree, do not use the Site.
+    </p>
+
+    <h2>1. Educational content; no tax advice</h2>
+    <p>
+      All content on the Site is general educational guidance grounded in primary statutory
+      sources. It is <strong>not</strong> personalised tax, legal, accounting or investment advice.
+      Tax positions depend on your individual facts. Before relying on anything you read here for a
+      filing or compliance decision, consult a practising Chartered Accountant or other qualified
+      professional.
+    </p>
+
+    <h2>2. No CA-client or attorney-client relationship</h2>
+    <p>
+      Reading the Site, using the calculators, or contacting us does not create a CA-client,
+      attorney-client or any other professional advisor relationship. We are not your tax preparer
+      or tax representative.
+    </p>
+
+    <h2>3. Accuracy and updates</h2>
+    <p>
+      We make reasonable efforts to keep indexable content accurate against the Income-tax Act
+      1961, the Income-tax Act 2025, CBDT circulars and ICAI guidance — see our
+      <a href="/methodology/">methodology</a>. Statutory interpretation can change with case law and
+      CBDT clarifications. The <em>Updated</em> date on each article reflects when we last reviewed
+      it. Always re-check dated content if your filing position is contested.
+    </p>
+
+    <h2>4. Permitted use</h2>
+    <ul>
+      <li>You may read, print and share Site content for personal and non-commercial educational use.</li>
+      <li>You may quote short excerpts with a visible attribution and a link back to the source article.</li>
+      <li>You may not scrape, mirror, republish or re-license Site content commercially without prior written permission.</li>
+      <li>You may not use the Site or its content to train machine-learning models without prior written permission.</li>
+    </ul>
+
+    <h2>5. Tools and calculators</h2>
+    <p>
+      The calculators and decision tools on the Site implement the formulae we cite in our
+      articles. They are provided "as is" for educational purposes. Their output is not a tax
+      filing, not an audit opinion, and not a substitute for professional advice. Verify the
+      output against your own records before acting on it.
+    </p>
+
+    <h2>6. Third-party links</h2>
+    <p>
+      The Site links to third-party content (gov.in statutory pages, broker pages, competitor
+      services). We do not control and are not responsible for third-party content. Inclusion of a
+      link is not an endorsement.
+    </p>
+
+    <h2>7. Limitation of liability</h2>
+    <p>
+      To the maximum extent permitted by Indian law, FnOTax India, its operators and contributors
+      will not be liable for any indirect, incidental, special, consequential or punitive damages,
+      or any loss of profits, revenue, data or goodwill, arising from your use of, or inability to
+      use, the Site or its content. Our aggregate liability for any direct damages will not exceed
+      ₹1,000.
+    </p>
+
+    <h2>8. Indemnity</h2>
+    <p>
+      You agree to indemnify and hold harmless FnOTax India from any claim arising out of your
+      breach of these terms or your misuse of the Site.
+    </p>
+
+    <h2>9. Changes</h2>
+    <p>
+      We may update these Terms. Material changes will be reflected in the <em>Last updated</em>
+      date at the top of this page. Continued use of the Site after changes constitutes acceptance
+      of the updated Terms.
+    </p>
+
+    <h2>10. Governing law and jurisdiction</h2>
+    <p>
+      These Terms are governed by Indian law. Disputes will be subject to the exclusive
+      jurisdiction of the courts of Bengaluru, Karnataka, India.
+    </p>
+
+    <h2>11. Contact</h2>
+    <p>
+      Questions about these Terms: <a href="mailto:hello@fnotax.com">hello@fnotax.com</a>.
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import HubArticlesList from '../../components/HubArticlesList.astro';
+import { hubCollectionSchema } from '../../lib/articles';
+
+const allArticles = await getCollection('articles');
+const collectionSchema = hubCollectionSchema(allArticles, {
+  url: 'https://fnotax.com/fno-turnover/',
+  hub: 'fno-turnover',
+  name: 'F&O Turnover — ICAI GN 2025 method',
+  description:
+    'Hub for ICAI-compliant F&O turnover calculation under GN 2025: favourable and unfavourable differences plus option-sale premium, with anti-double-counting where premium is already included in the transaction result. Linked to s.44AB (Act 2025 s.63) audit thresholds.',
+  breadcrumbLabel: 'F&O Turnover',
+});
+
+const faqs = [
+  {
+    q: 'What is the correct F&O turnover formula?',
+    a: 'For AY 2026-27 onward, ICAI GN 2025 includes favourable and unfavourable differences plus premium received on sale of options, with an anti-double-counting check where that premium is already included in the transaction result.',
+  },
+  {
+    q: 'Why do older guides show a different formula?',
+    a: 'Older guidance and broker summaries may follow an earlier ICAI position. AY 2026-27 onward should be checked against GN 2025 and the broker report should be reviewed to avoid counting option premium twice.',
+  },
+  {
+    q: 'Does turnover include brokerage and STT?',
+    a: 'No. Turnover is calculated on net P&L per trade, before brokerage, STT, GST, exchange charges and other costs. Those are separately deductible as business expenses in your P&L.',
+  },
+  {
+    q: 'Is my Zerodha tax P&L turnover figure correct?',
+    a: 'Broker reports can be useful, but check whether option-sale premium is already included in the trade result. The GN 2025 anti-double-counting point matters before relying on the number.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Turnover — ICAI GN 2025 Method (AY 2026-27)"
+  description="F&O turnover under ICAI GN 2025: favourable and unfavourable differences plus option-sale premium with anti-double-counting checks. Worked examples and calculator."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={collectionSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'F&O Turnover' },
+  ]} />
+
+  <h1>F&O Turnover</h1>
+  <p class="lede">
+    The right turnover formula, the wrong ones most blogs publish, and the
+    examples that show why it matters for audit applicability.
+  </p>
+
+  <h2>The correct formula</h2>
+  <div class="callout ok">
+    <h4>ICAI GN 2025</h4>
+    <p style="margin:0">
+      <strong>Turnover = favourable differences + unfavourable differences + option-sale premium,</strong>
+      subject to avoiding double-counting where the premium is already included in the transaction result.
+    </p>
+  </div>
+
+  <h2>Worked example</h2>
+  <table>
+    <thead>
+      <tr><th>Trade</th><th>P&L (₹)</th><th>Absolute (₹)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>NIFTY CE</td><td>+12,000</td><td>12,000</td></tr>
+      <tr><td>BANKNIFTY PE</td><td>-8,500</td><td>8,500</td></tr>
+      <tr><td>NIFTY Fut</td><td>+3,200</td><td>3,200</td></tr>
+      <tr><td>BANKNIFTY Fut</td><td>-15,000</td><td>15,000</td></tr>
+      <tr><td>Option-sale premium not already included</td><td>+5,000</td><td>5,000</td></tr>
+      <tr><td><strong>Turnover</strong></td><td><strong>Net before expenses: -8,300</strong></td><td><strong>43,700</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Articles in this hub</h2>
+  <div class="grid">
+    <a href="/articles/how-is-fo-turnover-calculated-for-income-tax-ay-2026-27-guide/" class="card">
+      <h3>F&O turnover calculator with ICAI formula and examples</h3>
+      <p>Step-by-step calculation logic with the formula written out.</p>
+    </a>
+    <a href="/articles/fo-tax-audit-options-turnover-calculation-2026-guide/" class="card">
+      <h3>Options turnover calculation for tax audit</h3>
+      <p>How option premium interacts with trade differences under current ICAI guidance.</p>
+    </a>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid">
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>F&O turnover calculator</h3>
+      <p>Upload broker P&L. Get ICAI-correct turnover in seconds.</p>
+    </a>
+    <a href="/tools/fno-audit-checker/" class="card">
+      <h3>Audit applicability checker</h3>
+      <p>Once you have your turnover, check whether audit applies.</p>
+    </a>
+  </div>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar</a></li>
+    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
+    <li><a href="/itr-3-for-traders/">ITR-3 for traders</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+  <HubArticlesList hub="fno-turnover" heading="More guides in this hub" />
+</BaseLayout>

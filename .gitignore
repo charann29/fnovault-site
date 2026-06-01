@@ -1,0 +1,37 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+*.egg-info/
+dist/
+build/
+
+# Large data files
+*.db
+*.db-shm
+*.db-wal
+*.db.before-*
+
+# Node
+node_modules/
+
+# Astro build output
+fnovault-site/dist/
+fnovault-site/.astro/
+
+# OS
+.DS_Store
+*.log
+
+# Patchright / playwright drivers
+**/patchright/driver/
+**/playwright/driver/
+
+# Torch / large ML libs — don't commit venv
+complete/fno-research-pipeline/fno-research/venv/
+complete/fno-research-pipeline/fno-research/data/
+complete/fno-research-pipeline/fno-research/output/
+complete/fno-research-pipeline/fno-research/logs/
+complete/fno-research-pipeline/fno-research/.cache/

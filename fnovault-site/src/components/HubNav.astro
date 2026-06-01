@@ -1,0 +1,125 @@
+---
+/**
+ * HubNav.astro
+ *
+ * Shows the parent hub link + all sibling articles in the same hub.
+ * Critical for SEO: gives Google a clear hub-spoke topical cluster.
+ */
+import { getCollection } from 'astro:content';
+import { visibleArticles } from '../lib/articles';
+
+export interface Props {
+  currentHub: string;
+  currentSlug?: string;
+}
+
+const { currentHub, currentSlug } = Astro.props;
+
+const hubMeta: Record<string, { label: string; href: string; description: string }> = {
+  'fno-tax': {
+    label: 'F&O Taxation',
+    href: '/fno-tax/',
+    description: 'Everything on how F&O income is taxed in India.',
+  },
+  'fno-loss': {
+    label: 'F&O Loss',
+    href: '/fno-loss/',
+    description: 'Loss set-off, carry-forward, and Schedule CFL handling.',
+  },
+  'fno-tax-audit': {
+    label: 'F&O Tax Audit',
+    href: '/fno-tax-audit/',
+    description: 'Section 44AB applicability, Form 3CD, audit workflow.',
+  },
+  'fno-turnover': {
+    label: 'F&O Turnover',
+    href: '/fno-turnover/',
+    description: 'ICAI GN 2025 turnover computation rules.',
+  },
+  'itr-3': {
+    label: 'ITR-3 for Traders',
+    href: '/itr-3-for-traders/',
+    description: 'Filing ITR-3 with F&O income, Schedule BP, due dates.',
+  },
+  'tools': {
+    label: 'Tools & Calculators',
+    href: '/tools/',
+    description: 'Free F&O turnover, audit, and ITR helpers.',
+  },
+  'general': {
+    label: 'F&O Tax Guides',
+    href: '/articles/',
+    description: 'All F&O tax guides.',
+  },
+};
+
+const hub = hubMeta[currentHub] ?? hubMeta['general'];
+
+const siblings = visibleArticles(await getCollection('articles'))
+  .filter((a) => a.data.hub === currentHub && a.slug !== currentSlug)
+  .sort((a, b) => (b.data.updated ?? '').localeCompare(a.data.updated ?? ''))
+  .slice(0, 10);
+---
+
+<nav class="hub-nav" aria-label="Hub navigation">
+  <div class="hub-header">
+    <span class="hub-eyebrow">In this hub:</span>
+    <a href={hub.href} class="hub-link">{hub.label} →</a>
+  </div>
+  {siblings.length > 0 && (
+    <ul class="hub-siblings">
+      {siblings.map((s) => (
+        <li>
+          <a href={`/articles/${s.slug}/`}>{s.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  )}
+</nav>
+
+<style>
+  .hub-nav {
+    margin: 2rem 0;
+    padding: 1rem 0;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-fg);
+    border-bottom: 1px solid var(--color-border-soft);
+    border-radius: 0;
+  }
+  .hub-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  .hub-eyebrow {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .hub-link {
+    color: var(--color-fg);
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .hub-link:hover { text-decoration: underline; }
+  .hub-siblings {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+  .hub-siblings a {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-muted-2);
+    font-size: 0.85rem;
+  }
+  .hub-siblings a:hover { text-decoration: underline; }
+</style>

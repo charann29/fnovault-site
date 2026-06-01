@@ -1,0 +1,13 @@
+---
+export interface Props {
+  items: { label: string; href: string }[];
+  heading?: string;
+}
+const { items, heading = 'On this page' } = Astro.props;
+---
+<aside class="toc">
+  <h4>{heading}</h4>
+  <ol>
+    {items.map((it) => <li><a href={it.href}>{it.label}</a></li>)}
+  </ol>
+</aside>

@@ -1,0 +1,187 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FAQ from '../../../components/FAQ.astro';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'F&O Turnover Calculator',
+  url: 'https://fnotax.com/tools/fno-turnover-calculator/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  description: 'Free F&O turnover calculator for Indian traders. Uses ICAI GN 2025 treatment: favourable and unfavourable differences, option-sale premium included with an anti-double-counting check.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+
+const faqs = [
+  {
+    q: 'What formula does this calculator use?',
+    a: 'For AY 2026-27 onward, it follows ICAI GN 2025: favourable and unfavourable differences, plus option-sale premium where it has not already been included in the transaction result.',
+  },
+  {
+    q: 'Can I use broker P&L totals instead of trade-by-trade data?',
+    a: 'Yes, if the broker report separately gives favourable differences, unfavourable differences, and option-sale premium or already states that premium is included in the trade result. If not, use the detailed report.',
+  },
+  {
+    q: 'Is my P&L data stored?',
+    a: 'No. This page uses manual values entered in the browser and does not upload files.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Turnover Calculator (ICAI GN 2025) — Free"
+  description="Free F&O turnover calculator using ICAI GN 2025: favourable and unfavourable differences plus option-sale premium with anti-double-counting checks."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={webAppSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'F&O Turnover Calculator' },
+  ]} />
+
+  <h1>F&O Turnover Calculator</h1>
+  <p class="lede">
+    Free manual calculator for the ICAI GN 2025 turnover method. Runs in your browser.
+  </p>
+
+  <div class="callout ok">
+    <h4>GN 2025 formula</h4>
+    <p style="margin:0">
+      Turnover = favourable differences + unfavourable differences + option-sale
+      premium, unless that premium is already included in the transaction result.
+    </p>
+  </div>
+
+  <form class="tool-form" data-turnover-calculator>
+    <label>
+      Favourable differences (profit trades)
+      <input inputmode="decimal" name="favourable" placeholder="0" />
+    </label>
+    <label>
+      Unfavourable differences (loss trades, positive number)
+      <input inputmode="decimal" name="unfavourable" placeholder="0" />
+    </label>
+    <label>
+      Option-sale premium not already included
+      <input inputmode="decimal" name="premium" placeholder="0" />
+    </label>
+    <label class="check-row">
+      <input type="checkbox" name="premiumIncluded" />
+      My broker P&L already includes option-sale premium in the trade result
+    </label>
+    <button class="tool-button" type="submit">Calculate turnover</button>
+    <output class="tool-result" data-result aria-live="polite">Turnover: Rs. 0</output>
+  </form>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Enter favourable and unfavourable differences from your broker report.</li>
+    <li>Add option-sale premium only if your report has not already included it.</li>
+    <li>You get a GN 2025 turnover estimate for audit-threshold checks.</li>
+    <li>Use it to check <a href="/tools/fno-audit-checker/">audit applicability</a>.</li>
+  </ol>
+
+  <h2>Why the formula matters</h2>
+  <p>
+    AY 2026-27 onward uses the ICAI GN 2025 position. Option-sale premium is
+    included, but it should not be counted twice where the broker P&L already
+    includes it in the per-trade result. See
+    <a href="/fno-turnover/">F&O turnover</a> for the full background.
+  </p>
+
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/tools/fno-audit-checker/">Audit applicability checker</a></li>
+    <li><a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a></li>
+    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+
+  <script is:inline>
+    const form = document.querySelector('[data-turnover-calculator]');
+    if (form) {
+      const result = form.querySelector('[data-result]');
+      const favourable = form.querySelector('[name="favourable"]');
+      const unfavourable = form.querySelector('[name="unfavourable"]');
+      const premiumInput = form.querySelector('[name="premium"]');
+      const premiumIncluded = form.querySelector('[name="premiumIncluded"]');
+      const readAmount = (input) => {
+        const value = Number.parseFloat(input.value.replace(/,/g, ''));
+        return Number.isFinite(value) ? Math.max(value, 0) : 0;
+      };
+      const format = (value) => new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0,
+      }).format(value);
+      const update = () => {
+        const premium = premiumIncluded.checked ? 0 : readAmount(premiumInput);
+        const turnover = readAmount(favourable) + readAmount(unfavourable) + premium;
+        result.textContent = `Turnover: ${format(turnover)}`;
+      };
+      form.addEventListener('input', update);
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        update();
+      });
+      update();
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .tool-form {
+    border: 1px solid var(--color-fg);
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+    padding: 1rem;
+  }
+  .tool-form label {
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .tool-form input[type="text"],
+  .tool-form input:not([type]) {
+    border: 1px solid var(--color-fg);
+    border-radius: 0;
+    font: inherit;
+    padding: 0.6rem;
+  }
+  .tool-form .check-row {
+    align-items: start;
+    display: flex;
+    gap: 0.6rem;
+    font-weight: 500;
+  }
+  .tool-button {
+    background: var(--color-fg);
+    border: 1px solid var(--color-fg);
+    color: var(--color-bg);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.75rem 1rem;
+  }
+  .tool-button:hover,
+  .tool-button:focus-visible {
+    background: var(--color-bg);
+    color: var(--color-fg);
+  }
+  .tool-result {
+    border-top: 1px solid var(--color-fg);
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding-top: 1rem;
+  }
+</style>

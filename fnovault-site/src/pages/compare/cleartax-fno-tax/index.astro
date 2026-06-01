@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'ClearTax vs FnOTax India for F&O traders',
+  description: 'A practical comparison of broad tax content and a source-first F&O tax research site.',
+  datePublished: '2026-05-29',
+  dateModified: '2026-05-30',
+  author: { '@type': 'Organization', name: 'FnOTax India' },
+};
+---
+<BaseLayout
+  title="ClearTax vs FnOTax India — F&O tax guide comparison"
+  description="ClearTax covers a broad set of tax topics. FnOTax India focuses narrowly on F&O turnover, audit, ITR-3, loss set-off, and source-linked tax decisions."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={articleSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Compare', href: '/' },
+    { label: 'vs ClearTax' },
+  ]} />
+
+  <h1>ClearTax vs FnOTax India</h1>
+  <p class="lede">
+    ClearTax is broad tax content and filing infrastructure. FnOTax India is a
+    narrow F&O tax research site for traders who need source-linked decisions.
+  </p>
+
+  <div class="callout ok">
+    <h4>Short answer</h4>
+    <p>
+      Use ClearTax when you want a broad tax platform. Use FnOTax India when
+      your immediate question is F&O-specific: turnover, tax audit, ITR-3,
+      ITR-4 eligibility, loss set-off, or source-backed treatment of the 2025
+      Act transition.
+    </p>
+  </div>
+
+  <h2>What is different</h2>
+  <table>
+    <thead>
+      <tr><th>Topic</th><th>ClearTax</th><th>FnOTax India</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>F&O turnover formula</td>
+        <td>Covered as part of a broader tax-content library.</td>
+        <td>Dedicated turnover guides with ICAI GN 2025 treatment and anti-double-counting notes.</td>
+      </tr>
+      <tr>
+        <td>Audit applicability</td>
+        <td>Broad explanations across business tax topics.</td>
+        <td>F&O-specific audit checks for turnover, cash tests, and Section 44AD history.</td>
+      </tr>
+      <tr>
+        <td>ITR form choice</td>
+        <td>General ITR guidance for many taxpayer types.</td>
+        <td>Trader-focused ITR-3 vs ITR-4 guidance, including loss and presumptive restrictions.</td>
+      </tr>
+      <tr>
+        <td>Source trail</td>
+        <td>Often optimized for quick answers and filing journeys.</td>
+        <td>Shows official-source framing and keeps unverified claims out of indexable pages.</td>
+      </tr>
+      <tr>
+        <td>Best use case</td>
+        <td>Broad tax discovery and filing workflows.</td>
+        <td>Pre-filing issue spotting for active F&O traders.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>How to use this page</h2>
+  <p>
+    This is not a claim that one platform is universally better. The point is
+    narrower: F&O traders often need a source-first answer before they decide
+    which form to file, whether audit applies, and how losses should flow.
+    FnOTax India is built for that pre-filing research step.
+  </p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
+    <li><a href="/fno-turnover/">F&O turnover (the correct formula)</a></li>
+    <li><a href="/fno-tax-audit/">F&O tax audit (with 44AD trap)</a></li>
+    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
+  </ul>
+</BaseLayout>

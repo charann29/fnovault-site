@@ -1,0 +1,393 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import HubNav from '../../components/HubNav.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import ArticleCTA from '../../components/ArticleCTA.astro';
+import { visibleArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = visibleArticles(await getCollection('articles'));
+  return articles.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await entry.render();
+const data = entry.data;
+
+const hubLabels: Record<string, string> = {
+  'fno-tax': 'F&O Taxation',
+  'fno-loss': 'F&O Loss',
+  'fno-tax-audit': 'F&O Tax Audit',
+  'fno-turnover': 'F&O Turnover',
+  'itr-3': 'ITR-3 for Traders',
+  'tools': 'Tools',
+  'general': 'F&O Tax Guides',
+};
+const hubHrefs: Record<string, string> = {
+  'fno-tax': '/fno-tax/',
+  'fno-loss': '/fno-loss/',
+  'fno-tax-audit': '/fno-tax-audit/',
+  'fno-turnover': '/fno-turnover/',
+  'itr-3': '/itr-3-for-traders/',
+  'tools': '/tools/',
+  'general': '/articles/',
+};
+
+const hub = data.hub ?? 'general';
+const hasActualReviewer = data.review_status === 'ca_reviewed' && Boolean(data.reviewed_by);
+const authorName = hasActualReviewer ? data.reviewed_by : 'FnOTax India Editorial Board';
+const isSourceVerified = data.review_status === 'source_verified' || data.review_status === 'ca_reviewed';
+const bodyHasFaqSection = headings?.some((h) =>
+  h.depth === 2 && /^(?:\d+\.\s*)?(?:faq|frequently asked questions)\b/i.test(h.text.trim())
+);
+const shouldRenderFaqBlock = Boolean(data.faq_schema?.length && !bodyHasFaqSection);
+
+// Canonical statute citations injected for every source-verified article. These
+// support the dual-citation framing (1961 Act + 2025 Act) used in the body
+// templates and surface in JSON-LD without the article itself having to list
+// them in geo_sources.
+const STATUTORY_CITATIONS = [
+  'https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf',
+  'https://www.incometaxindia.gov.in/income-tax-act-20251',
+  'https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025',
+];
+
+const geoCitationUrls = (data.geo_sources ?? []).map((source) => source.url);
+const citationUrls = isSourceVerified
+  ? Array.from(new Set([...geoCitationUrls, ...STATUTORY_CITATIONS]))
+  : geoCitationUrls;
+
+// Author entity — editorial board scaffold. Real Person upgrades land here
+// once an external CA reviewer (with verifiable ICAI membership) is engaged.
+// Until then, the board carries an explicit knowsAbout / area-of-expertise
+// signal so Google can attribute YMYL authority to the publishing entity
+// rather than treating the page as anonymous.
+const authorEntity = hasActualReviewer
+  ? {
+      '@type': 'Person',
+      name: authorName,
+      ...(data.reviewer_credential ? { hasCredential: data.reviewer_credential } : {}),
+      ...(data.reviewer_url ? { url: data.reviewer_url, sameAs: [data.reviewer_url] } : {}),
+    }
+  : {
+      '@type': 'EditorialBoard',
+      name: authorName,
+      url: 'https://fnotax.com/about/editorial/',
+      knowsAbout: [
+        'Income-tax Act 1961',
+        'Income-tax Act 2025',
+        'F&O turnover calculation',
+        'Section 44AB tax audit',
+        'ITR-3 filing',
+        'ICAI Guidance Note on Tax Audit',
+      ],
+    };
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.meta_description ?? data.title,
+  datePublished: data.published ?? data.updated ?? '2026-05-29',
+  dateModified: data.updated ?? '2026-05-29',
+  author: authorEntity,
+  publisher: {
+    '@type': 'Organization',
+    name: 'FnOTax India',
+    url: 'https://fnotax.com',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://fnotax.com/logo.png',
+    },
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://fnotax.com/articles/${entry.slug}/`,
+  },
+  keywords: [data.primary_keyword, ...(data.secondary_keywords ?? [])]
+    .filter(Boolean)
+    .join(', '),
+  articleSection: hubLabels[hub],
+  inLanguage: 'en-IN',
+  isAccessibleForFree: true,
+  citation: citationUrls,
+  about: {
+    '@type': 'Thing',
+    name: 'F&O Tax (India)',
+  },
+  audience: {
+    '@type': 'Audience',
+    audienceType: 'Retail F&O Traders in India',
+  },
+  // Speakable surfaces voice-search answers from the Quick Answer block + FAQ.
+  // Google Assistant + voice surfaces (e.g. "Hey Google, what is F&O turnover")
+  // route to whoever has Speakable markup pointing at concise, factual nodes.
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['.answer-box', '.faq-section'],
+    xpath: [
+      "/html/head/title",
+      "//*[@class='answer-box']",
+    ],
+  },
+};
+
+// HowTo schema is conditionally emitted for procedural intent articles
+// (filing, calculating, replying to notices, reconciling AIS). It pulls steps
+// from the article's headings (h2/h3) when title intent is procedural — this
+// is the single highest-ROI rich result for "how to" queries.
+const proceduralIntent = /^(how to|step by step|filing|calculate|calculating|reply|respond|reconcile|rectify|switch)/i.test(data.title)
+  || data.hub === 'itr-3'
+  || /how-to-|step-by-step|filing-|switching-|rectify-/.test(entry.slug);
+
+const howToSchema = proceduralIntent && isSourceVerified && headings?.length >= 3
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: data.title,
+      description: data.meta_description ?? data.geo_answer ?? data.title,
+      totalTime: 'PT30M',
+      inLanguage: 'en-IN',
+      step: headings
+        .filter((h) => h.depth === 2)
+        .slice(0, 8)
+        .map((h, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: h.text,
+          url: `https://fnotax.com/articles/${entry.slug}/#${h.slug}`,
+        })),
+    }
+  : null;
+
+const faqSchema =
+  data.faq_schema && data.faq_schema.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: data.faq_schema.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      }
+    : null;
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: hubLabels[hub], href: hubHrefs[hub] },
+  { label: data.title, href: `/articles/${entry.slug}/` },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.label,
+    item: `https://fnotax.com${b.href}`,
+  })),
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'FnOTax India',
+  alternateName: 'fnotax.com',
+  url: 'https://fnotax.com',
+  logo: 'https://fnotax.com/logo.png',
+  sameAs: [
+    'https://fnotax.com',
+  ],
+  knowsAbout: [
+    'Income-tax Act 1961',
+    'Income-tax Act 2025',
+    'F&O turnover calculation',
+    'Tax audit under Section 44AB / Section 63',
+    'ITR-3 filing for traders',
+    'ICAI Guidance Note on Tax Audit',
+    'CBDT circulars and notifications',
+  ],
+  description:
+    'Source-verified F&O taxation, ITR-3 filing and tax-audit guidance for Indian retail traders, citing Income-tax Act 1961, Income-tax Act 2025 and CBDT/ICAI sources.',
+};
+
+// LegalService is only attached to source-verified pages — it telegraphs to
+// Google that this property serves a regulated domain (Indian income-tax
+// compliance) and reinforces E-E-A-T without over-claiming.
+const legalServiceSchema = isSourceVerified
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'LegalService',
+      name: 'FnOTax India — Source-Verified Tax Guidance',
+      url: 'https://fnotax.com',
+      areaServed: { '@type': 'Country', name: 'India' },
+      serviceType: 'Income-tax compliance guidance for F&O traders',
+      provider: {
+        '@type': 'Organization',
+        name: 'FnOTax India',
+        url: 'https://fnotax.com',
+      },
+    }
+  : null;
+
+const schemas = [
+  articleSchema,
+  breadcrumbSchema,
+  organizationSchema,
+  ...(faqSchema ? [faqSchema] : []),
+  ...(howToSchema ? [howToSchema] : []),
+  ...(legalServiceSchema ? [legalServiceSchema] : []),
+];
+---
+
+  <BaseLayout
+  title={`${data.title} — FnOTax India`}
+  description={data.meta_description ?? data.title}
+  updated={data.updated}
+  schema={schemas}
+  noindex={data.noindex ?? true}
+  verified={data.review_status === 'source_verified' || data.review_status === 'ca_reviewed'}
+  wide={true}
+  articleGrid={true}
+  hideMeta={true}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <article class="prose">
+    <h1>{data.title}</h1>
+
+    <p class="byline">
+      By <strong>{authorName}</strong>
+      {data.updated && <span> · Updated {data.updated}</span>}
+      {data.hub && <span> · <a href={hubHrefs[hub]}>{hubLabels[hub]}</a></span>}
+    </p>
+
+    {data.draft && (
+      <p class="draft-banner">
+        Source review pending. This page is not included in search indexing until
+        official-source checks are complete.
+      </p>
+    )}
+
+    {data.geo_answer && (
+      <aside class="answer-box" aria-label="Quick answer">
+        <strong>Quick answer</strong>
+        {data.geo_answer}
+      </aside>
+    )}
+
+    <HubNav currentHub={hub} currentSlug={entry.slug} />
+
+    <ArticleCTA type={data.lead_capture} />
+
+    <Content />
+
+    <ArticleCTA type={data.lead_capture} />
+
+    {shouldRenderFaqBlock && (
+      <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        <dl class="faq">
+          {data.faq_schema?.map((f) => (
+            <>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    <RelatedArticles
+      currentSlug={entry.slug}
+      currentHub={hub}
+      currentKeywords={[data.primary_keyword, ...(data.secondary_keywords ?? [])].filter(Boolean) as string[]}
+      limit={5}
+    />
+  </article>
+
+  <Fragment slot="rail">
+    <div class="rail-card">
+      <h4>On this page</h4>
+      <ol>
+        {headings?.filter((h) => h.depth === 2).slice(0, 10).map((h) => (
+          <li><a href={`#${h.slug}`}>{h.text}</a></li>
+        ))}
+      </ol>
+    </div>
+    <div class="rail-card">
+      <h4>Quality</h4>
+      <p style="margin: 0 0 8px; color: var(--c-ink); font-weight: 600; font-size: 13px;">
+        {data.review_status?.replaceAll('_', ' ') ?? 'pipeline draft'}
+      </p>
+      <p style="margin: 0; font-size: 12px; line-height: 1.5;">
+        Source confidence: {data.source_confidence?.replaceAll('_', ' ') ?? 'needs source verification'}
+      </p>
+    </div>
+    {data.geo_sources && data.geo_sources.length > 0 && (
+      <div class="rail-card">
+        <h4>Primary sources</h4>
+        <ul style="list-style: none; padding-left: 0;">
+          {data.geo_sources.map((source) => (
+            <li><a href={source.url} rel="nofollow noopener" target="_blank">{source.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </Fragment>
+</BaseLayout>
+
+<style>
+  .draft-banner {
+    background: var(--c-cream);
+    border-left: 3px dashed var(--c-coral);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    font-family: var(--font-sans);
+    border-radius: var(--r-md);
+  }
+  .byline {
+    color: var(--c-muted);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    margin: 0 0 32px;
+  }
+  .byline a { color: var(--c-link); text-decoration: none; }
+  .byline a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .byline strong { color: var(--c-ink); font-weight: 600; }
+  .faq-section {
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid var(--c-hairline);
+  }
+  .prose :global(a) {
+    color: var(--c-link);
+    text-decoration: underline;
+    text-decoration-color: rgba(27, 97, 201, 0.3);
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    text-decoration-color: var(--c-link-active);
+    color: var(--c-link-active);
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--c-body);
+  }
+</style>

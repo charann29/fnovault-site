@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-29';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  url: 'https://fnotax.com/contact/',
+  name: 'Contact FnOTax India',
+  inLanguage: 'en-IN',
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'FnOTax India',
+    url: 'https://fnotax.com',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'editorial',
+        email: 'editorial@fnotax.com',
+        availableLanguage: ['en-IN'],
+        areaServed: 'IN',
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'hello@fnotax.com',
+        availableLanguage: ['en-IN'],
+        areaServed: 'IN',
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'privacy',
+        email: 'privacy@fnotax.com',
+        availableLanguage: ['en-IN'],
+        areaServed: 'IN',
+      },
+    ],
+  },
+};
+---
+<BaseLayout
+  title="Contact FnOTax India"
+  description="Contact channels for FnOTax India — editorial corrections, general enquiries, privacy and data requests, and reviewer onboarding."
+  schema={contactSchema}
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }]} />
+  <article class="prose">
+    <h1>Contact FnOTax India</h1>
+
+    <h2>Editorial corrections and reviewer onboarding</h2>
+    <p>
+      If you have spotted a factual or statutory error in any indexable article, or you are a
+      practising Chartered Accountant interested in reviewing articles, write to
+      <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a> with the URL, the disputed
+      claim, and your source. See our <a href="/about/editorial/">corrections policy</a>.
+    </p>
+
+    <h2>General enquiries</h2>
+    <p>
+      For everything else — product feedback, tool issues, partnership enquiries — write to
+      <a href="mailto:hello@fnotax.com">hello@fnotax.com</a>.
+    </p>
+
+    <h2>Privacy and data requests</h2>
+    <p>
+      For data access, correction or deletion requests under the Digital Personal Data Protection
+      Act 2023, write to <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>. See our
+      <a href="/privacy/">privacy policy</a> for the full process and timelines.
+    </p>
+
+    <h2>Response times</h2>
+    <ul>
+      <li>Editorial corrections — acknowledgement within 3 working days; published correction within 10 working days of confirming the error.</li>
+      <li>General enquiries — within 5 working days.</li>
+      <li>Privacy and data requests — within 30 calendar days as required by the DPDP Act 2023.</li>
+    </ul>
+
+    <h2>What we do not handle</h2>
+    <p>
+      We do not file income-tax returns on your behalf, do not perform statutory audits, and do not
+      represent taxpayers before the income-tax department. Please consult a practising Chartered
+      Accountant for filing, audit, and representation. See our <a href="/disclaimer/">disclaimer</a>.
+    </p>
+  </article>
+</BaseLayout>

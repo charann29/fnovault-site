@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<BaseLayout
+  title="F&O Tax Tools — calculators and checkers for Indian F&O traders"
+  description="Free tools for Indian F&O traders: turnover calculator (ICAI GN 2025), audit applicability checker (with 44AD trap), loss set-off checker, ITR-3 vs ITR-4 checker."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Tools' }]} />
+
+  <h1>F&O Tax Tools</h1>
+  <p class="lede">Free, browser-based tools. Your data never leaves your device.</p>
+
+  <div class="grid">
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>F&O turnover calculator</h3>
+      <p>ICAI GN 2025 formula with option-premium anti-double-counting.</p>
+    </a>
+    <a href="/tools/fno-audit-checker/" class="card">
+      <h3>Audit applicability checker</h3>
+      <p>7-scenario decision tree with the 44AD(4) trap built in.</p>
+    </a>
+    <a href="/tools/fno-loss-set-off-checker/" class="card">
+      <h3>Loss set-off checker</h3>
+      <p>Which heads offset what, and whether you preserve carry forward.</p>
+    </a>
+    <a href="/tools/itr-3-vs-itr-4-checker/" class="card">
+      <h3>ITR-3 vs ITR-4 checker</h3>
+      <p>Which form actually applies for your situation.</p>
+    </a>
+  </div>
+</BaseLayout>

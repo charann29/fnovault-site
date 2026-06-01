@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-30';
+
+const methodologySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'How FnOTax India verifies every article — methodology and source ladder',
+  description:
+    'Five-step source verification methodology used by FnOTax India: statutory text, rules and forms, CBDT clarifications, ICAI guidance, and e-Filing portal evidence — plus our dual-citation framing between the Income-tax Act 1961 and the Income-tax Act 2025.',
+  inLanguage: 'en-IN',
+  datePublished: updated,
+  dateModified: updated,
+  url: 'https://fnotax.com/methodology/',
+  author: { '@type': 'EditorialBoard', name: 'FnOTax India Editorial Board' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'FnOTax India',
+    url: 'https://fnotax.com',
+    logo: { '@type': 'ImageObject', url: 'https://fnotax.com/logo.png' },
+  },
+  proficiencyLevel: 'Expert',
+  citation: [
+    'https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf',
+    'https://www.incometaxindia.gov.in/income-tax-act-20251',
+    'https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025',
+    'https://www.incometaxindia.gov.in/notifications',
+    'https://www.incometaxindia.gov.in/documents/20117/43120/Updated-FQAs-on-Interplay%26Transitions.pdf',
+    'https://www.incometaxindia.gov.in/circulars',
+    'https://www.incometaxindia.gov.in/income-tax-returns',
+  ],
+};
+---
+<BaseLayout
+  title="Methodology — How FnOTax India verifies every article"
+  description="Our five-step source verification ladder: statutory text, rules and forms, CBDT clarifications, ICAI guidance, and e-Filing portal evidence. Plus our dual-citation framing between the Income-tax Act 1961 and the Income-tax Act 2025."
+  schema={methodologySchema}
+  ay="AY 2026-27"
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Methodology', href: '/methodology/' }]} />
+
+  <article class="prose">
+    <h1>Methodology: how we verify every article</h1>
+
+    <aside class="answer-box" aria-label="Quick answer">
+      <strong>Quick answer:</strong> Every published article on FnOTax India passes a five-step
+      source verification ladder: primary statutory text → Rules and forms → CBDT clarifications →
+      ICAI guidance → e-Filing portal evidence. Articles that fail any step are kept out of the
+      public article index until they are corrected and rechecked.
+    </aside>
+
+    <h2>The source ladder</h2>
+
+    <h3>Step 1 — Primary statutory text</h3>
+    <p>
+      Every claim is first traced to the verbatim text of the relevant section in the underlying
+      Act. For AY 2025-26 returns and earlier, that is the
+      <a href="https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf" rel="nofollow noopener" target="_blank">Income-tax Act 1961 (India Code consolidated PDF)</a>.
+      For AY 2026-27 returns onwards, it is the
+      <a href="https://www.incometaxindia.gov.in/income-tax-act-20251" rel="nofollow noopener" target="_blank">Income-tax Act 2025 (CBDT official landing)</a>.
+      The
+      <a href="https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025" rel="nofollow noopener" target="_blank">CBDT 1961-↔-2025 provisions concordance utility</a>
+      is used to confirm section mapping.
+    </p>
+
+    <h3>Step 2 — Rules and forms</h3>
+    <p>
+      Procedural and form-level claims are cross-checked against the Income-tax Rules 1962 (for
+      AY 2025-26 and earlier) and the Income-tax Rules 2026 as listed on the
+      <a href="https://www.incometaxindia.gov.in/notifications" rel="nofollow noopener" target="_blank">CBDT Notifications index</a>
+      (in force from 1 April 2026 for AY 2026-27 onwards).
+    </p>
+
+    <h3>Step 3 — CBDT clarifications</h3>
+    <p>
+      Due-date, threshold and interpretation claims are cross-checked with the latest CBDT
+      circulars and the
+      <a href="https://www.incometaxindia.gov.in/documents/20117/43120/Updated-FQAs-on-Interplay%26Transitions.pdf" rel="nofollow noopener" target="_blank">CBDT FAQs on Interplay & Transitions — Income-tax Act 2025</a>.
+      Specific circulars and notified ITR forms are tracked on the
+      <a href="https://www.incometaxindia.gov.in/circulars" rel="nofollow noopener" target="_blank">CBDT Circulars index</a>
+      and the
+      <a href="https://www.incometaxindia.gov.in/income-tax-returns" rel="nofollow noopener" target="_blank">CBDT Income Tax Returns page</a>.
+    </p>
+
+    <h3>Step 4 — ICAI professional guidance</h3>
+    <p>
+      F&O turnover formulae and tax-audit procedural items are verified against the ICAI Guidance
+      Note on Tax Audit. For AY 2026-27 onward, we default to the GN 2025 treatment: option-sale
+      premium is included, while avoiding double-counting where that premium is already included
+      in the transaction result. Earlier ICAI positions are used only for prior-year context.
+    </p>
+
+    <h3>Step 5 — e-Filing portal evidence</h3>
+    <p>
+      Where a claim depends on what the e-Filing portal actually does — form fields, validation
+      rules, JSON schema, downloadable utilities — we cite the relevant page on
+      <a href="https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns" rel="nofollow noopener" target="_blank">incometax.gov.in</a>.
+    </p>
+
+    <h2>Dual-citation framing (1961 + 2025 Act)</h2>
+    <p>
+      The Income-tax Act 1961 stands repealed from 1 April 2026 by Section 536 of the Income-tax Act
+      2025. The 2025 Act commences on the same date. This produces a clean cut-over:
+    </p>
+    <ul>
+      <li><strong>AY 2025-26</strong> (FY 2024-25 income) — 1961 Act applies.</li>
+      <li><strong>AY 2026-27 onwards</strong> (FY 2025-26 income and later) — 2025 Act applies.</li>
+    </ul>
+    <p>
+      Every article that touches a statutory section names both the 1961 section and its 2025
+      successor with the relevant AY cut-over. The most consequential changes for F&O traders are:
+    </p>
+    <ul>
+      <li>Section 43(5) speculative-transaction definition → Sections 2(31) and 2(33). The recognised-stock-exchange F&O carve-out survives unchanged.</li>
+      <li>Section 44AA books-of-account requirement → Section 62.</li>
+      <li>Section 44AB tax audit (thresholds ₹1 cr / ₹10 cr / ₹50 L) → Section 63. Thresholds carry over verbatim.</li>
+      <li>Sections 44AD / 44ADA / 44AE presumptive taxation → Section 58.</li>
+      <li>Sections 70 / 71 / 71(2A) / 72 / 73 / 73A / 74 loss set-off and carry-forward → Sections 108-114.</li>
+      <li>Section 80 timely-return rule → Section 117.</li>
+      <li>Section 139(1) ITR filing → Section 263(1).</li>
+      <li>Section 143(1)(a)(iii) intimation → Section 270(1)(a)(iv).</li>
+      <li><strong>Section 271B audit-failure penalty → Section 428(c) audit-failure fee.</strong> The character changed from a penalty (uncapped, with Section 273B defence) to a fee (₹75,000 if delay ≤ 1 month, ₹1,50,000 thereafter, no Section 273B defence). This is one of the most consequential 1961-→-2025 shifts for F&O traders and we flag it on every audit-route article.</li>
+    </ul>
+
+    <h2>Publication gate</h2>
+    <p>
+      Our quality gate sorts every article into one of three publication states. Only fully verified
+      articles are published in the article index.
+    </p>
+    <ul>
+      <li><strong>Published.</strong> Passed all five ladder steps. Carries inline official-source citations, dual-citation framing, audit-fee callout on audit-route articles, and full JSON-LD schema.</li>
+      <li><strong>Supporting.</strong> Useful supporting page that has not yet met the verified-publication threshold. It is kept out of the public article index until promoted.</li>
+      <li><strong>Archived.</strong> Off-topic, duplicated, or superseded by a verified canonical article. It is not part of the public article index.</li>
+    </ul>
+
+    <h2>What forces a re-verification</h2>
+    <ul>
+      <li>New CBDT circular or notification affecting a covered topic.</li>
+      <li>New ICAI Guidance Note revision (we are tracking the 2025 ICAI GN edition).</li>
+      <li>New ITR utility release or JSON schema change on the e-Filing portal.</li>
+      <li>Reader correction (see <a href="/about/editorial/">corrections policy</a>).</li>
+    </ul>
+
+    <h2>Inspecting our sources</h2>
+    <p>
+      Each source-verified article lists its official sources in the article body and exposes
+      additional citations through its JSON-LD <code>Article.citation</code> field.
+    </p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The ITR-3 instructions booklet for AY 2026-27 has not yet been published by CBDT (expected mid-late June 2026). Articles that depend on it carry an explicit "subject to AY 2026-27 instructions" callout.</li>
+      <li>The ICAI Guidance Note on Tax Audit can change the procedural treatment of turnover. For AY 2026-27 onward, we use the GN 2025 option-premium treatment and retain earlier guidance only for prior-year context.</li>
+      <li>Statutory interpretation can change with case law and CBDT clarifications. We update articles when new authoritative material is published — readers should re-check the dated articles they relied on if their filing position is contested.</li>
+    </ul>
+  </article>
+</BaseLayout>

@@ -1,0 +1,246 @@
+# ============================================================
+# F&O Research Pipeline Configuration
+# ============================================================
+
+project:
+  name: fno-tax-research
+  data_dir: data
+  output_dir: output
+  log_dir: data/logs
+
+database:
+  path: data/corpus.db
+  checkpoint_interval: 100   # save after every N documents
+
+scraping:
+  # Politeness
+  respect_robots: true
+  request_delay_min: 1.0
+  request_delay_max: 3.0
+  max_retries: 3
+  timeout_seconds: 30
+  
+  # Concurrency
+  max_concurrent_per_domain: 2
+  max_concurrent_global: 10
+  
+  # User agents — rotate
+  user_agents:
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+google_serp:
+  enabled: true              # SerpAPI free tier; capped via SERPAPI_MAX_SEARCHES env (default 200)
+  results_per_keyword: 30
+  geo: "in"
+  hl: "en"
+  pull_paa: true             # People Also Ask
+  pull_related: true         # Related Searches
+  pull_autocomplete: true    # Google Suggest
+
+# Target high-value tax content domains for deep crawling
+target_domains:
+  tier_1_authoritative:
+    - cleartax.in
+    - quicko.com
+    - taxbuddy.com
+    - tax2win.in
+    - taxguru.in
+    - taxmann.com
+    - incometaxindia.gov.in
+    - cbic.gov.in
+    - icai.org
+  
+  tier_2_specialist:
+    - patronaccounting.com
+    - fintaxpro.in
+    - legaladda.com
+    - legalkamkaj.com
+    - vakiladda.com
+    - balakrishnaandco.com
+    - casahuja.com
+    - ncagrawal.com
+    - indiafilings.com
+    - savetaxs.com
+    - computaxonline.com
+    - caalley.com
+    - a2ztaxcorp.net
+  
+  tier_3_community:
+    - tradingqna.com         # Zerodha forum
+    - madefortrade.in
+    - caclubindia.com
+    - taxtmi.com
+  
+  tier_4_brokers:
+    - zerodha.com/z-connect  # Z-Connect blog
+    - groww.in/blog
+    - upstox.com/blog
+    - angelone.in/blog
+    - dhan.co/blog
+
+reddit:
+  enabled: false             # disabled: no Reddit API credentials in keyless mode
+  subreddits:
+    - IndiaTax
+    - IndianStreetBets
+    - IndiaInvestments
+    - personalfinanceindia
+    - IndianStockMarket
+    - StockMarketIndia
+    - IndiaGrows
+    - SecurityAnalysis
+    - DalalStreetTalks
+  keywords:
+    - "F&O"
+    - "futures and options"
+    - "ITR-3"
+    - "ITR 3"
+    - "44AB"
+    - "44AD"
+    - "tax audit"
+    - "advance tax"
+    - "139(9)"
+    - "143(1)"
+    - "AIS mismatch"
+    - "Zerodha tax"
+    - "Quicko"
+    - "ClearTax"
+    - "F&O loss carry forward"
+    - "Schedule CFL"
+    - "Schedule BP"
+  date_after: "2020-01-01"
+  min_score: 1
+  pull_comments: true
+  max_comments_per_post: 50
+
+youtube:
+  enabled: true               # keyless via yt-dlp
+  search_keywords:        # Will pull top 50 per keyword
+    - "F&O income tax filing"
+    - "ITR-3 F&O"
+    - "F&O tax audit"
+    - "F&O loss carry forward"
+    - "Zerodha tax filing"
+    - "F&O turnover calculation"
+    - "futures options tax India"
+    - "F&O ITR filing 2026"
+    - "tax audit 44AB F&O"
+    - "F&O traders tax"
+  target_channels:        # Will pull all videos from these channels
+    - "@FinTaxPro"
+    - "@CAAnoopBhatia"
+    - "@labourlawadvisor"
+    - "@cleartax"
+    - "@MyOnlineCA"
+    - "@CASumitSharma"
+    - "@CAGuruJi"
+    - "@TaxPundit"
+    - "@QuickoOfficial"
+    - "@taxbuddyindia"
+  pull_transcripts: true
+  pull_top_comments: 30
+
+twitter:
+  enabled: false             # disabled: nitter dead, no API key
+  search_queries:
+    - "F&O tax India"
+    - "ITR-3 F&O"
+    - "Zerodha tax P&L"
+    - "tax audit F&O"
+    - "44AB F&O"
+    - "F&O loss carry forward"
+    - "Quicko F&O"
+    - "ClearTax F&O"
+    - "AIS mismatch F&O"
+    - "139(9) defective"
+  follow_handles:
+    - abhishekrajaram
+    - TaxationUpdates
+    - FinTaxPro
+    - CAclubindia
+    - cleartax_in
+    - quickofin
+    - Nithin0dha
+    - CA_HelpZone
+    - TaxmannIndia
+    - CAGuruJi_IN
+  min_likes: 3
+  date_after: "2023-01-01"
+
+quora:
+  search_queries:
+    - "F&O tax India"
+    - "ITR-3 futures options"
+    - "tax audit F&O"
+    - "F&O loss carry forward"
+    - "44AD F&O"
+    - "Zerodha tax filing"
+  max_answers_per_question: 5
+
+telegram:
+  enabled: false             # disabled: no Telegram API credentials
+  channels:               # Public channels only
+    - "@SensibullTraders"
+    - "@ZerodhaBytes"
+    - "@dhantrading"
+    - "@StreetBets"
+    - "@nse_optiontrading"
+  keywords:
+    - "tax"
+    - "ITR"
+    - "audit"
+    - "44AB"
+    - "Zerodha"
+    - "Quicko"
+    - "ClearTax"
+
+govt_sources:
+  primary:
+    - url: "https://incometaxindia.gov.in/Pages/acts.aspx"
+      type: "acts"
+    - url: "https://incometaxindia.gov.in/Pages/rules.aspx"
+      type: "rules"
+    - url: "https://incometaxindia.gov.in/Pages/communications/notifications.aspx"
+      type: "notifications"
+    - url: "https://incometaxindia.gov.in/Pages/communications/circulars.aspx"
+      type: "circulars"
+    - url: "https://cbic.gov.in/entities/notification"
+      type: "gst_notifications"
+    - url: "https://www.icai.org/post/guidance-notes-tax-audit"
+      type: "icai_guidance"
+  filter_keywords:
+    - "44AB"
+    - "44AD"
+    - "44AA"
+    - "43(5)"
+    - "F&O"
+    - "futures"
+    - "options"
+    - "speculative"
+    - "non-speculative"
+    - "ITR-3"
+    - "tax audit"
+    - "presumptive"
+    - "carry forward"
+
+# Analysis phase
+analysis:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  cluster_min_size: 5
+  llm_for_extraction: "flash"        # Gemini 1.5 flash
+  llm_for_drafting: "pro"            # Gemini 1.5 pro
+  fact_check_authoritative_sources:
+    - "incometaxindia.gov.in"
+    - "cbic.gov.in"
+    - "icai.org"
+    - "egazette.nic.in"
+
+# Output
+output:
+  generate_articles: 50
+  generate_qa_entries: 500
+  generate_tool_specs: 5
+  article_min_words: 2000
+  article_max_words: 5000

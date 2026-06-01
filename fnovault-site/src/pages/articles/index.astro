@@ -1,0 +1,64 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { visibleArticles } from '../../lib/articles';
+
+const allArticles = await getCollection('articles');
+const articles = visibleArticles(allArticles).sort((a, b) => {
+  const da = a.data.updated ?? '';
+  const db = b.data.updated ?? '';
+  return db.localeCompare(da);
+});
+const byHub = articles.reduce<Record<string, typeof articles>>((acc, a) => {
+  const hub = a.data.hub ?? 'general';
+  (acc[hub] ??= []).push(a);
+  return acc;
+}, {});
+
+const hubLabels: Record<string, string> = {
+  'fno-tax': 'F&O Taxation',
+  'fno-loss': 'F&O Loss',
+  'fno-tax-audit': 'F&O Tax Audit',
+  'fno-turnover': 'F&O Turnover',
+  'itr-3': 'ITR-3 for Traders',
+  'tools': 'Tools & Calculators',
+  'general': 'General Guides',
+};
+---
+
+<BaseLayout
+  title="Source-Verified Articles — FnOTax India"
+  description="Source-verified F&O tax articles backed by official Income Tax Department, e-Filing portal, and ICAI references."
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Articles', href: '/articles/' }]} />
+  <h1>Source-Verified Articles ({articles.length})</h1>
+  <p class="lede">
+    Indexable F&O tax guides that have passed official-source checks.
+  </p>
+
+  {Object.entries(byHub).map(([hub, list]) => (
+    <section class="hub-group">
+      <h2>{hubLabels[hub] ?? hub} <span class="count">({list.length})</span></h2>
+      <ul class="article-list">
+        {list.map((a) => (
+          <li>
+            <a href={`/articles/${a.slug}/`}>{a.data.title}</a>
+            {a.data.updated && <span class="date">· {a.data.updated}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<style>
+  .lede { color: var(--color-muted); max-width: 60ch; margin-bottom: 2rem; }
+  .hub-group { margin: 2rem 0; }
+  .count { color: var(--color-muted); font-weight: 400; font-size: 0.85em; }
+  .article-list { list-style: none; padding: 0; }
+  .article-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--color-border-soft); }
+  .article-list a { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-muted-2); font-weight: 500; }
+  .article-list a:hover { text-decoration: underline; }
+  .date { color: var(--color-muted-2); font-size: 0.85rem; margin-left: 0.5rem; }
+</style>

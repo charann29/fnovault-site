@@ -1,0 +1,200 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-30';
+
+// EditorialBoard schema — Google's recommended entity for YMYL publications
+// that don't yet have named individual authors. Establishes editorial
+// governance, sourcing policy, and corrections process — all signals the
+// Search Quality Rater Guidelines (QRG) explicitly look for on tax content.
+const editorialBoardSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: 'https://fnotax.com/about/editorial/',
+  name: 'Editorial Board & Standards — FnOTax India',
+  description:
+    'Editorial board, source-verification standards, corrections policy and reviewer onboarding for FnOTax India, a source-verified F&O tax publication for Indian retail traders.',
+  inLanguage: 'en-IN',
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+  about: {
+    '@type': 'EditorialBoard',
+    name: 'FnOTax India Editorial Board',
+    url: 'https://fnotax.com/about/editorial/',
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'FnOTax India',
+      url: 'https://fnotax.com',
+    },
+    description:
+      'Independent editorial board responsible for source verification, dual-citation framing (Income-tax Act 1961 and Income-tax Act 2025), and statutory accuracy of every indexable article on fnotax.com.',
+    knowsAbout: [
+      'Income-tax Act, 1961',
+      'Income-tax Act, 2025 (Act No. 30 of 2025)',
+      'Income-tax Rules, 1962',
+      'Income-tax (No. 2) Rules, 2026',
+      'Section 43(5) speculative transactions and Section 2(31)/2(33) of the 2025 Act',
+      'Section 44AB tax audit and successor Section 63 of the 2025 Act',
+      'Section 44AD presumptive taxation and successor Section 58',
+      'ICAI Guidance Note on Tax Audit, including GN 2025 F&O turnover treatment',
+      'CBDT circulars 6/2025 and 15/2025 on due-date extensions',
+      'ITR-3 filing for F&O traders',
+      'Annual Information Statement (AIS) and Form 26AS reconciliation',
+      'Section 148, 148A and 148AB reassessment notices',
+    ],
+  },
+};
+---
+<BaseLayout
+  title="Editorial Board & Source-Verification Standards — FnOTax India"
+  description="How FnOTax India verifies every article against the Income-tax Act 1961, the Income-tax Act 2025, CBDT circulars and ICAI guidance — plus our corrections policy, reviewer credentials and editorial independence."
+  schema={editorialBoardSchema}
+  ay="AY 2026-27"
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Editorial Board', href: '/about/editorial/' }]} />
+
+  <article class="prose">
+    <h1>Editorial Board & Source-Verification Standards</h1>
+
+    <aside class="answer-box" aria-label="Quick answer">
+      <strong>Quick answer:</strong> Every published article on FnOTax India is verified against pinned
+      official sources — the Income-tax Act 1961, the Income-tax Act 2025 (Act No. 30 of 2025), the
+      Income-tax (No. 2) Rules 2026, CBDT circulars and ICAI Guidance Notes — before it appears in
+      the public article index. Articles that fail source verification are kept out of the sitemap
+      until corrected and rechecked.
+    </aside>
+
+    <h2>Who we are</h2>
+    <p>
+      FnOTax India is an independent publication focused on the income-tax treatment of futures and
+      options trading for Indian retail traders. We do not file returns or perform statutory audits
+      ourselves. Where the law requires a Chartered Accountant — for example, signing Form 26 (Tax
+      Audit Report under Section 63 of the Income-tax Act 2025) — we say so plainly and refer readers
+      to a qualified professional.
+    </p>
+    <p>
+      The Editorial Board is the entity responsible for source verification, dual-citation framing,
+      and statutory accuracy of every page on this site that carries the <em>Source verified</em>
+      badge. The Board operates independently of any product, brokerage or filing-service commercial
+      relationship.
+    </p>
+
+    <h2>What we cover</h2>
+    <ul>
+      <li>F&O turnover calculation under the ICAI Guidance Note on Tax Audit, including the GN 2025 option-premium update and earlier guidance for prior assessment years.</li>
+      <li>Tax audit applicability under Section 44AB of the Income-tax Act 1961 and successor Section 63 of the Income-tax Act 2025.</li>
+      <li>Presumptive taxation under Section 44AD / 44ADA / 44AE and successor Section 58.</li>
+      <li>Loss set-off and carry-forward under Sections 70, 71, 72, 73, 73A and 74 of the 1961 Act and successor Sections 109-114 of the 2025 Act.</li>
+      <li>ITR-3 filing for retail F&O traders, including the AIS / Form 26AS reconciliation workflow.</li>
+      <li>Reassessment and intimation notices under Sections 143(1), 148, 148A and 148AB.</li>
+    </ul>
+
+    <h2>Our source-verification process</h2>
+    <ol>
+      <li>
+        <strong>Primary statutory text first.</strong> Every claim is traced to the verbatim text of
+        the relevant section in the Income-tax Act 1961 (consolidated PDF on India Code) and the
+        Income-tax Act 2025 (eGazette PDF, Act No. 30 of 2025, assented 21 August 2025). We use the
+        CBDT Section Navigator to confirm 1961-↔-2025 section mapping.
+      </li>
+      <li>
+        <strong>Rules and forms second.</strong> Procedural claims are checked against the Income-tax
+        Rules 1962 and the Income-tax (No. 2) Rules 2026 (CBDT Notification 22/2026, G.S.R. 198(E),
+        dated 20 March 2026, in force from 1 April 2026).
+      </li>
+      <li>
+        <strong>CBDT clarifications third.</strong> Due-date, threshold and interpretation claims are
+        cross-checked with the latest CBDT circulars (notably Circular 6/2025 and Circular 15/2025)
+        and the CBDT FAQ on Interplay & Transitions for the Income-tax Act 2025.
+      </li>
+      <li>
+        <strong>ICAI professional guidance fourth.</strong> Turnover formulae and tax-audit procedural
+        items are checked against the ICAI Guidance Note on Tax Audit. For AY 2026-27 onward, we
+        apply the GN 2025 option-premium treatment and preserve older guidance only for prior-year
+        context.
+      </li>
+      <li>
+        <strong>e-Filing portal evidence last.</strong> Where a claim depends on what the e-Filing
+        portal actually does (form fields, validation rules, JSON schemas), we cite the relevant
+        download or help page on <code>incometax.gov.in</code>.
+      </li>
+    </ol>
+
+    <p>
+      Every <em>Source verified</em> article carries:
+    </p>
+    <ul>
+      <li>5-7 inline citations to <code>gov.in</code> sources in the body.</li>
+      <li>An additional 2-3 sources in the Primary Sources strip at the top of the page.</li>
+      <li>A dual-citation callout naming both the 1961 Act section and its 2025 Act successor, with the relevant assessment-year cut-over.</li>
+      <li>The full citation list in JSON-LD <code>Article.citation</code> so structured-data consumers and AI assistants can verify our claims independently.</li>
+    </ul>
+
+    <h2>Dual-citation framing (1961 + 2025 Act)</h2>
+    <p>
+      The Income-tax Act 1961 stands repealed from 1 April 2026 by Section 536 of the Income-tax Act
+      2025. The 2025 Act commences on the same date (per its Section 1(3)). This means:
+    </p>
+    <ul>
+      <li>AY 2025-26 returns (FY 2024-25 income) are governed by the 1961 Act.</li>
+      <li>AY 2026-27 returns onwards (FY 2025-26 income and later) are governed by the 2025 Act.</li>
+      <li>Every article that touches a statutory section names both the 1961 section and the 2025 successor, with a "what changes" callout where the substance moved (most notably Section 271B → Section 428(c), where the old penalty became a fee).</li>
+    </ul>
+
+    <h2>Reviewer credentials</h2>
+    <p>
+      Articles carrying the <em>Source verified</em> badge are reviewed by the Editorial Board against
+      the pinned sources above. Where an article has additionally been reviewed by a named Chartered
+      Accountant with a verifiable ICAI Member Registration Number, the article's byline names the
+      reviewer and links to their ICAI profile via the <code>Person.hasCredential</code> field in
+      JSON-LD.
+    </p>
+    <p>
+      We do not falsely attribute reviews to individuals who have not reviewed an article. If a CA
+      review has not happened, the article carries the <em>Source verified</em> badge only — never
+      <em>CA reviewed</em>.
+    </p>
+
+    <h2>Corrections policy</h2>
+    <p>
+      If you find a factual or statutory error on any page, write to <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>
+      with the URL, the disputed claim, and your source. We commit to:
+    </p>
+    <ul>
+      <li>Acknowledging the report within 3 working days.</li>
+      <li>Publishing a corrected version within 10 working days of confirming the error.</li>
+      <li>Adding a <em>Corrected on</em> note at the bottom of the article describing what changed and why, and bumping <code>dateModified</code> in the article's JSON-LD.</li>
+      <li>Where the correction materially changes a reader's tax position, leaving the prior version archived under a stable URL so prior advice can be inspected.</li>
+    </ul>
+
+    <h2>Editorial independence</h2>
+    <p>
+      FnOTax India is not paid by brokerages, filing services, or product vendors for editorial
+      coverage. We do not accept guest posts. Where we link to a third-party broker, calculator or
+      filing service, it is because we use the same primary source data — not because of any
+      commercial arrangement.
+    </p>
+    <p>
+      Comparisons against other publications (ClearTax, Quicko, TaxBuddy) cite their public-facing
+      content and explain, with source citations, where we differ. We update those pages as the
+      competitors update their content.
+    </p>
+
+    <h2>What we do not do</h2>
+    <ul>
+      <li>We do not give personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
+      <li>We do not file returns. ITR-3 filing remains the taxpayer's (or their CA's) statutory responsibility.</li>
+      <li>We do not perform statutory audits. Form 26 / Form 3CA-3CD must be signed by a CA in practice.</li>
+      <li>We do not represent taxpayers before the income-tax department.</li>
+    </ul>
+
+    <h2>Contact the Editorial Board</h2>
+    <p>
+      Editorial enquiries, corrections, and reviewer onboarding: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a><br />
+      General enquiries: <a href="/contact/">/contact/</a><br />
+      Methodology in full: <a href="/methodology/">/methodology/</a>
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import FAQ from '../../../components/FAQ.astro';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'ITR-3 vs ITR-4 Checker for F&O Traders',
+  url: 'https://fnotax.com/tools/itr-3-vs-itr-4-checker/',
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Any',
+  description: 'Free tool: which ITR form should an F&O trader use? Handles 44AD eligibility and the 5-year lock-in tradeoff.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+};
+
+const faqs = [
+  {
+    q: 'Which form is the default for F&O traders?',
+    a: 'ITR-3. It supports non-speculative business income with full books and is the safe default.',
+  },
+  {
+    q: 'When can a trader use ITR-4?',
+    a: 'Only when they elect 44AD presumptive AND meet all eligibility conditions (resident individual/HUF/firm, turnover ≤ ₹3 crore, no foreign income, no commission/brokerage income, no agency business). And they should be willing to accept the 5-year lock-in.',
+  },
+];
+---
+<BaseLayout
+  title="ITR-3 vs ITR-4 Checker for F&O Traders — Free"
+  description="Free tool: should an F&O trader file ITR-3 or ITR-4 for AY 2026-27? Handles 44AD eligibility and the 5-year lock-in tradeoff."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={webAppSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'ITR-3 vs ITR-4 Checker' },
+  ]} />
+
+  <h1>ITR-3 vs ITR-4 Checker</h1>
+  <p class="lede">
+    Find the right form in 60 seconds. With the 44AD lock-in math built in.
+  </p>
+
+  <div class="callout ok">
+    <h4>Short answer</h4>
+    <p>
+      ITR-3 is the safe default for active F&O traders. ITR-4 is only for
+      eligible presumptive cases where the taxpayer accepts the conditions and
+      tradeoffs of Section 44AD.
+    </p>
+  </div>
+
+  <h2>Quick rule</h2>
+  <ul>
+    <li><strong>Active trader, no presumptive plan:</strong> ITR-3.</li>
+    <li><strong>Wants to keep books optional, accepts 5-year 44AD lock-in:</strong> ITR-4 (only if all eligibility conditions met).</li>
+    <li><strong>Has any speculative income (intraday equity):</strong> ITR-3 (44AD does not work cleanly).</li>
+  </ul>
+
+  <h2>Related tools</h2>
+  <ul>
+    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
+    <li><a href="/tools/fno-audit-checker/">Audit applicability checker</a></li>
+    <li><a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+</BaseLayout>

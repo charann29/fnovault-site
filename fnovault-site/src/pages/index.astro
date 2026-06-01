@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const site = 'https://fnotax.com';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site}/#website`,
+  url: site,
+  name: 'FnOTax India',
+  alternateName: ['FnoTax', 'F&O Tax India'],
+  description: "India's focused F&O tax compliance and filing workspace for retail derivatives traders.",
+  inLanguage: 'en-IN',
+  publisher: { '@id': `${site}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${site}/search/?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${site}/#organization`,
+  name: 'FnOTax India',
+  alternateName: ['FnoTax'],
+  url: site,
+  logo: `${site}/logo.png`,
+  description: "Source-verified F&O tax research, calculators, and filing guidance for Indian retail futures and options traders. Aligned with the Income-tax Act, 1961 (AY 2025-26) and the Income-tax Act, 2025 (AY 2026-27 onwards).",
+  foundingDate: '2026',
+  areaServed: { '@type': 'Country', name: 'India' },
+  knowsAbout: [
+    'Futures and Options taxation in India',
+    'Income-tax Act 2025',
+    'Income-tax Act 1961',
+    'ITR-3 filing for derivatives traders',
+    'Section 44AB tax audit',
+    'Section 44AD presumptive taxation',
+    'ICAI F&O turnover calculation',
+    'Speculative business income',
+    'Non-speculative business income',
+    'Loss set-off and carry forward under Sections 71, 72, 73, 73A, 74',
+  ],
+  knowsLanguage: ['en-IN', 'en'],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      email: 'editorial@fnotax.com',
+      url: `${site}/contact/`,
+      areaServed: 'IN',
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: 'hello@fnotax.com',
+      url: `${site}/contact/`,
+      areaServed: 'IN',
+      availableLanguage: ['English'],
+    },
+  ],
+  sameAs: [],
+};
+
+const homeSchemas = [websiteSchema, organizationSchema];
+---
+<BaseLayout
+  title="FnOTax India — India's focused F&O tax compliance workspace"
+  description="Source-verified F&O tax answers for Indian retail traders: ITR-3 filing, turnover, audit applicability, and loss carry-forward guidance."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  verified={true}
+  schema={homeSchemas}
+  wide={true}
+  hideMeta={true}
+>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">ICAI GN 2025</span>
+        <span class="pill">Source verified</span>
+      </div>
+      <h1>F&O tax,<br/>done right.</h1>
+      <p class="lede">
+        Built for India's 9.6M retail F&O traders. ITR-3 filing,
+        turnover calculation, audit applicability, and loss carry forward —
+        with the right formulas, source-backed thresholds, and clear filing logic.
+      </p>
+      <div class="hero-actions">
+        <a href="/fno-tax/" class="cta">Start with the pillar guide</a>
+        <a href="/tools/fno-turnover-calculator/" class="cta secondary">Open turnover calculator</a>
+      </div>
+    </div>
+    <aside class="sig-card coral" style="margin: 0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Editorial standard</span>
+      <h2 style="font-size: clamp(24px, 2.4vw, 32px); margin: 0 0 14px; line-height: 1.15;">Source-first, not search-first.</h2>
+      <p style="font-size: 16px; line-height: 1.55; margin: 0 0 24px;">
+        Every published claim is checked against the Income-tax Act, CBDT
+        circulars, ICAI tax-audit guidance, and the e-Filing portal. If it
+        isn't verifiable, it doesn't ship.
+      </p>
+      <a href="/methodology/" class="cta">Read the methodology</a>
+    </aside>
+  </section>
+
+  <div class="section-head">
+    <h2>Start here</h2>
+    <span class="eyebrow">5 pillar guides</span>
+  </div>
+  <div class="grid">
+    <a href="/fno-tax/" class="card">
+      <h3>F&O tax in India</h3>
+      <p>Source-backed pillar guide: income head, turnover, audit, and ITR form.</p>
+    </a>
+    <a href="/fno-loss/" class="card">
+      <h3>F&O loss</h3>
+      <p>Set-off, carry forward, salary interaction, and return-timing rules.</p>
+    </a>
+    <a href="/fno-tax-audit/" class="card">
+      <h3>F&O tax audit</h3>
+      <p>44AB thresholds, 44AD(4) 5-year lock-in, and Section 271B exposure.</p>
+    </a>
+    <a href="/fno-turnover/" class="card">
+      <h3>F&O turnover</h3>
+      <p>ICAI method: favourable and unfavourable differences, with option-premium double-counting cautions.</p>
+    </a>
+    <a href="/itr-3-for-traders/" class="card">
+      <h3>ITR-3 for traders</h3>
+      <p>Business-income reporting, ITR-4 restrictions, and common form-choice mistakes.</p>
+    </a>
+  </div>
+
+  <div class="section-head">
+    <h2>Tools</h2>
+    <span class="eyebrow">4 calculators</span>
+  </div>
+  <div class="grid">
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>F&O turnover calculator</h3>
+      <p>Upload your Zerodha/Dhan/Groww P&L. Get ICAI-correct turnover instantly.</p>
+    </a>
+    <a href="/tools/fno-audit-checker/" class="card">
+      <h3>Audit applicability checker</h3>
+      <p>7-scenario decision tree handling the 44AD(4) trap.</p>
+    </a>
+    <a href="/tools/fno-loss-set-off-checker/" class="card">
+      <h3>Loss set-off checker</h3>
+      <p>What you can set off against what, and how return timing affects carry-forward.</p>
+    </a>
+    <a href="/tools/itr-3-vs-itr-4-checker/" class="card">
+      <h3>ITR-3 vs ITR-4 checker</h3>
+      <p>Find out which form actually applies to you, including 44AD eligibility.</p>
+    </a>
+  </div>
+
+  <div class="sig-row">
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">ICAI GN 2025</span>
+      <h2 style="font-size: 26px; margin: 0 0 12px; line-height: 1.15;">Aligned with the 2025 Guidance Note.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For AY 2026-27 onwards: option-sale premium included in turnover with
+        anti-double-count handling where premium is already in net profit.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta">Try the calculator</a>
+    </section>
+    <section class="sig-card dark">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Verification</span>
+      <h2 style="font-size: 26px; margin: 0 0 12px; line-height: 1.15;">Every claim is pinned to an official source.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Unverified drafts are kept out of the public index. The label on the
+        article tells you exactly which tier of review it has passed.
+      </p>
+      <a href="/methodology/" class="cta">How we verify</a>
+    </section>
+  </div>
+
+  <div class="section-head">
+    <h2>How we compare</h2>
+    <span class="eyebrow">vs the big 3</span>
+  </div>
+  <div class="grid">
+    <a href="/compare/cleartax-fno-tax/" class="card">
+      <h3>vs ClearTax</h3>
+      <p>Where ClearTax's F&O guidance is outdated — and what we do differently.</p>
+    </a>
+    <a href="/compare/quicko-fno-tax/" class="card">
+      <h3>vs Quicko</h3>
+      <p>Quicko's F&O flow vs a trader-focused workflow.</p>
+    </a>
+    <a href="/compare/taxbuddy-fno-tax/" class="card">
+      <h3>vs TaxBuddy</h3>
+      <p>Where TaxBuddy's F&O workflow leaves gaps for active traders.</p>
+    </a>
+  </div>
+</BaseLayout>

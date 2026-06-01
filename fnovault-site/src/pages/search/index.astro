@@ -1,0 +1,173 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { visibleArticles } from '../../lib/articles';
+
+const all = visibleArticles(await getCollection('articles'));
+
+// Slim payload for client-side search — avoid shipping full markdown bodies.
+const index = all.map((a) => ({
+  slug: a.slug,
+  title: a.data.title,
+  desc: a.data.meta_description ?? '',
+  hub: a.data.hub ?? '',
+  updated: a.data.updated ?? '',
+}));
+
+const searchPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SearchResultsPage',
+  '@id': 'https://fnotax.com/search/#page',
+  url: 'https://fnotax.com/search/',
+  name: 'Search FnOTax India',
+  description: 'Search across source-verified F&O tax guides, hubs, and tools.',
+  inLanguage: 'en-IN',
+  isPartOf: { '@id': 'https://fnotax.com/#website' },
+};
+---
+<BaseLayout
+  title="Search FnOTax India — source-verified F&O tax guides"
+  description="Search across FnOTax India's source-verified F&O tax articles, hubs, and tools. Client-side fuzzy search across the article index."
+  ay="AY 2026-27"
+  updated="2026-05-29"
+  verified={true}
+  schema={searchPageSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Search' },
+  ]} />
+
+  <h1>Search</h1>
+  <p class="lede">
+    Type to filter across {index.length} source-verified guides. Runs entirely
+    in your browser — no query is sent to a server.
+  </p>
+
+  <form id="search-form" role="search" onsubmit="return false;">
+    <label class="visually-hidden" for="q">Search FnOTax India</label>
+    <input
+      id="q"
+      name="q"
+      type="search"
+      autocomplete="off"
+      autofocus
+      placeholder="e.g. ITR-3 audit turnover loss carry forward"
+      aria-label="Search FnOTax India"
+    />
+  </form>
+
+  <div id="results" aria-live="polite"></div>
+  <p id="empty" class="empty-msg" hidden>No matches. Try fewer or different keywords.</p>
+
+  <script type="application/json" id="search-index" set:html={JSON.stringify(index)} />
+
+  <script is:inline>
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const initial = params.get('q') || '';
+      const input = document.getElementById('q');
+      const results = document.getElementById('results');
+      const empty = document.getElementById('empty');
+      const idx = JSON.parse(document.getElementById('search-index').textContent);
+
+      function score(item, terms) {
+        const hay = (item.title + ' ' + item.desc + ' ' + item.hub).toLowerCase();
+        let s = 0;
+        for (const t of terms) {
+          if (!t) continue;
+          if (item.title.toLowerCase().includes(t)) s += 5;
+          if (hay.includes(t)) s += 1;
+        }
+        return s;
+      }
+
+      function render(query) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) { results.innerHTML = ''; empty.hidden = true; return; }
+        const terms = q.split(/\s+/);
+        const hits = idx
+          .map((i) => ({ i, s: score(i, terms) }))
+          .filter((x) => x.s > 0)
+          .sort((a, b) => b.s - a.s)
+          .slice(0, 40);
+        if (hits.length === 0) { results.innerHTML = ''; empty.hidden = false; return; }
+        empty.hidden = true;
+        results.innerHTML = hits.map(({ i }) => (
+          '<a class="result" href="/articles/' + i.slug + '/">' +
+            '<span class="rt">' + escapeHtml(i.title) + '</span>' +
+            (i.desc ? '<span class="rd">' + escapeHtml(i.desc) + '</span>' : '') +
+            (i.hub ? '<span class="rm">' + escapeHtml(i.hub) + (i.updated ? ' · updated ' + escapeHtml(i.updated) : '') + '</span>' : '') +
+          '</a>'
+        )).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[c]);
+      }
+
+      if (initial) { input.value = initial; render(initial); }
+      input.addEventListener('input', (e) => render(e.target.value));
+    })();
+  </script>
+
+  <style>
+    .visually-hidden { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    #search-form { margin: 8px 0 24px; }
+    #q {
+      width: 100%;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 22px;
+      padding: 14px 16px;
+      border: 1px solid #000;
+      border-radius: 0;
+      background: #fff;
+      color: #000;
+      outline: none;
+    }
+    #q:focus { border-width: 2px; padding: 13px 15px; }
+    #results { display: grid; gap: 0; border-top: 1px solid #ebebeb; }
+    .result {
+      display: block;
+      padding: 18px 0;
+      border-bottom: 1px solid #ebebeb;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.12s;
+    }
+    .result:hover { background: #f6f6f6; padding-left: 8px; padding-right: 8px; }
+    .rt {
+      display: block;
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: #000;
+      margin-bottom: 4px;
+    }
+    .rd {
+      display: block;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .rm {
+      display: block;
+      font-family: "Poppins", sans-serif;
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 6px;
+    }
+    .empty-msg {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      color: #555;
+      padding: 16px 0;
+    }
+  </style>
+</BaseLayout>

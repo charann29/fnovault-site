@@ -1,0 +1,364 @@
+{
+  "seeds": [
+    {
+      "keyword": "F&O tax India",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O income tax return",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O ITR filing",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O ITR-3",
+      "category": "core"
+    },
+    {
+      "keyword": "futures and options taxation India",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O business income",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O speculative or non-speculative",
+      "category": "core"
+    },
+    {
+      "keyword": "Section 43(5) F&O",
+      "category": "core"
+    },
+    {
+      "keyword": "F&O turnover calculation",
+      "category": "turnover"
+    },
+    {
+      "keyword": "F&O turnover ICAI 2022",
+      "category": "turnover"
+    },
+    {
+      "keyword": "options turnover calculation",
+      "category": "turnover"
+    },
+    {
+      "keyword": "futures turnover calculation",
+      "category": "turnover"
+    },
+    {
+      "keyword": "absolute profit turnover F&O",
+      "category": "turnover"
+    },
+    {
+      "keyword": "F&O turnover example",
+      "category": "turnover"
+    },
+    {
+      "keyword": "F&O tax audit",
+      "category": "audit"
+    },
+    {
+      "keyword": "Section 44AB F&O",
+      "category": "audit"
+    },
+    {
+      "keyword": "Section 44AB(e) F&O",
+      "category": "audit"
+    },
+    {
+      "keyword": "F&O audit applicability",
+      "category": "audit"
+    },
+    {
+      "keyword": "F&O turnover 10 crore audit",
+      "category": "audit"
+    },
+    {
+      "keyword": "F&O loss tax audit",
+      "category": "audit"
+    },
+    {
+      "keyword": "Form 3CD F&O",
+      "category": "audit"
+    },
+    {
+      "keyword": "tax audit fees F&O",
+      "category": "audit"
+    },
+    {
+      "keyword": "44AD F&O",
+      "category": "presumptive"
+    },
+    {
+      "keyword": "presumptive taxation F&O",
+      "category": "presumptive"
+    },
+    {
+      "keyword": "44AD(4) lock-in",
+      "category": "presumptive"
+    },
+    {
+      "keyword": "6% F&O profit declaration",
+      "category": "presumptive"
+    },
+    {
+      "keyword": "44AD 5 year rule",
+      "category": "presumptive"
+    },
+    {
+      "keyword": "F&O loss carry forward",
+      "category": "loss"
+    },
+    {
+      "keyword": "F&O loss set off",
+      "category": "loss"
+    },
+    {
+      "keyword": "Section 72 carry forward",
+      "category": "loss"
+    },
+    {
+      "keyword": "F&O loss against salary",
+      "category": "loss"
+    },
+    {
+      "keyword": "Schedule CFL F&O",
+      "category": "loss"
+    },
+    {
+      "keyword": "139(9) defective return F&O",
+      "category": "notices"
+    },
+    {
+      "keyword": "143(1) intimation F&O",
+      "category": "notices"
+    },
+    {
+      "keyword": "F&O tax notice",
+      "category": "notices"
+    },
+    {
+      "keyword": "ITR mismatch AIS F&O",
+      "category": "notices"
+    },
+    {
+      "keyword": "Zerodha tax P&L",
+      "category": "broker"
+    },
+    {
+      "keyword": "Zerodha Console tax",
+      "category": "broker"
+    },
+    {
+      "keyword": "Dhan tax report",
+      "category": "broker"
+    },
+    {
+      "keyword": "Groww tax report",
+      "category": "broker"
+    },
+    {
+      "keyword": "Upstox tax statement",
+      "category": "broker"
+    },
+    {
+      "keyword": "Angel One tax",
+      "category": "broker"
+    },
+    {
+      "keyword": "Quicko F&O",
+      "category": "broker"
+    },
+    {
+      "keyword": "multi broker F&O tax",
+      "category": "broker"
+    },
+    {
+      "keyword": "ClearTax F&O",
+      "category": "platform"
+    },
+    {
+      "keyword": "TaxBuddy F&O",
+      "category": "platform"
+    },
+    {
+      "keyword": "Tax2win F&O",
+      "category": "platform"
+    },
+    {
+      "keyword": "ITR-3 AY 2026-27",
+      "category": "current_year"
+    },
+    {
+      "keyword": "Finance Act 2026 F&O",
+      "category": "current_year"
+    },
+    {
+      "keyword": "ITR filing date 31 August 2026",
+      "category": "current_year"
+    },
+    {
+      "keyword": "F&O loss with salary income tax filing",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O profit less than 6 percent tax audit",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O loss without tax audit",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "crypto and F&O ITR",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O and intraday combined ITR",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O loss carry forward without audit",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O turnover below 1 crore audit",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O for salaried employee tax",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O income tax slab vs business",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "F&O income for housewife tax",
+      "category": "edge_case"
+    },
+    {
+      "keyword": "ITR-3 AY 2025-26 F&O",
+      "category": "current_year"
+    },
+    {
+      "keyword": "F&O tax filing AY 2024-25",
+      "category": "current_year"
+    },
+    {
+      "keyword": "tax audit due date AY 2026-27",
+      "category": "current_year"
+    },
+    {
+      "keyword": "F&O ITR last date 2026",
+      "category": "current_year"
+    },
+    {
+      "keyword": "belated ITR F&O AY 2025-26",
+      "category": "current_year"
+    },
+    {
+      "keyword": "Kotak Securities F&O tax report",
+      "category": "broker"
+    },
+    {
+      "keyword": "ICICI Direct F&O tax statement",
+      "category": "broker"
+    },
+    {
+      "keyword": "HDFC Securities F&O P&L tax",
+      "category": "broker"
+    },
+    {
+      "keyword": "5paisa F&O tax report",
+      "category": "broker"
+    },
+    {
+      "keyword": "Fyers F&O tax report",
+      "category": "broker"
+    },
+    {
+      "keyword": "IIFL F&O tax statement",
+      "category": "broker"
+    },
+    {
+      "keyword": "Quicko vs ClearTax F&O",
+      "category": "platform"
+    },
+    {
+      "keyword": "TaxBuddy vs Quicko F&O",
+      "category": "platform"
+    },
+    {
+      "keyword": "how to file F&O loss in ITR-3",
+      "category": "howto"
+    },
+    {
+      "keyword": "how to calculate F&O turnover Zerodha",
+      "category": "howto"
+    },
+    {
+      "keyword": "how to upload F&O P&L in ITR",
+      "category": "howto"
+    },
+    {
+      "keyword": "how to claim F&O loss in ITR",
+      "category": "howto"
+    },
+    {
+      "keyword": "how to fill Schedule BP for F&O",
+      "category": "howto"
+    },
+    {
+      "keyword": "how to report F&O in ITR-3 Schedule BP",
+      "category": "howto"
+    },
+    {
+      "keyword": "271B penalty F&O",
+      "category": "penalty"
+    },
+    {
+      "keyword": "F&O ITR penalty late filing",
+      "category": "penalty"
+    },
+    {
+      "keyword": "F&O tax audit penalty 150000",
+      "category": "penalty"
+    },
+    {
+      "keyword": "books of account F&O 44AA",
+      "category": "books"
+    },
+    {
+      "keyword": "F&O profit 6 percent declaration",
+      "category": "books"
+    },
+    {
+      "keyword": "Schedule BP F&O ITR-3",
+      "category": "schedule"
+    },
+    {
+      "keyword": "Schedule CFL F&O carry forward",
+      "category": "schedule"
+    },
+    {
+      "keyword": "Schedule AL F&O assets liabilities",
+      "category": "schedule"
+    },
+    {
+      "keyword": "F&O loss against intraday profit",
+      "category": "loss"
+    },
+    {
+      "keyword": "F&O loss against capital gains",
+      "category": "loss"
+    },
+    {
+      "keyword": "F&O loss against rental income",
+      "category": "loss"
+    }
+  ]
+}

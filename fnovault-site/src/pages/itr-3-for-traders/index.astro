@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import HubArticlesList from '../../components/HubArticlesList.astro';
+import { hubCollectionSchema } from '../../lib/articles';
+
+const allArticles = await getCollection('articles');
+const collectionSchema = hubCollectionSchema(allArticles, {
+  url: 'https://fnotax.com/itr-3-for-traders/',
+  hub: 'itr-3-for-traders',
+  name: 'ITR-3 for F&O traders — schedules, fields, mistakes',
+  description:
+    'Hub for ITR-3 filing by F&O traders: Schedule BP business head, Schedule CYLA / BFLA / CFL loss flow, ITR-4 vs ITR-3 form choice, 44AD eligibility, and the most common derivatives-specific filing mistakes.',
+  breadcrumbLabel: 'ITR-3 for Traders',
+});
+
+const faqs = [
+  {
+    q: 'Which ITR form should F&O traders use?',
+    a: 'ITR-3 is the broad business-income return. ITR-4 is only for eligible presumptive cases under the portal restrictions.',
+  },
+  {
+    q: 'Which schedule do F&O profits and losses go into?',
+    a: 'Schedule BP (Profits and Gains from Business or Profession). F&O P&L goes in the non-speculative business income section. Loss carry forward is tracked in Schedule CFL.',
+  },
+  {
+    q: 'What is the most common mistake that triggers a 139(9) defective notice?',
+    a: 'Common mistakes include choosing a return form that does not support the taxpayer facts, reporting business income in the wrong place, or ignoring ITR-4 restrictions where losses are involved.',
+  },
+  {
+    q: 'Do I need to maintain books of account?',
+    a: 'Section 44AA requires specified taxpayers to keep books and documents that enable the Assessing Officer to compute total income. Preserve broker reports, ledgers, bank records, and turnover workings.',
+  },
+];
+---
+<BaseLayout
+  title="ITR-3 for F&O Traders — schedules, fields, mistakes (AY 2026-27)"
+  description="Source-backed ITR-3 filing guide for F&O traders: business-income reporting, loss carry-forward, books support, and ITR-4 restrictions."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={collectionSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'ITR-3 for traders' },
+  ]} />
+
+  <h1>ITR-3 for F&O Traders</h1>
+  <p class="lede">
+    The form, the schedules, the fields, and the mistakes that get returns
+    flagged as defective.
+  </p>
+
+  <h2>Quick answer</h2>
+  <div class="callout">
+    <ul style="margin:0">
+      <li>F&O traders file <strong>ITR-3</strong> by default.</li>
+      <li>F&O P&L goes in <strong>Schedule BP</strong> (non-speculative business income).</li>
+      <li>Loss carry forward is tracked in <strong>Schedule CFL</strong>.</li>
+      <li>For loss carry-forward, verify the current Section 139(1) due date from official sources.</li>
+    </ul>
+  </div>
+
+  <h2>Articles in this hub</h2>
+  <div class="grid">
+    <a href="/articles/how-to-show-fo-loss-in-itr-with-salary-fy-2025-26-guide/" class="card">
+      <h3>How to show F&O loss in ITR-3 with salary</h3>
+      <p>Schedule-by-schedule walk-through for a salaried trader.</p>
+    </a>
+    <a href="/articles/which-itr-for-fo-intraday-stcg-and-ltcg-ay-2026-27-guide/" class="card">
+      <h3>ITR-3 vs ITR-4 for F&O traders</h3>
+      <p>When ITR-4 is allowed, and why most traders shouldn't pick it.</p>
+    </a>
+    <a href="/articles/itr-3-and-tax-audit-applicability-for-fo-traders-ay-2026-27-guide/" class="card">
+      <h3>F&O tax return timing</h3>
+      <p>How Section 139 timing affects loss carry-forward and audit cases.</p>
+    </a>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid">
+    <a href="/tools/itr-3-vs-itr-4-checker/" class="card">
+      <h3>ITR-3 vs ITR-4 checker</h3>
+      <p>Form eligibility in 60 seconds.</p>
+    </a>
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>Turnover calculator</h3>
+      <p>Needed for Schedule BP fields.</p>
+    </a>
+  </div>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar</a></li>
+    <li><a href="/fno-loss/">F&O loss</a></li>
+    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+  <HubArticlesList hub="itr-3" heading="More ITR-3 guides" />
+</BaseLayout>

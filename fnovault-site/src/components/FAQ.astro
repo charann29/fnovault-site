@@ -1,0 +1,36 @@
+---
+export interface QA {
+  q: string;
+  a: string;
+}
+export interface Props {
+  items: QA[];
+  heading?: string;
+}
+const { items, heading = 'Frequently asked questions' } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((it) => ({
+    '@type': 'Question',
+    name: it.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: it.a,
+    },
+  })),
+};
+---
+<section class="faq">
+  <h2>{heading}</h2>
+  <dl>
+    {items.map((it) => (
+      <>
+        <dt>{it.q}</dt>
+        <dd>{it.a}</dd>
+      </>
+    ))}
+  </dl>
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

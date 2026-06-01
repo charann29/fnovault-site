@@ -1,0 +1,109 @@
+---
+/**
+ * RelatedArticles.astro
+ *
+ * Picks 3-5 related articles based on:
+ *   1. Same hub (highest priority)
+ *   2. Shared secondary_keywords
+ *   3. Most recently updated
+ *
+ * Excludes the current article. Output is internal-link goldmine for SEO.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { visibleArticles } from '../lib/articles';
+
+export interface Props {
+  currentSlug: string;
+  currentHub?: string;
+  currentKeywords?: string[];
+  limit?: number;
+}
+
+const { currentSlug, currentHub, currentKeywords = [], limit = 5 } = Astro.props;
+
+const all = visibleArticles(await getCollection('articles'));
+const candidates = all.filter((a) => a.slug !== currentSlug);
+
+// Score each candidate
+const scored = candidates.map((a) => {
+  let score = 0;
+  // Same hub: +10
+  if (currentHub && a.data.hub === currentHub) score += 10;
+  // Shared keyword: +3 per overlap
+  const aKeys = new Set([a.data.primary_keyword, ...(a.data.secondary_keywords ?? [])].filter(Boolean) as string[]);
+  for (const k of currentKeywords) if (k && aKeys.has(k)) score += 3;
+  // Recency tie-breaker: 0-2 points based on updated date
+  if (a.data.updated) {
+    const days = (Date.now() - new Date(a.data.updated).getTime()) / 86400000;
+    score += Math.max(0, 2 - days / 60);
+  }
+  return { entry: a, score };
+});
+
+scored.sort((x, y) => y.score - x.score);
+const related = scored.slice(0, limit).filter((s) => s.score > 0).map((s) => s.entry);
+---
+
+{related.length > 0 && (
+  <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related guides</h2>
+    <ul>
+      {related.map((a) => (
+        <li>
+          <a href={`/articles/${a.slug}/`}>
+            <span class="r-title">{a.data.title}</span>
+            {a.data.meta_description && (
+              <span class="r-desc">{a.data.meta_description.slice(0, 130)}{a.data.meta_description.length > 130 ? '…' : ''}</span>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .related {
+    margin: 3rem 0;
+    padding: 1.5rem;
+    background: var(--color-card);
+    border-left: 3px solid var(--color-fg);
+    border-radius: 0;
+  }
+  .related h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--color-fg);
+  }
+  .related ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .related a {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 0.6rem;
+    border-radius: 0;
+    transition: background 0.15s;
+  }
+  .related a:hover {
+    background: var(--color-bg);
+  }
+  .r-title {
+    display: block;
+    color: var(--color-fg);
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .r-desc {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+    line-height: 1.4;
+  }
+</style>

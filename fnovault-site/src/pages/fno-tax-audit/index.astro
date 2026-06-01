@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import HubArticlesList from '../../components/HubArticlesList.astro';
+import { hubCollectionSchema } from '../../lib/articles';
+
+const allArticles = await getCollection('articles');
+const collectionSchema = hubCollectionSchema(allArticles, {
+  url: 'https://fnotax.com/fno-tax-audit/',
+  hub: 'fno-tax-audit',
+  name: 'F&O Tax Audit — 44AB, 44AD(4), thresholds',
+  description:
+    'Hub for F&O tax-audit applicability: ICAI turnover, Section 44AB(a)/(b)/(e) (Act 2025 s.63), 44AD(4) 5-year lock-in (s.58), Form 3CA/3CB/3CD (Form 26 from AY 2027-28), and Section 271B penalty (s.428(c)).',
+  breadcrumbLabel: 'F&O Tax Audit',
+});
+
+const faqs = [
+  {
+    q: 'Do I need a tax audit just because I had F&O losses?',
+    a: 'No. Audit applicability depends on turnover, cash receipt/payment conditions, and Section 44AD history. A loss alone does not trigger audit.',
+  },
+  {
+    q: 'What is the 44AD(4) 5-year lock-in trap?',
+    a: 'If Section 44AD(4) applies and total income exceeds the maximum amount not chargeable to tax, Section 44AD(5) and Section 44AB(e) can require books and audit.',
+  },
+  {
+    q: 'What is the audit threshold for F&O traders?',
+    a: 'Section 44AB(a) starts with a Rs. 1 crore business threshold. ICAI quotes the cash-condition proviso where the threshold works as Rs. 10 crore if aggregate cash receipts and cash payments each do not exceed 5% of the relevant totals.',
+  },
+  {
+    q: 'What happens if a required audit is missed?',
+    a: 'Section 271B exposure can apply. The pinned wording supports a penalty of 0.5% of turnover or Rs. 1.5 lakh, whichever is lower, subject to reasonable-cause protection under Section 273B.',
+  },
+];
+---
+<BaseLayout
+  title="F&O Tax Audit — 44AB, 44AD(4), thresholds (AY 2026-27)"
+  description="When F&O traders actually need a tax audit, the 44AD(4) lock-in trap, the correct turnover method, and Section 271B exposure."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={collectionSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'F&O Tax Audit' },
+  ]} />
+
+  <h1>F&O Tax Audit</h1>
+  <p class="lede">
+    Who needs an audit, who doesn't, and the 44AD trap that catches most
+    salaried traders by surprise.
+  </p>
+
+  <h2>Quick answer</h2>
+  <div class="callout">
+    <ul style="margin:0">
+      <li><strong>Section 44AB(a):</strong> start with the business turnover threshold.</li>
+      <li><strong>Cash-condition proviso:</strong> the higher threshold depends on both 5% cash tests.</li>
+      <li><strong>Section 44AD history:</strong> opt-out cases can trigger Section 44AB(e).</li>
+      <li><strong>Loss alone:</strong> not the audit trigger.</li>
+    </ul>
+  </div>
+
+  <h2>Articles in this hub</h2>
+  <div class="grid">
+    <a href="/articles/do-i-need-a-tax-audit-for-fo-the-ultimate-2026-diagnostic-guide/" class="card">
+      <h3>F&O tax audit for salaried individuals</h3>
+      <p>When salary + F&O does and does not require an audit.</p>
+    </a>
+    <a href="/articles/fo-tax-audit-rules-2026-the-definitive-guide-to-turnover-profit-thresholds/" class="card">
+      <h3>Do you need an audit just because of an F&O loss?</h3>
+      <p>The short answer that competitors get wrong.</p>
+    </a>
+    <a href="/articles/which-clause-of-44ab-or-44ad-the-ultimate-2026-tax-audit-guide-for-fo-traders/" class="card">
+      <h3>44AD for F&O traders: when it helps, when it traps you</h3>
+      <p>Why most active traders should not opt into presumptive.</p>
+    </a>
+    <a href="/articles/who-can-perform-a-tax-audit-the-definitive-guide-for-fo-traders-2026/" class="card">
+      <h3>Books of account for F&O traders under 44AA</h3>
+      <p>Books requirements under Section 44AA and supporting records.</p>
+    </a>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid">
+    <a href="/tools/fno-audit-checker/" class="card">
+      <h3>Audit applicability checker</h3>
+      <p>7-scenario decision tree handling the 44AD lock-in.</p>
+    </a>
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>Turnover calculator</h3>
+      <p>Get the right turnover before you check audit applicability.</p>
+    </a>
+  </div>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar</a></li>
+    <li><a href="/fno-loss/">F&O loss</a></li>
+    <li><a href="/fno-turnover/">F&O turnover</a></li>
+  </ul>
+
+  <FAQ items={faqs} />
+  <HubArticlesList hub="fno-tax-audit" heading="More guides in this hub" />
+</BaseLayout>

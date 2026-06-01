@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const updated = '2026-05-29';
+
+const disclaimerSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  url: 'https://fnotax.com/disclaimer/',
+  name: 'Disclaimer — FnOTax India',
+  description: 'Disclaimer for FnOTax India: educational content only, not personalised tax advice, no CA-client relationship, not a filing or audit service.',
+  inLanguage: 'en-IN',
+  datePublished: updated,
+  dateModified: updated,
+  isPartOf: { '@type': 'WebSite', name: 'FnOTax India', url: 'https://fnotax.com' },
+};
+---
+<BaseLayout
+  title="Disclaimer — FnOTax India"
+  description="Educational content disclaimer for fnotax.com."
+  schema={disclaimerSchema}
+  updated={updated}
+  verified={true}
+>
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Disclaimer', href: '/disclaimer/' }]} />
+  <article class="prose">
+    <h1>Disclaimer</h1>
+    <p><em>Last updated: {updated}.</em></p>
+
+    <aside class="answer-box" aria-label="Quick disclaimer">
+      <strong>In one line:</strong> FnOTax India publishes source-verified educational content
+      about Indian F&O income-tax matters. It is not personalised tax advice, not a tax-filing
+      service, not a statutory-audit service, and does not create a Chartered-Accountant-client
+      relationship.
+    </aside>
+
+    <h2>Educational content only</h2>
+    <p>
+      All content on this Site is general educational guidance grounded in the Income-tax Act
+      1961, the Income-tax Act 2025, the Income-tax Rules (1962 and 2026), CBDT circulars and
+      ICAI Guidance Notes. Tax positions are fact-specific. Do not rely on Site content as a
+      substitute for advice tailored to your situation.
+    </p>
+
+    <h2>Not a tax-filing service</h2>
+    <p>
+      We do not file income-tax returns on your behalf. ITR-3 filing remains your statutory
+      responsibility (or your CA's, where applicable).
+    </p>
+
+    <h2>Not a statutory-audit service</h2>
+    <p>
+      We do not perform statutory audits. Tax audit reports under Section 44AB of the Income-tax
+      Act 1961 (Form 3CA / 3CB / 3CD) and under Section 63 of the Income-tax Act 2025 (Form 26)
+      must be signed by a practising Chartered Accountant in accordance with ICAI requirements.
+    </p>
+
+    <h2>Not an authorised representative</h2>
+    <p>
+      We do not represent taxpayers before the income-tax department for assessments, appeals or
+      proceedings. Where you receive a notice (for example, under Section 143(1), 143(2), 148,
+      148A, 148AB, or Section 270 of the 2025 Act), please consult a qualified professional.
+    </p>
+
+    <h2>No CA-client relationship</h2>
+    <p>
+      Reading the Site, using the calculators, or contacting us at any of our published email
+      addresses does not create a CA-client relationship. We do not accept engagements through
+      this Site.
+    </p>
+
+    <h2>No investment advice</h2>
+    <p>
+      Nothing on the Site is investment, securities, derivative-trading or financial-planning
+      advice. We do not recommend strategies, brokers, products or instruments.
+    </p>
+
+    <h2>Statutory currency</h2>
+    <p>
+      Indexable content is verified against pinned official sources as described in our
+      <a href="/methodology/">methodology</a>. Statutory interpretation can change with case law,
+      CBDT clarifications, ITR utility updates and Finance Acts. The <em>Updated</em> date on each
+      article reflects when we last reviewed it. Re-check dated content if your filing position
+      is contested.
+    </p>
+
+    <h2>Third-party content</h2>
+    <p>
+      Where we link to third-party content (gov.in statutory pages, broker pages, competitor
+      services), we do not control and are not responsible for that content.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Corrections: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a><br />
+      General: <a href="/contact/">/contact/</a>
+    </p>
+  </article>
+</BaseLayout>

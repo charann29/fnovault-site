@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+
+const comparisonSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Quicko vs FnOTax India for F&O traders',
+  description: 'A practical comparison of a filing product and a source-first F&O tax research site.',
+  datePublished: '2026-05-29',
+  dateModified: '2026-05-30',
+  author: { '@type': 'Organization', name: 'FnOTax India' },
+};
+---
+<BaseLayout
+  title="Quicko vs FnOTax India — flow comparison for F&O traders"
+  description="Quicko helps taxpayers file returns. FnOTax India helps F&O traders understand turnover, audit, ITR-3, and losses before they file."
+  ay="AY 2026-27"
+  updated="2026-05-30"
+  schema={comparisonSchema}
+>
+  <Breadcrumbs items={[
+    { label: 'Home', href: '/' },
+    { label: 'Compare', href: '/' },
+    { label: 'vs Quicko' },
+  ]} />
+
+  <h1>Quicko vs FnOTax India</h1>
+  <p class="lede">
+    Quicko is a filing workflow. FnOTax India is a focused research layer for
+    F&O traders who want to understand the tax position before using any filing
+    workflow.
+  </p>
+
+  <div class="callout ok">
+    <h4>Short answer</h4>
+    <p>
+      Use Quicko when your priority is completing the filing flow. Use FnOTax
+      India when your priority is checking whether F&O turnover, audit
+      applicability, ITR-3 vs ITR-4, and loss set-off have been understood
+      correctly first.
+    </p>
+  </div>
+
+  <h2>Flow comparison</h2>
+  <table>
+    <thead>
+      <tr><th>Question</th><th>Quicko</th><th>FnOTax India</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>What is the product?</td>
+        <td>A return-filing product and tax workflow.</td>
+        <td>A source-backed F&O tax guide and calculator workspace.</td>
+      </tr>
+      <tr>
+        <td>Best before filing?</td>
+        <td>When you already know the form and tax position.</td>
+        <td>When you need to validate form choice, turnover, audit, or loss treatment.</td>
+      </tr>
+      <tr>
+        <td>F&O depth</td>
+        <td>One part of a broader tax product.</td>
+        <td>The main focus of the site.</td>
+      </tr>
+      <tr>
+        <td>Professional advice</td>
+        <td>Check Quicko's current service offering and support terms.</td>
+        <td>Educational only; consult a CA for filing, audit, or notices.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>How to use both together</h2>
+  <p>
+    A practical workflow is to use FnOTax India first to understand the F&O
+    decision points, then use a filing product or professional preparer to file
+    the return. This avoids turning the filing screen into the first place you
+    discover a turnover, audit, or loss-carry-forward issue.
+  </p>
+
+  <h2>Related</h2>
+  <ul>
+    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
+    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
+  </ul>
+</BaseLayout>
