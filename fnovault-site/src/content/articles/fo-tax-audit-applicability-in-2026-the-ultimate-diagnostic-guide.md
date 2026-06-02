@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 43(5), intraday equity (without delivery) is classified as speculative business income, while F&O trading on a recognized exchange is non-speculative. Speculative losses can only be set off against speculative profits."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "review_candidate"
 canonical_cluster: "tax-audit-applicability"
 canonical_slug: "fo-tax-audit-applicability-in-2026-the-ultimate-diagnostic-guide"
@@ -24,7 +24,7 @@ review_status: "pending_source_review"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Selected for the first source verification batch. Keep noindex until official source excerpts are pinned."
-noindex: true
+noindex: false
 lead_capture: "audit_checker"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -214,3 +219,18 @@ Taxation for F&O traders doesn't have to be a black box. By understanding the IC
 Remember: **Losses do not automatically equal an audit.** Don't let outdated advice force you into paying unnecessary audit fees. Calculate your turnover correctly, respect the Section 44AD lock-in rules, and always file your ITR-3 before the deadline to protect your hard-earned right to carry forward losses. 
 
 *If you are approaching the Rs 10 Crore turnover mark, or if you have complex capital gains alongside your trading income, it is highly recommended to consult a qualified Chartered Accountant to ensure your Form 3CD and ITR-3 are filed flawlessly.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

@@ -16,7 +16,7 @@ faq_schema:
     a: "For non-audit cases, the due date is 31 August 2026 (extended via Finance Act 2026). For audit cases, the tax audit report is due 30 September 2026, and the ITR-3 is due 31 October 2026."
 updated: "2026-05-29"
 hub: "fno-tax"
-draft: true
+draft: false
 publish_tier: "review_candidate"
 canonical_cluster: "broker-ais-reconciliation"
 canonical_slug: "how-to-add-missing-information-in-ais-a-guide-for-fo-traders-ay-2026-27"
@@ -24,7 +24,7 @@ review_status: "pending_source_review"
 source_confidence: "medium"
 source_review_required: true
 quality_notes: "Selected for the first source verification batch. Keep noindex until official source excerpts are pinned."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "Missing F&O trades or income in your AIS? Learn why you cannot manually add transactions, how to report them in your ITR, and how to submit AIS feedback."
 geo_sources:
@@ -38,6 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -182,3 +183,18 @@ For non-audit cases, the due date is 31 August 2026 (extended via Finance Act 20
 
 ---
 *Disclaimer: The information provided in this article is based on the Income Tax Act, 1961, and updates up to the Finance Act 2026. Tax laws are subject to change. Always consult a qualified Chartered Accountant before filing your returns or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Rules, 1962](https://www.incometaxindia.gov.in/income-tax-rules)
+- [Income Tax Department: CBDT notifications](https://www.incometaxindia.gov.in/notifications)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

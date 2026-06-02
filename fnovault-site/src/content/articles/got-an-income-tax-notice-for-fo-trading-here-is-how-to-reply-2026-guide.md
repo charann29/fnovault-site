@@ -26,7 +26,17 @@ geo_answer: "Source-verified guide to verifying and replying to common income-ta
 geo_sources:
   - title: "Income Tax e-Filing Portal: ITR forms and utilities"
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT Circulars (official index)"
+    url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income Tax e-Filing Portal: Individual — Business / Profession help"
+    url: "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -110,3 +120,18 @@ Within the time stated on the notice. Missing it can convert a low-cost reconcil
 
 **3. Is the 2025 Act fee for audit failure different?**
 Yes. For AY 2026-27 onwards, s.428(c) is a flat fee (₹75,000 / ₹1,50,000), not a percentage-of-turnover penalty.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT Circulars (official index)](https://www.incometaxindia.gov.in/circulars)
+- [Income Tax e-Filing Portal: Individual — Business / Profession help](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession)
+

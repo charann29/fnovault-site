@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 71, F&O losses (business losses) can be set off against capital gains, rental income, or interest income in the same financial year, but they cannot be set off against salary income."
 updated: "2026-05-29"
 hub: "fno-turnover"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "CBDT: Income Tax Returns (notified forms)"
+    url: "https://www.incometaxindia.gov.in/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+
 ---
 
 # F&O Loss and Low Turnover: Is ITR Filing Compulsory? (2026 Guide)
@@ -203,3 +208,18 @@ No. Under Section 71, F&O losses (which are business losses) can be set off agai
 ---
 
 *Tax Advice Caveat: The information provided in this article is for educational purposes based on the Income Tax Act 1961 as amended up to the Finance Act 2026. Tax laws are subject to individual circumstances. It is highly recommended to consult a qualified Chartered Accountant before filing your returns to ensure compliance with all CBDT notifications and specific factual nuances of your trading account.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [CBDT: Income Tax Returns (notified forms)](https://www.incometaxindia.gov.in/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+

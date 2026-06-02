@@ -20,21 +20,39 @@ const termsSchema = {
   title="Terms of Use — FnOTax India"
   description="Terms of use for fnotax.com."
   schema={termsSchema}
+  ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms', href: '/terms/' }]} />
-  <article class="prose">
-    <h1>Terms of Use</h1>
-    <p><em>Last updated: {updated}.</em></p>
 
-    <p>
-      These Terms of Use govern your access to and use of <a href="https://fnotax.com">fnotax.com</a>
-      (the "Site") operated by FnOTax India ("we", "us", "our"). By accessing the Site you agree
-      to these terms. If you do not agree, do not use the Site.
-    </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Terms</span>
+        <span class="pill">User Agreement</span>
+      </div>
+      <h1>Terms of Use</h1>
+      <p class="lede">
+        These Terms of Use govern your access to and use of fnotax.com. By accessing this site, you agree to these terms.
+      </p>
+    </div>
+    <aside class="sig-card cream" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">At a Glance</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Important Notice</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px; color: #181d26;">
+        Educational content only. This site does not provide personalized tax advice, is not a filing or audit service, and does not create a CA-client relationship.
+      </p>
+    </aside>
+  </section>
 
-    <h2>1. Educational content; no tax advice</h2>
+  <div class="section-head">
+    <h2 id="no-advice">1. Educational content; no tax advice</h2>
+    <span class="eyebrow">Education Only</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       All content on the Site is general educational guidance grounded in primary statutory
       sources. It is <strong>not</strong> personalised tax, legal, accounting or investment advice.
@@ -42,15 +60,25 @@ const termsSchema = {
       filing or compliance decision, consult a practising Chartered Accountant or other qualified
       professional.
     </p>
+  </div>
 
-    <h2>2. No CA-client or attorney-client relationship</h2>
+  <div class="section-head">
+    <h2 id="no-relationship">2. No CA-client or attorney-client relationship</h2>
+    <span class="eyebrow">No Relationship</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       Reading the Site, using the calculators, or contacting us does not create a CA-client,
       attorney-client or any other professional advisor relationship. We are not your tax preparer
       or tax representative.
     </p>
+  </div>
 
-    <h2>3. Accuracy and updates</h2>
+  <div class="section-head">
+    <h2 id="accuracy">3. Accuracy and updates</h2>
+    <span class="eyebrow">Data Accuracy</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       We make reasonable efforts to keep indexable content accurate against the Income-tax Act
       1961, the Income-tax Act 2025, CBDT circulars and ICAI guidance — see our
@@ -58,31 +86,39 @@ const termsSchema = {
       CBDT clarifications. The <em>Updated</em> date on each article reflects when we last reviewed
       it. Always re-check dated content if your filing position is contested.
     </p>
+  </div>
 
-    <h2>4. Permitted use</h2>
-    <ul>
-      <li>You may read, print and share Site content for personal and non-commercial educational use.</li>
-      <li>You may quote short excerpts with a visible attribution and a link back to the source article.</li>
-      <li>You may not scrape, mirror, republish or re-license Site content commercially without prior written permission.</li>
-      <li>You may not use the Site or its content to train machine-learning models without prior written permission.</li>
+  <div class="section-head">
+    <h2 id="permitted-use">4. Permitted use</h2>
+    <span class="eyebrow">Usage Limits</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">You may read, print and share Site content for personal and non-commercial educational use.</li>
+      <li style="margin-bottom: 10px;">You may quote short excerpts with a visible attribution and a link back to the source article.</li>
+      <li style="margin-bottom: 10px;">You may not scrape, mirror, republish or re-license Site content commercially without prior written permission.</li>
+      <li style="margin-bottom: 10px;">You may not use the Site or its content to train machine-learning models without prior written permission.</li>
     </ul>
+  </div>
 
-    <h2>5. Tools and calculators</h2>
+  <div class="section-head">
+    <h2 id="tools">5. Tools and calculators</h2>
+    <span class="eyebrow">Calculators</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       The calculators and decision tools on the Site implement the formulae we cite in our
       articles. They are provided "as is" for educational purposes. Their output is not a tax
       filing, not an audit opinion, and not a substitute for professional advice. Verify the
       output against your own records before acting on it.
     </p>
+  </div>
 
-    <h2>6. Third-party links</h2>
-    <p>
-      The Site links to third-party content (gov.in statutory pages, broker pages, competitor
-      services). We do not control and are not responsible for third-party content. Inclusion of a
-      link is not an endorsement.
-    </p>
-
-    <h2>7. Limitation of liability</h2>
+  <div class="section-head">
+    <h2 id="liability">6. Limitation of liability</h2>
+    <span class="eyebrow">Liability</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       To the maximum extent permitted by Indian law, FnOTax India, its operators and contributors
       will not be liable for any indirect, incidental, special, consequential or punitive damages,
@@ -90,29 +126,35 @@ const termsSchema = {
       use, the Site or its content. Our aggregate liability for any direct damages will not exceed
       ₹1,000.
     </p>
+  </div>
 
-    <h2>8. Indemnity</h2>
-    <p>
-      You agree to indemnify and hold harmless FnOTax India from any claim arising out of your
-      breach of these terms or your misuse of the Site.
-    </p>
-
-    <h2>9. Changes</h2>
-    <p>
-      We may update these Terms. Material changes will be reflected in the <em>Last updated</em>
-      date at the top of this page. Continued use of the Site after changes constitutes acceptance
-      of the updated Terms.
-    </p>
-
-    <h2>10. Governing law and jurisdiction</h2>
+  <div class="section-head">
+    <h2 id="governing-law">7. Governing law and jurisdiction</h2>
+    <span class="eyebrow">Jurisdiction</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       These Terms are governed by Indian law. Disputes will be subject to the exclusive
       jurisdiction of the courts of Bengaluru, Karnataka, India.
     </p>
+  </div>
 
-    <h2>11. Contact</h2>
-    <p>
-      Questions about these Terms: <a href="mailto:hello@fnotax.com">hello@fnotax.com</a>.
-    </p>
-  </article>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Queries about Terms</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For questions or clarifications regarding our Terms of Use, write to:
+        <strong>hello@fnotax.com</strong>
+      </p>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Disclaimer</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Our Full Disclaimer</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Read our full disclaimer regarding the educational nature of the content.
+      </p>
+      <a href="/disclaimer/" class="cta">Full Disclaimer</a>
+    </section>
+  </div>
 </BaseLayout>

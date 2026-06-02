@@ -5,10 +5,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import HubNav from '../../components/HubNav.astro';
 import RelatedArticles from '../../components/RelatedArticles.astro';
 import ArticleCTA from '../../components/ArticleCTA.astro';
-import { visibleArticles } from '../../lib/articles';
+import { publishedArticles } from '../../lib/articles';
 
 export async function getStaticPaths() {
-  const articles = visibleArticles(await getCollection('articles'));
+  const articles = publishedArticles(await getCollection('articles'));
   return articles.map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
@@ -271,6 +271,7 @@ const schemas = [
       By <strong>{authorName}</strong>
       {data.updated && <span> · Updated {data.updated}</span>}
       {data.hub && <span> · <a href={hubHrefs[hub]}>{hubLabels[hub]}</a></span>}
+      {isSourceVerified && <span class="pill ok byline-pill"> Source verified</span>}
     </p>
 
     {data.draft && (

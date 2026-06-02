@@ -98,6 +98,8 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "kern", "liga", "onum";
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 a {
@@ -115,12 +117,12 @@ a:hover { color: var(--c-link-active); text-decoration-color: var(--c-link-activ
 /* ---- Header (Poppins UI chrome, 72px tall) ---- */
 header.site {
   border-bottom: 1px solid var(--c-hairline);
-  height: 72px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   position: sticky; top: 0; background: rgba(255,255,255,0.92); backdrop-filter: saturate(140%) blur(8px); z-index: 10;
 }
-header.site .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; flex-wrap: wrap; }
+header.site .row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; width: 100%; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
 header.site .brand {
   font-family: var(--font-sans);
   font-weight: 700;
@@ -244,6 +246,21 @@ em, i { font-style: italic; }
 }
 .meta .pill.ok { background: var(--c-surface-soft); color: var(--c-ink); border-color: var(--c-hairline-strong); }
 .meta .pill.warn { background: var(--c-cream); color: var(--c-ink); border-color: var(--c-cream); }
+
+.byline-pill {
+  display: inline-block;
+  background: var(--c-surface-soft);
+  border: 1px solid var(--c-hairline-strong);
+  color: var(--c-ink);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+  margin-left: 6px;
+  vertical-align: middle;
+}
 
 /* ---- Breadcrumbs ---- */
 .crumbs {
@@ -597,6 +614,8 @@ details[open] summary { margin-bottom: 12px; }
   .hero-split { grid-template-columns: 1fr; gap: 32px; margin-bottom: 64px; }
   .section-head { margin-top: 64px; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 14px; }
   .sig-row { grid-template-columns: 1fr; }
+  footer.site .footer-links { gap: 32px 40px; }
+  footer.site .footer-col { min-width: 140px; flex: 1 1 45%; }
 }
 @media (max-width: 768px) {
   html, body { font-size: 17px; }
@@ -604,8 +623,27 @@ details[open] summary { margin-bottom: 12px; }
   h2 { font-size: 26px; margin-top: 48px; }
   h3 { font-size: 20px; }
   .lede { font-size: 19px; }
-  header.site nav a { margin-left: 14px; font-size: 13px; }
-  footer.site .footer-links { gap: 32px; }
-  .container, .container-wide, .marketing, .article-grid { padding: 0 20px; }
+  header.site { position: static; backdrop-filter: none; background: var(--c-canvas); }
+  header.site .row { justify-content: flex-start; gap: 10px 14px; }
+  header.site .brand { width: 100%; font-size: 18px; }
+  header.site nav { width: 100%; gap: 4px 14px; }
+  header.site nav a { margin-left: 0; font-size: 13px; padding: 4px 0; }
+  footer.site { padding: 56px 0 32px; margin-top: 64px; }
+  footer.site .footer-links { gap: 32px; margin-bottom: 36px; }
+  footer.site .footer-col { min-width: 0; flex: 1 1 100%; }
+  footer.site .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .container, .container-wide, .marketing, .article-grid { padding: 0 18px; }
   main { padding: 32px 0 48px; }
+  /* Tables scroll horizontally on mobile */
+  table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; font-size: 14px; }
+  th, td { padding: 10px 12px; }
+  .callout, .answer-box, .toc { padding: 16px 18px; }
+  .sig-card { padding: 24px 22px; }
+  .cta { padding: 11px 18px; font-size: 14px; }
+  /* Prevent any element bleeding past viewport */
+  img, video, iframe { max-width: 100%; height: auto; }
+}
+@media (max-width: 400px) {
+  h1 { font-size: 30px; }
+  .container, .container-wide, .marketing, .article-grid { padding: 0 14px; }
 }

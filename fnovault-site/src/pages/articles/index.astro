@@ -2,10 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { visibleArticles } from '../../lib/articles';
+import { publishedArticles } from '../../lib/articles';
 
 const allArticles = await getCollection('articles');
-const articles = visibleArticles(allArticles).sort((a, b) => {
+const articles = publishedArticles(allArticles).sort((a, b) => {
   const da = a.data.updated ?? '';
   const db = b.data.updated ?? '';
   return db.localeCompare(da);

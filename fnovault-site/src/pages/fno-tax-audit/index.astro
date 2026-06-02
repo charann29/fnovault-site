@@ -41,29 +41,59 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={collectionSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
     { label: 'F&O Tax Audit' },
   ]} />
 
-  <h1>F&O Tax Audit</h1>
-  <p class="lede">
-    Who needs an audit, who doesn't, and the 44AD trap that catches most
-    salaried traders by surprise.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">s.44AB / s.63</span>
+        <span class="pill">Audit hub</span>
+      </div>
+      <h1>F&O tax audit — who needs one, who doesn't.</h1>
+      <p class="lede">
+        Audit applicability turns on turnover, the 5% cash condition, and
+        whether s.44AD(4) has locked you in. A loss by itself is not the
+        trigger.
+      </p>
+      <div class="hero-actions">
+        <a href="/tools/fno-audit-checker/" class="cta">Check audit applicability</a>
+        <a href="/tools/fno-turnover-calculator/" class="cta secondary">Calculate turnover first</a>
+      </div>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The most-missed nuance</span>
+      <h2 style="font-size: clamp(22px, 2.2vw, 28px); margin: 0 0 14px; line-height: 1.2;">44AD(4) — the 5-year lock-in.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Once you opt out of s.44AD presumptive after opting in, s.44AD(5) and
+        s.44AB(e) can require books and audit for the next 5 years — even with
+        modest turnover. Most blogs skip this entirely.
+      </p>
+      <a href="/articles/which-clause-of-44ab-or-44ad-the-ultimate-2026-tax-audit-guide-for-fo-traders/" class="cta secondary">Read the trap</a>
+    </aside>
+  </section>
 
-  <h2>Quick answer</h2>
-  <div class="callout">
-    <ul style="margin:0">
-      <li><strong>Section 44AB(a):</strong> start with the business turnover threshold.</li>
-      <li><strong>Cash-condition proviso:</strong> the higher threshold depends on both 5% cash tests.</li>
-      <li><strong>Section 44AD history:</strong> opt-out cases can trigger Section 44AB(e).</li>
-      <li><strong>Loss alone:</strong> not the audit trigger.</li>
-    </ul>
+  <div class="section-head">
+    <h2 id="quick">The four-question test</h2>
+    <span class="eyebrow">Decision tree</span>
   </div>
+  <ul>
+    <li><strong>Section 44AB(a):</strong> business turnover beyond the threshold? Then test the cash-condition proviso.</li>
+    <li><strong>Cash-condition proviso:</strong> if aggregate cash receipts and cash payments each are ≤ 5%, the higher substituted threshold applies.</li>
+    <li><strong>Section 44AD history:</strong> opted out after opting in? Section 44AB(e) may trigger.</li>
+    <li><strong>Loss alone:</strong> is not the audit trigger.</li>
+  </ul>
 
-  <h2>Articles in this hub</h2>
+  <div class="section-head">
+    <h2 id="articles">Guides in this hub</h2>
+    <span class="eyebrow">Read first</span>
+  </div>
   <div class="grid">
     <a href="/articles/do-i-need-a-tax-audit-for-fo-the-ultimate-2026-diagnostic-guide/" class="card">
       <h3>F&O tax audit for salaried individuals</h3>
@@ -83,25 +113,31 @@ const faqs = [
     </a>
   </div>
 
-  <h2>Tools</h2>
-  <div class="grid">
-    <a href="/tools/fno-audit-checker/" class="card">
-      <h3>Audit applicability checker</h3>
-      <p>7-scenario decision tree handling the 44AD lock-in.</p>
-    </a>
-    <a href="/tools/fno-turnover-calculator/" class="card">
-      <h3>Turnover calculator</h3>
-      <p>Get the right turnover before you check audit applicability.</p>
-    </a>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Penalty exposure</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">s.271B — 0.5% of turnover or ₹1.5 lakh.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Missing a required audit or audit report can attract penalty under
+        s.271B, capped at the lower of 0.5% of turnover or ₹1.5 lakh, subject
+        to reasonable-cause protection under s.273B.
+      </p>
+      <a href="/articles/fo-tax-audit-rules-2026-the-definitive-guide-to-turnover-profit-thresholds/" class="cta">Read 271B exposure</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Related</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Audit follows turnover. Get that right first.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        ICAI GN 2025 is the canonical method. The turnover calculator applies
+        favourable + unfavourable differences with the option-premium proviso.
+      </p>
+      <a href="/fno-turnover/" class="cta">F&O turnover hub</a>
+    </section>
   </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar</a></li>
-    <li><a href="/fno-loss/">F&O loss</a></li>
-    <li><a href="/fno-turnover/">F&O turnover</a></li>
-  </ul>
+  <div id="faq">
+    <FAQ items={faqs} />
+  </div>
 
-  <FAQ items={faqs} />
-  <HubArticlesList hub="fno-tax-audit" heading="More guides in this hub" />
+  <HubArticlesList hub="fno-tax-audit" heading="More tax-audit guides" />
 </BaseLayout>

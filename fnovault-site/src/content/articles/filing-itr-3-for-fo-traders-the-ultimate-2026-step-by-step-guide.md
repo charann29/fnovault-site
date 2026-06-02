@@ -37,6 +37,7 @@ geo_sources:
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -121,3 +122,19 @@ Schedule BP, with non-speculative F&O segregated from speculative intraday in th
 
 **3. When are AY 2026-27 due dates published?**
 CBDT has not yet issued AY 2026-27-specific due dates as of the date of this guide. Statutory mechanism: s.139(1) (1961 Act) / s.263(1) (2025 Act); cross-check the e-Filing utility.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [India Code: Income-tax Act, 1961 PDF](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

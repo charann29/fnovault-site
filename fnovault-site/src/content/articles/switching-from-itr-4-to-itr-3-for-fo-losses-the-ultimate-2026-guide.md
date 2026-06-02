@@ -30,7 +30,13 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "India Code: Income-tax Act, 1961 PDF"
     url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "CBDT: Income Tax Returns (notified forms)"
+    url: "https://www.incometaxindia.gov.in/income-tax-returns"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -115,3 +121,18 @@ It engages s.44AB(e) if s.44AD(4) applies and total income exceeds the basic exe
 
 **3. Will the 2025 Act change this?**
 The presumptive scheme continues under 2025 Act s.58 with the same structural design; the audit trigger continues through s.63.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [India Code: Income-tax Act, 1961 PDF](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [CBDT: Income Tax Returns (notified forms)](https://www.incometaxindia.gov.in/income-tax-returns)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

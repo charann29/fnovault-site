@@ -1,0 +1,32 @@
+# Security
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# Long-cache hashed assets
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML — short cache so updates land fast
+/*.html
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Sitemaps and robots — short cache
+/sitemap*.xml
+  Cache-Control: public, max-age=300
+
+/robots.txt
+  Cache-Control: public, max-age=300
+
+# IndexNow key file — never cache (must be fetchable on demand)
+/62ea413d168d4309aaca7bc511580f46.txt
+  Cache-Control: no-cache, no-store, must-revalidate
+  Content-Type: text/plain; charset=utf-8
+
+# llms.txt
+/llms.txt
+  Cache-Control: public, max-age=300
+  Content-Type: text/plain; charset=utf-8

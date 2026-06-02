@@ -41,29 +41,59 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={collectionSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
     { label: 'ITR-3 for traders' },
   ]} />
 
-  <h1>ITR-3 for F&O Traders</h1>
-  <p class="lede">
-    The form, the schedules, the fields, and the mistakes that get returns
-    flagged as defective.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Schedule BP / CFL</span>
+        <span class="pill">Form hub</span>
+      </div>
+      <h1>ITR-3 for F&O traders.</h1>
+      <p class="lede">
+        The form, the schedules, the fields, and the mistakes that get returns
+        flagged as defective under s.139(9).
+      </p>
+      <div class="hero-actions">
+        <a href="/tools/itr-3-vs-itr-4-checker/" class="cta">Pick the right form</a>
+        <a href="/tools/fno-turnover-calculator/" class="cta secondary">Prepare turnover</a>
+      </div>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The form rule</span>
+      <h2 style="font-size: clamp(22px, 2.2vw, 28px); margin: 0 0 14px; line-height: 1.2;">F&O traders file ITR-3. Not ITR-4.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        ITR-4 is only for eligible presumptive cases under s.44AD. Picking
+        ITR-4 with a real loss locks you out of carry-forward and exposes you
+        to a defective-return notice. Default is ITR-3 unless you genuinely
+        qualify and want 44AD.
+      </p>
+      <a href="/articles/which-itr-for-fo-intraday-stcg-and-ltcg-ay-2026-27-guide/" class="cta secondary">Read the form choice</a>
+    </aside>
+  </section>
 
-  <h2>Quick answer</h2>
-  <div class="callout">
-    <ul style="margin:0">
-      <li>F&O traders file <strong>ITR-3</strong> by default.</li>
-      <li>F&O P&L goes in <strong>Schedule BP</strong> (non-speculative business income).</li>
-      <li>Loss carry forward is tracked in <strong>Schedule CFL</strong>.</li>
-      <li>For loss carry-forward, verify the current Section 139(1) due date from official sources.</li>
-    </ul>
+  <div class="section-head">
+    <h2 id="quick">The four facts</h2>
+    <span class="eyebrow">Schedule map</span>
   </div>
+  <ul>
+    <li>F&O traders file <strong>ITR-3</strong> by default.</li>
+    <li>F&O P&L goes in <strong>Schedule BP</strong> (non-speculative business income).</li>
+    <li>Loss carry-forward is tracked in <strong>Schedule CFL</strong>; same-year flow runs through <strong>CYLA / BFLA</strong>.</li>
+    <li>For loss carry-forward, verify the current Section 139(1) due date from official sources before filing.</li>
+  </ul>
 
-  <h2>Articles in this hub</h2>
+  <div class="section-head">
+    <h2 id="articles">Guides in this hub</h2>
+    <span class="eyebrow">Read first</span>
+  </div>
   <div class="grid">
     <a href="/articles/how-to-show-fo-loss-in-itr-with-salary-fy-2025-26-guide/" class="card">
       <h3>How to show F&O loss in ITR-3 with salary</h3>
@@ -79,25 +109,30 @@ const faqs = [
     </a>
   </div>
 
-  <h2>Tools</h2>
-  <div class="grid">
-    <a href="/tools/itr-3-vs-itr-4-checker/" class="card">
-      <h3>ITR-3 vs ITR-4 checker</h3>
-      <p>Form eligibility in 60 seconds.</p>
-    </a>
-    <a href="/tools/fno-turnover-calculator/" class="card">
-      <h3>Turnover calculator</h3>
-      <p>Needed for Schedule BP fields.</p>
-    </a>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Form picker</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">ITR-3 or ITR-4? Decide in 60 seconds.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        The form checker walks 44AD eligibility, loss-carry-forward needs, and
+        s.139(9) defective-return risk — no judgement calls left to the user.
+      </p>
+      <a href="/tools/itr-3-vs-itr-4-checker/" class="cta">Run form checker</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Inputs you'll need</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get turnover ready for Schedule BP.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Schedule BP needs ICAI GN 2025 turnover, not contract value and not
+        broker P&L. The turnover calculator gives the number with sources.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta">Calculate turnover</a>
+    </section>
   </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar</a></li>
-    <li><a href="/fno-loss/">F&O loss</a></li>
-    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
-  </ul>
+  <div id="faq">
+    <FAQ items={faqs} />
+  </div>
 
-  <FAQ items={faqs} />
   <HubArticlesList hub="itr-3" heading="More ITR-3 guides" />
 </BaseLayout>

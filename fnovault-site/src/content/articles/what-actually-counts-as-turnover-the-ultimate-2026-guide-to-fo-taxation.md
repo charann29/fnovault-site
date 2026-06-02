@@ -28,7 +28,15 @@ geo_sources:
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT Circulars (official index)"
+    url: "https://www.incometaxindia.gov.in/circulars"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -130,3 +138,18 @@ No. STT is a charge to preserve separately. It does not reduce or become the F&O
 
 **3. Why does turnover matter?**
 Turnover is used for compliance checks such as audit applicability. It is not the tax payable amount.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT Circulars (official index)](https://www.incometaxindia.gov.in/circulars)
+

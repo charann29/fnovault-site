@@ -32,7 +32,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -134,3 +138,18 @@ No. They are separate businesses for loss carry-forward purposes — speculative
 
 **3. Is the ICAI Aug 2022 formula safe for both?**
 Yes. The favourable/unfavourable difference method applies to both intraday and F&O squared-off positions.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+

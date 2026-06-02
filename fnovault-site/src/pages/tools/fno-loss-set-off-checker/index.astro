@@ -31,6 +31,8 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={webAppSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -38,22 +40,39 @@ const faqs = [
     { label: 'Loss Set-off Checker' },
   ]} />
 
-  <h1>F&O Loss Set-off & Carry Forward Checker</h1>
-  <p class="lede">
-    What you can set off this year, what you can carry forward, and the
-    deadline you cannot miss.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Sections 70-74</span>
+        <span class="pill">8-year carry</span>
+      </div>
+      <h1>What can your F&O loss offset — and what survives to next year?</h1>
+      <p class="lede">
+        The set-off rules in one table. The one deadline you cannot miss. And
+        what the 2025 Act changes from AY 2026-27.
+      </p>
+      <div class="hero-actions">
+        <a href="#rules" class="cta">See the rules</a>
+        <a href="/fno-loss/" class="cta secondary">Read the loss hub</a>
+      </div>
+    </div>
+    <aside class="sig-card yellow" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The deadline</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">File by Section 139(1). Or lose 8 years.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Belated return = forfeited carry-forward. The loss is gone for good,
+        even if you file the very next day. Section 80 of the 1961 Act;
+        Section 117 of the 2025 Act.
+      </p>
+      <a href="/articles/do-i-need-to-declare-fo-loss-and-carry-it-forward-2026-guide/" class="cta secondary">Why the deadline matters</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Quick rule</h4>
-    <p>
-      Current-year non-speculative F&O business loss can be set off against
-      eligible non-salary income. Once carried forward, it is restricted to
-      future business or profession income.
-    </p>
+  <div class="section-head">
+    <h2 id="rules">The rules in one table</h2>
+    <span class="eyebrow">Same-year set-off</span>
   </div>
-
-  <h2>The rules in one table</h2>
   <table>
     <thead>
       <tr><th>Same-year set-off against</th><th>Allowed?</th></tr>
@@ -68,12 +87,35 @@ const faqs = [
     </tbody>
   </table>
 
-  <h2>Related tools</h2>
-  <ul>
-    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
-    <li><a href="/tools/fno-audit-checker/">Audit applicability checker</a></li>
-    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
-  </ul>
+  <div class="callout ok">
+    <h4>Quick rule</h4>
+    <p style="margin:0">
+      Current-year non-speculative F&O business loss sets off against eligible
+      non-salary income. Carried forward, it is restricted to future business
+      or profession income — for 8 assessment years.
+    </p>
+  </div>
+
+  <div class="sig-row">
+    <section class="sig-card mint">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Related</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">No, you don't need an audit to carry forward.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Common myth. Carry-forward only needs timely filing — not audit.
+        Audit triggers are separate (turnover, 44AD trap).
+      </p>
+      <a href="/articles/can-i-carry-forward-fo-losses-without-a-tax-audit-ay-2026-27-guide/" class="cta">Read the article</a>
+    </section>
+    <section class="sig-card peach">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Tool</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Still need to check audit applicability?</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Audit and loss are often confused. Run the audit checker if you're
+        unsure whether 44AB or 44AB(e) applies.
+      </p>
+      <a href="/tools/fno-audit-checker/" class="cta">Run audit checker</a>
+    </section>
+  </div>
 
   <FAQ items={faqs} />
 </BaseLayout>

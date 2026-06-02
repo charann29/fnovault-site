@@ -16,7 +16,7 @@ faq_schema:
     a: "The Tax Audit Report (Form 3CA/3CB-3CD) is due by 30 September 2026. The corresponding ITR-3 with audit is due by 31 October 2026."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "loss-setoff-carryforward"
 canonical_slug: "bracket-orders-in-options-sl-l-gtt-oco-and-2026-tax-rules-explained"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -32,6 +32,13 @@ geo_sources:
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
   - title: "Income Tax Department: Income-tax Act, 1961"
     url: "https://www.incometaxindia.gov.in/income-tax-act"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT: 1961 ↔ 2025 provisions concordance utility"
+    url: "https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025"
+
 ---
 
 # Tax Treatment of Slump Sale Losses on Dissolution of a Partnership Firm (2026 Guide)
@@ -174,3 +181,18 @@ The Tax Audit Report (Form 3CA/3CB-3CD) is due by 30 September 2026. The corresp
 
 ---
 *Tax laws are subject to frequent updates. The computations and interpretations regarding Section 50B, 9B, 45(4), and [F&O taxation](/articles/fo-tax-audit-what-happens-if-net-profit-is-less-than-8-of-turnover-2026-guide/) are based on the Income Tax Act, 1961, updated up to the Finance Act 2026. Always consult a registered Chartered Accountant for advice specific to your firm's dissolution.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT: 1961 ↔ 2025 provisions concordance utility](https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025)
+

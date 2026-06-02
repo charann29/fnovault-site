@@ -30,7 +30,13 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "India Code: Income-tax Act, 1961 PDF"
     url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT: 1961 ↔ 2025 provisions concordance utility"
+    url: "https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -115,3 +121,18 @@ Not by itself. Audit is tested under s.44AB / [s.63 thresholds](/articles/fo-tax
 
 **3. Where do I report STCG?**
 Capital gains schedule in ITR-3, kept separate from speculative business income.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [India Code: Income-tax Act, 1961 PDF](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT: 1961 ↔ 2025 provisions concordance utility](https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025)
+

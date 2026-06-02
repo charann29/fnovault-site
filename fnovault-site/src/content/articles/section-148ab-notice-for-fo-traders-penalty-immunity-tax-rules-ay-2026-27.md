@@ -35,6 +35,7 @@ geo_sources:
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -118,3 +119,18 @@ The notice itself specifies the period (typically 7 to 30 days). Comply within t
 
 **3. Should I engage a CA?**
 Yes. Reassessment notices have specific evidentiary and procedural requirements that benefit from professional handling.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [India Code: Income-tax Act, 1961 PDF](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

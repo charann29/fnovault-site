@@ -35,6 +35,7 @@ geo_sources:
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -119,3 +120,18 @@ Use ITR-3, fill salary in Schedule S and F&O in Schedule BP. The s.71(2A) / s.11
 
 **3. Should I use a CA?**
 Recommended where audit is required or facts are complex. This guide is educational; an actual return should be reviewed by a qualified practitioner.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [India Code: Income-tax Act, 1961 PDF](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

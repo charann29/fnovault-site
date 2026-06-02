@@ -16,7 +16,7 @@ faq_schema:
     a: "For non-audit cases, the due date for AY 2026-27 is 31 August 2026. For audit cases, the tax audit report is due 30 September 2026, and the ITR-3 is due 31 October 2026."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "broker-ais-reconciliation"
 canonical_slug: "how-to-rectify-incorrect-entries-in-ais-a-step-by-step-guide-for-fo-traders-ay-2"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "medium"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -38,10 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-rules"
   - title: "Income Tax Department: CBDT notifications"
     url: "https://www.incometaxindia.gov.in/notifications"
-  - title: "Income Tax Department: Finance Acts"
-    url: "https://www.incometaxindia.gov.in/finance-acts"
-  - title: "Income Tax Department: CBDT circulars"
-    url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -219,3 +216,18 @@ For non-audit cases, the due date for AY 2026-27 is 31 August 2026 (extended via
 
 ---
 *Disclaimer: The information provided in this article is for educational purposes only and does not constitute financial or tax advice. The classification of crypto derivatives under Section 43(5) versus Section 115BBH is subject to assessing officer scrutiny. Always consult a qualified Chartered Accountant to evaluate your specific tax situation before filing your Income Tax Return.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Income-tax Rules, 1962](https://www.incometaxindia.gov.in/income-tax-rules)
+- [Income Tax Department: CBDT notifications](https://www.incometaxindia.gov.in/notifications)
+

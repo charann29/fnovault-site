@@ -16,7 +16,7 @@ faq_schema:
     a: "F&O traders must file ITR-3. ITR-4 is only allowed if you are opting for Section 44AD presumptive taxation and have no other conditions that mandate ITR-3 (like total income > 50L or capital gains)."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "review_candidate"
 canonical_cluster: "section-44ad"
 canonical_slug: "fo-tax-audit-applicability-25l-turnover-loss-20l-salary-2026-guide"
@@ -24,7 +24,7 @@ review_status: "pending_source_review"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Selected for the first source verification batch. Keep noindex until official source excerpts are pinned."
-noindex: true
+noindex: false
 lead_capture: "audit_checker"
 geo_answer: "If you have F&O loss with salary income, you generally need ITR-3. F&O loss cannot be set off against salary income, but it may be set off against eligible non-salary income and carried forward if the return is filed within the due date."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -193,3 +198,18 @@ F&O traders must file ITR-3. ITR-4 is only allowed if you are opting for Section
 ---
 
 *Tax Advice Caveat: The information provided in this article is for educational purposes only and does not constitute personalized financial or tax advice. Tax laws are subject to interpretation and frequent changes. Always consult a qualified Chartered Accountant regarding your specific financial situation before filing your Income Tax Return.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

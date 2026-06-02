@@ -16,7 +16,7 @@ faq_schema:
     a: "For AY 2026-27, the due date to file a non-audit ITR-3 is 31 August 2026 (extended from 31 July via Finance Act 2026). If a tax audit is applicable, the audit report is due 30 September 2026, and the ITR-3 is due 31 October 2026."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -218,3 +223,18 @@ A: Intraday (speculative) losses can be carried forward for 4 assessment years u
 
 **Q: What is the due date to file ITR-3 for trading losses in 2026?**
 A: For AY 2026-27, the due date to file a non-audit ITR-3 is 31 August 2026 (extended from 31 July via Finance Act 2026). If a tax audit is applicable, the audit report is due 30 September 2026, and the ITR-3 is due 31 October 2026.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

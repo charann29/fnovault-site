@@ -5,15 +5,35 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Page not found — FnOTax India"
   description="The page you were looking for doesn't exist."
   noindex
+  wide={true}
+  hideMeta={true}
 >
-  <h1>Page not found</h1>
-  <p class="lede">The page you were looking for doesn't exist (yet).</p>
-  <p><a href="/">Go to the homepage</a> or jump to:</p>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar</a></li>
-    <li><a href="/fno-loss/">F&O loss</a></li>
-    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
-    <li><a href="/fno-turnover/">F&O turnover</a></li>
-    <li><a href="/itr-3-for-traders/">ITR-3 for traders</a></li>
-  </ul>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill">404</span>
+        <span class="pill">Not found</span>
+      </div>
+      <h1>This page doesn't exist (yet).</h1>
+      <p class="lede">
+        The link is broken, the article moved, or the page was never published.
+        Try one of the hubs below — or use search.
+      </p>
+      <div class="hero-actions">
+        <a href="/" class="cta">Go home</a>
+        <a href="/search/" class="cta secondary">Search the site</a>
+      </div>
+    </div>
+    <aside class="sig-card cream" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Popular destinations</span>
+      <ul style="list-style:none; padding:0; margin:0; display:grid; gap:10px; font-size:15px;">
+        <li><a href="/fno-tax/" style="color:inherit;">→ F&O tax pillar</a></li>
+        <li><a href="/fno-loss/" style="color:inherit;">→ F&O loss</a></li>
+        <li><a href="/fno-tax-audit/" style="color:inherit;">→ F&O tax audit</a></li>
+        <li><a href="/fno-turnover/" style="color:inherit;">→ F&O turnover</a></li>
+        <li><a href="/itr-3-for-traders/" style="color:inherit;">→ ITR-3 for traders</a></li>
+        <li><a href="/tools/" style="color:inherit;">→ All tools</a></li>
+      </ul>
+    </aside>
+  </section>
 </BaseLayout>

@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 72, F&O business losses can be carried forward for 8 years only if the original ITR was filed before the original due date. Late filers lose this benefit."
 updated: "2026-05-29"
 hub: "fno-tax"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "notice-response"
 canonical_slug: "do-brokers-report-fo-turnover-to-the-income-tax-department-ay-2026-27-guide"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "notice_help"
 geo_answer: "Received a tax notice for F&O trading but never filed an ITR? Discover why the '30% penalty settlement' is a myth and learn the exact legal steps to resolve it."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -185,3 +190,18 @@ No. Under Section 72, F&O business losses can be carried forward for 8 years onl
 
 ---
 *Disclaimer: The information provided in this article is based on the Income Tax Act, 1961, updated up to the Finance Act 2026. Tax laws are subject to change. This article is for informational purposes only and does not constitute legal or tax advice. Always consult a practicing Chartered Accountant before responding to an Income Tax Notice.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

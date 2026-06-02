@@ -40,23 +40,42 @@ const methodologySchema = {
   ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Methodology', href: '/methodology/' }]} />
 
-  <article class="prose">
-    <h1>Methodology: how we verify every article</h1>
-
-    <aside class="answer-box" aria-label="Quick answer">
-      <strong>Quick answer:</strong> Every published article on FnOTax India passes a five-step
-      source verification ladder: primary statutory text → Rules and forms → CBDT clarifications →
-      ICAI guidance → e-Filing portal evidence. Articles that fail any step are kept out of the
-      public article index until they are corrected and rechecked.
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Methodology</span>
+        <span class="pill">Verification standards</span>
+      </div>
+      <h1>Methodology: how we verify every article</h1>
+      <p class="lede">
+        Every published article on FnOTax India passes a five-step source verification ladder to ensure absolute statutory precision.
+      </p>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The Verification Ladder</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Source-First Integrity</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        1. Statutory text (Act) <br>
+        2. Rules and notified forms <br>
+        3. CBDT official circulars <br>
+        4. ICAI Guidance Note rules <br>
+        5. e-Filing portal validation
+      </p>
     </aside>
+  </section>
 
-    <h2>The source ladder</h2>
-
-    <h3>Step 1 — Primary statutory text</h3>
-    <p>
+  <div class="section-head">
+    <h2 id="source-ladder">The source ladder</h2>
+    <span class="eyebrow">Verification steps</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <h3 style="font-size: 24px; margin-bottom: 10px;">Step 1 — Primary statutory text</h3>
+    <p style="margin-bottom: 20px;">
       Every claim is first traced to the verbatim text of the relevant section in the underlying
       Act. For AY 2025-26 returns and earlier, that is the
       <a href="https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf" rel="nofollow noopener" target="_blank">Income-tax Act 1961 (India Code consolidated PDF)</a>.
@@ -67,16 +86,16 @@ const methodologySchema = {
       is used to confirm section mapping.
     </p>
 
-    <h3>Step 2 — Rules and forms</h3>
-    <p>
+    <h3 style="font-size: 24px; margin-bottom: 10px;">Step 2 — Rules and forms</h3>
+    <p style="margin-bottom: 20px;">
       Procedural and form-level claims are cross-checked against the Income-tax Rules 1962 (for
       AY 2025-26 and earlier) and the Income-tax Rules 2026 as listed on the
       <a href="https://www.incometaxindia.gov.in/notifications" rel="nofollow noopener" target="_blank">CBDT Notifications index</a>
       (in force from 1 April 2026 for AY 2026-27 onwards).
     </p>
 
-    <h3>Step 3 — CBDT clarifications</h3>
-    <p>
+    <h3 style="font-size: 24px; margin-bottom: 10px;">Step 3 — CBDT clarifications</h3>
+    <p style="margin-bottom: 20px;">
       Due-date, threshold and interpretation claims are cross-checked with the latest CBDT
       circulars and the
       <a href="https://www.incometaxindia.gov.in/documents/20117/43120/Updated-FQAs-on-Interplay%26Transitions.pdf" rel="nofollow noopener" target="_blank">CBDT FAQs on Interplay & Transitions — Income-tax Act 2025</a>.
@@ -86,76 +105,84 @@ const methodologySchema = {
       <a href="https://www.incometaxindia.gov.in/income-tax-returns" rel="nofollow noopener" target="_blank">CBDT Income Tax Returns page</a>.
     </p>
 
-    <h3>Step 4 — ICAI professional guidance</h3>
-    <p>
+    <h3 style="font-size: 24px; margin-bottom: 10px;">Step 4 — ICAI professional guidance</h3>
+    <p style="margin-bottom: 20px;">
       F&O turnover formulae and tax-audit procedural items are verified against the ICAI Guidance
       Note on Tax Audit. For AY 2026-27 onward, we default to the GN 2025 treatment: option-sale
       premium is included, while avoiding double-counting where that premium is already included
       in the transaction result. Earlier ICAI positions are used only for prior-year context.
     </p>
 
-    <h3>Step 5 — e-Filing portal evidence</h3>
+    <h3 style="font-size: 24px; margin-bottom: 10px;">Step 5 — e-Filing portal evidence</h3>
     <p>
       Where a claim depends on what the e-Filing portal actually does — form fields, validation
       rules, JSON schema, downloadable utilities — we cite the relevant page on
       <a href="https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns" rel="nofollow noopener" target="_blank">incometax.gov.in</a>.
     </p>
+  </div>
 
-    <h2>Dual-citation framing (1961 + 2025 Act)</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="dual-citation">Dual-citation framing (1961 + 2025 Act)</h2>
+    <span class="eyebrow">Concordance</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       The Income-tax Act 1961 stands repealed from 1 April 2026 by Section 536 of the Income-tax Act
       2025. The 2025 Act commences on the same date. This produces a clean cut-over:
     </p>
-    <ul>
-      <li><strong>AY 2025-26</strong> (FY 2024-25 income) — 1961 Act applies.</li>
-      <li><strong>AY 2026-27 onwards</strong> (FY 2025-26 income and later) — 2025 Act applies.</li>
+    <ul style="padding-left: 20px; list-style-type: disc; margin-bottom: 20px;">
+      <li style="margin-bottom: 10px;"><strong>AY 2025-26</strong> (FY 2024-25 income) — 1961 Act applies.</li>
+      <li style="margin-bottom: 10px;"><strong>AY 2026-27 onwards</strong> (FY 2025-26 income and later) — 2025 Act applies.</li>
     </ul>
-    <p>
+    <p style="margin-bottom: 20px;">
       Every article that touches a statutory section names both the 1961 section and its 2025
       successor with the relevant AY cut-over. The most consequential changes for F&O traders are:
     </p>
-    <ul>
-      <li>Section 43(5) speculative-transaction definition → Sections 2(31) and 2(33). The recognised-stock-exchange F&O carve-out survives unchanged.</li>
-      <li>Section 44AA books-of-account requirement → Section 62.</li>
-      <li>Section 44AB tax audit (thresholds ₹1 cr / ₹10 cr / ₹50 L) → Section 63. Thresholds carry over verbatim.</li>
-      <li>Sections 44AD / 44ADA / 44AE presumptive taxation → Section 58.</li>
-      <li>Sections 70 / 71 / 71(2A) / 72 / 73 / 73A / 74 loss set-off and carry-forward → Sections 108-114.</li>
-      <li>Section 80 timely-return rule → Section 117.</li>
-      <li>Section 139(1) ITR filing → Section 263(1).</li>
-      <li>Section 143(1)(a)(iii) intimation → Section 270(1)(a)(iv).</li>
-      <li><strong>Section 271B audit-failure penalty → Section 428(c) audit-failure fee.</strong> The character changed from a penalty (uncapped, with Section 273B defence) to a fee (₹75,000 if delay ≤ 1 month, ₹1,50,000 thereafter, no Section 273B defence). This is one of the most consequential 1961-→-2025 shifts for F&O traders and we flag it on every audit-route article.</li>
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">Section 43(5) speculative-transaction definition → Sections 2(31) and 2(33). The recognised-stock-exchange F&O carve-out survives unchanged.</li>
+      <li style="margin-bottom: 10px;">Section 44AA books-of-account requirement → Section 62.</li>
+      <li style="margin-bottom: 10px;">Section 44AB tax audit (thresholds ₹1 cr / ₹10 cr / ₹50 L) → Section 63. Thresholds carry over verbatim.</li>
+      <li style="margin-bottom: 10px;">Sections 44AD / 44ADA / 44AE presumptive taxation → Section 58.</li>
+      <li style="margin-bottom: 10px;">Sections 70 / 71 / 71(2A) / 72 / 73 / 73A / 74 loss set-off and carry-forward → Sections 108-114.</li>
+      <li style="margin-bottom: 10px;">Section 80 timely-return rule → Section 117.</li>
+      <li style="margin-bottom: 10px;">Section 139(1) ITR filing → Section 263(1).</li>
+      <li style="margin-bottom: 10px;">Section 143(1)(a)(iii) intimation → Section 270(1)(a)(iv).</li>
+      <li style="margin-bottom: 10px;"><strong>Section 271B audit-failure penalty → Section 428(c) audit-failure fee.</strong> The character changed from a penalty (uncapped, with Section 273B defence) to a fee (₹75,000 if delay ≤ 1 month, ₹1,50,000 thereafter, no Section 273B defence). This is one of the most consequential 1961-→-2025 shifts for F&O traders and we flag it on every audit-route article.</li>
     </ul>
+  </div>
 
-    <h2>Publication gate</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="publication-gate">Publication gate</h2>
+    <span class="eyebrow">Review flow</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       Our quality gate sorts every article into one of three publication states. Only fully verified
       articles are published in the article index.
     </p>
-    <ul>
-      <li><strong>Published.</strong> Passed all five ladder steps. Carries inline official-source citations, dual-citation framing, audit-fee callout on audit-route articles, and full JSON-LD schema.</li>
-      <li><strong>Supporting.</strong> Useful supporting page that has not yet met the verified-publication threshold. It is kept out of the public article index until promoted.</li>
-      <li><strong>Archived.</strong> Off-topic, duplicated, or superseded by a verified canonical article. It is not part of the public article index.</li>
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;"><strong>Published:</strong> Passed all five ladder steps. Carries inline official-source citations, dual-citation framing, audit-fee callout on audit-route articles, and full JSON-LD schema.</li>
+      <li style="margin-bottom: 10px;"><strong>Supporting:</strong> Useful supporting page that has not yet met the verified-publication threshold. It is kept out of the public article index until promoted.</li>
+      <li style="margin-bottom: 10px;"><strong>Archived:</strong> Off-topic, duplicated, or superseded by a verified canonical article. It is not part of the public article index.</li>
     </ul>
+  </div>
 
-    <h2>What forces a re-verification</h2>
-    <ul>
-      <li>New CBDT circular or notification affecting a covered topic.</li>
-      <li>New ICAI Guidance Note revision (we are tracking the 2025 ICAI GN edition).</li>
-      <li>New ITR utility release or JSON schema change on the e-Filing portal.</li>
-      <li>Reader correction (see <a href="/about/editorial/">corrections policy</a>).</li>
-    </ul>
-
-    <h2>Inspecting our sources</h2>
-    <p>
-      Each source-verified article lists its official sources in the article body and exposes
-      additional citations through its JSON-LD <code>Article.citation</code> field.
-    </p>
-
-    <h2>Limitations</h2>
-    <ul>
-      <li>The ITR-3 instructions booklet for AY 2026-27 has not yet been published by CBDT (expected mid-late June 2026). Articles that depend on it carry an explicit "subject to AY 2026-27 instructions" callout.</li>
-      <li>The ICAI Guidance Note on Tax Audit can change the procedural treatment of turnover. For AY 2026-27 onward, we use the GN 2025 option-premium treatment and retain earlier guidance only for prior-year context.</li>
-      <li>Statutory interpretation can change with case law and CBDT clarifications. We update articles when new authoritative material is published — readers should re-check the dated articles they relied on if their filing position is contested.</li>
-    </ul>
-  </article>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Submit Corrections</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For corrections or editorial submissions, email us at:
+        <strong>editorial@fnotax.com</strong>
+      </p>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Editorial Policy</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">How We Review</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Read our full editorial standards and board guidelines.
+      </p>
+      <a href="/about/editorial/" class="cta">Editorial Standards</a>
+    </section>
+  </div>
 </BaseLayout>

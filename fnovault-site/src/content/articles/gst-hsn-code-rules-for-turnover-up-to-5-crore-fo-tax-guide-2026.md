@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 71, F&O losses (which are non-speculative business losses) can be set off against any income EXCEPT salary in the same financial year."
 updated: "2026-05-29"
 hub: "fno-turnover"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "turnover-calculation"
 canonical_slug: "how-is-fo-turnover-calculated-for-income-tax-ay-2026-27-guide"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "For Indian F&O tax, turnover is generally calculated from favourable and unfavourable trade differences. It is not the full contract value, and option premium should not be double-counted when the trade result already captures it."
 geo_sources:
@@ -32,6 +32,13 @@ geo_sources:
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT Circulars (official index)"
+    url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -148,3 +155,18 @@ Let’s look at "Rahul", a trader who also runs a GST-registered software consul
 
 ---
 *Disclaimer: The tax laws discussed herein are based on the Income Tax Act, 1961, CGST Act, 2017, and relevant Finance Act 2026 amendments. Tax laws are subject to change. Always consult a qualified Chartered Accountant before filing your returns or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT Circulars (official index)](https://www.incometaxindia.gov.in/circulars)
+

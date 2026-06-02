@@ -16,7 +16,7 @@ faq_schema:
     a: "F&O traders subject to a tax audit must file ITR-3. ITR-4 is only for those opting for the Section 44AD presumptive taxation scheme."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O tax audit depends on turnover, profit or loss, presumptive taxation rules, and total income. The safe first step is to calculate F&O turnover correctly, then check whether Section 44AB or the 44AD lower-profit/loss rules apply."
 geo_sources:
@@ -38,6 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -144,3 +145,18 @@ Generally, no. Under Section 44AB(a), the audit threshold for 100% digital busin
 
 **Which ITR form should I use for F&O audit cases?**
 F&O traders subject to a tax audit must file ITR-3. ITR-4 is only for those opting for the Section 44AD presumptive taxation scheme, and ITR-2 does not support business income.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

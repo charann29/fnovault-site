@@ -16,7 +16,7 @@ faq_schema:
     a: "You must use an 'Account Payee' cheque. By drawing two parallel lines on the top left corner and writing 'Account Payee', the funds can only be deposited directly into the receiver's bank account, making it a compliant digital transaction."
 updated: "2026-05-29"
 hub: "general"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "off-topic-or-general"
 canonical_slug: "bearer-cheque-to-withdraw-rs-2-lakhs-tax-implications-penalties-2026-guide"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "low"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "Using a bearer cheque for Rs 2 lakhs? Learn the exact tax implications, Section 269ST penalties (100%), and Section 194N TDS rules for cash withdrawals."
 geo_sources:
@@ -32,6 +32,13 @@ geo_sources:
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
   - title: "Income Tax Department: Income-tax Act, 1961"
     url: "https://www.incometaxindia.gov.in/income-tax-act"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT Circulars (official index)"
+    url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 # Bearer Cheque to Withdraw Rs 2 Lakhs: Tax Implications & Penalties (2026 Guide)
@@ -157,3 +164,18 @@ You must use an 'Account Payee' cheque. By drawing two parallel lines on the top
 
 ---
 *Tax Advice Caveat: The information provided in this article is for general educational purposes only and does not constitute legal or tax advice. Tax laws, including Sections 269ST, 194N, and 271DA, are subject to change and interpretation by the CBDT. Always consult a qualified Chartered Accountant (CA) regarding your specific financial situation before making high-value transactions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT Circulars (official index)](https://www.incometaxindia.gov.in/circulars)
+

@@ -37,6 +37,7 @@ geo_sources:
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -138,3 +139,19 @@ Brokers report transactions through SFT/STT mechanisms, not a final ICAI-method 
 
 **3. Which broker report should I keep?**
 Keep the Tax P&L, trade-wise report, contract notes, ledger and the charges report — at minimum.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Income-tax Rules, 1962](https://www.incometaxindia.gov.in/income-tax-rules)
+- [Income Tax Department: CBDT notifications](https://www.incometaxindia.gov.in/notifications)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

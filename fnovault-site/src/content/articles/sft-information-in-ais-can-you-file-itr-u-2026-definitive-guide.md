@@ -30,7 +30,13 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-rules"
   - title: "Income Tax Department: CBDT notifications"
     url: "https://www.incometaxindia.gov.in/notifications"
+  - title: "CBDT: Income Tax Returns (notified forms)"
+    url: "https://www.incometaxindia.gov.in/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+
 icai_gn_edition: "2025"
+
 ---
 
 
@@ -114,3 +120,18 @@ Yes. ITR-U requires payment of additional tax over and above the regular tax and
 
 **3. Does ITR-U protect against notice exposure?**
 It substantially reduces it for the period covered, but does not foreclose scrutiny if other issues exist.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: This article is checked against the official documents listed below. It is educational guidance, not personalised tax advice.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Rules, 1962](https://www.incometaxindia.gov.in/income-tax-rules)
+- [Income Tax Department: CBDT notifications](https://www.incometaxindia.gov.in/notifications)
+- [CBDT: Income Tax Returns (notified forms)](https://www.incometaxindia.gov.in/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+

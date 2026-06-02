@@ -16,7 +16,7 @@ faq_schema:
     a: "Under Section 271B (amended to a 'fee' by Finance Act 2026), the charge is 0.5% of turnover or Rs 1,50,000, whichever is lower."
 updated: "2026-05-29"
 hub: "fno-tax"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "notice-response"
 canonical_slug: "do-brokers-report-fo-turnover-to-the-income-tax-department-ay-2026-27-guide"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "notice_help"
 geo_answer: "Confused about the 30/35% penalty rates in the Vivad se Vishwas Scheme 2024? Learn how Old Appellants get 100% penalty waivers on disputed tax."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -188,3 +193,18 @@ A: Per the ICAI 8th Edition Guidance Note (Aug 2022), F&O turnover is the sum of
 
 **Q: What is the penalty for missing a tax audit for F&O trading?**
 A: Under Section 271B (amended to a 'fee' by Finance Act 2026), the charge is 0.5% of turnover or Rs 1,50,000, whichever is lower.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

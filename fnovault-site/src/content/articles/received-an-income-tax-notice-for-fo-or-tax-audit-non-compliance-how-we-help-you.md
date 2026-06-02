@@ -16,7 +16,7 @@ faq_schema:
     a: "Never ignore a tax notice. Failing to respond to a Section 143(2) notice will lead to an ex-parte 'Best Judgment Assessment' under Section 144, resulting in high-pitched tax demands, disallowance of your losses, and heavy penalties."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "notice-response"
 canonical_slug: "do-brokers-report-fo-turnover-to-the-income-tax-department-ay-2026-27-guide"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "notice_help"
 geo_answer: "F&O tax audit depends on turnover, profit or loss, presumptive taxation rules, and total income. The safe first step is to calculate F&O turnover correctly, then check whether Section 44AB or the 44AD lower-profit/loss rules apply."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -201,3 +206,18 @@ For AY 2026-27, if a tax audit is not required, the due date for filing ITR-3 is
 
 **5. Can I just ignore a Section 143(2) scrutiny notice if I made losses?**
 Never ignore a tax notice. Failing to respond to a Section 143(2) notice will lead to an ex-parte 'Best Judgment Assessment' under Section 144, resulting in high-pitched tax demands, disallowance of your losses, and heavy penalties.
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

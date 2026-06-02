@@ -18,6 +18,8 @@ const comparisonSchema = {
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={comparisonSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -25,23 +27,39 @@ const comparisonSchema = {
     { label: 'vs TaxBuddy' },
   ]} />
 
-  <h1>TaxBuddy vs FnOTax India</h1>
-  <p class="lede">
-    TaxBuddy is built around assisted tax filing. FnOTax India is built around
-    source-backed F&O tax decisions before you file.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Comparison</span>
+        <span class="pill">vs TaxBuddy</span>
+      </div>
+      <h1>TaxBuddy vs FnOTax India.</h1>
+      <p class="lede">
+        TaxBuddy is built around assisted tax filing. FnOTax India is built
+        around source-backed F&O tax decisions before you file.
+      </p>
+      <div class="hero-actions">
+        <a href="#what-each-solves" class="cta">What each solves</a>
+        <a href="/tools/fno-turnover-calculator/" class="cta secondary">Open calculator</a>
+      </div>
+    </div>
+    <aside class="sig-card mint" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Short answer</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Self-research, then service.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        TaxBuddy when you want a service team to prepare or review your
+        return. FnOTax India when you want to understand the F&O treatment
+        first, using source-linked explanations.
+      </p>
+      <a href="/fno-tax-audit/" class="cta secondary">Audit decisions first</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Short answer</h4>
-    <p>
-      Use TaxBuddy if you want a service team to help prepare or review your
-      return. Use FnOTax India if you want to understand F&O turnover, audit,
-      ITR-3, and loss treatment using source-linked explanations before you
-      speak to a preparer or CA.
-    </p>
+  <div class="section-head">
+    <h2 id="what-each-solves">What each product is trying to solve</h2>
+    <span class="eyebrow">Need-by-need</span>
   </div>
-
-  <h2>What each product is trying to solve</h2>
   <table>
     <thead>
       <tr><th>Need</th><th>TaxBuddy</th><th>FnOTax India</th></tr>
@@ -70,22 +88,40 @@ const comparisonSchema = {
     </tbody>
   </table>
 
-  <h2>Where FnOTax India is intentionally narrower</h2>
-  <p>
-    FnOTax India does not claim to replace a CA or filing service. The site is
-    narrower by design: it focuses on the recurring F&O tax questions that cause
-    wrong form choice, wrong turnover, wrong audit assumptions, and lost loss
-    carry-forward.
-  </p>
-  <p>
-    If your fact pattern involves notices, multi-business books, foreign assets,
-    partnership allocations, or an actual audit report, treat FnOTax India as a
-    checklist and source trail, then get professional advice.
-  </p>
+  <div class="callout ok">
+    <h4>Where we are intentionally narrower</h4>
+    <p>
+      FnOTax India does not claim to replace a CA or filing service. The site
+      is narrower by design: it focuses on the recurring F&O tax questions that
+      cause wrong form choice, wrong turnover, wrong audit assumptions, and
+      lost loss carry-forward.
+    </p>
+    <p style="margin:0">
+      If your fact pattern involves notices, multi-business books, foreign
+      assets, partnership allocations, or an actual audit report, treat
+      FnOTax India as a checklist and source trail — then get professional
+      advice.
+    </p>
+  </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
-    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
-  </ul>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Start here</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">The pillar guide.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        End-to-end F&O tax for AY 2026-27 under the 2025 Act. Source-linked,
+        no shortcuts.
+      </p>
+      <a href="/fno-tax/" class="cta">Read the pillar</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Decision tools</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Three checkers. Zero upload.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Turnover, audit, ITR form. Browser-only. Your numbers never leave
+        your device.
+      </p>
+      <a href="/tools/" class="cta">Open the tools</a>
+    </section>
+  </div>
 </BaseLayout>

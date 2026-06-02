@@ -2,9 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { visibleArticles } from '../../lib/articles';
+import { publishedArticles } from '../../lib/articles';
 
-const all = visibleArticles(await getCollection('articles'));
+const all = publishedArticles(await getCollection('articles'));
 
 // Slim payload for client-side search — avoid shipping full markdown bodies.
 const index = all.map((a) => ({
@@ -119,54 +119,54 @@ const searchPageSchema = {
     #search-form { margin: 8px 0 24px; }
     #q {
       width: 100%;
-      font-family: "EB Garamond", Georgia, serif;
+      font-family: var(--font-serif);
       font-size: 22px;
       padding: 14px 16px;
-      border: 1px solid #000;
+      border: 1px solid var(--c-ink);
       border-radius: 0;
-      background: #fff;
-      color: #000;
+      background: var(--c-canvas, #fff);
+      color: var(--c-ink);
       outline: none;
     }
     #q:focus { border-width: 2px; padding: 13px 15px; }
-    #results { display: grid; gap: 0; border-top: 1px solid #ebebeb; }
+    #results { display: grid; gap: 0; border-top: 1px solid var(--c-hairline); }
     .result {
       display: block;
       padding: 18px 0;
-      border-bottom: 1px solid #ebebeb;
+      border-bottom: 1px solid var(--c-hairline);
       text-decoration: none;
       color: inherit;
       transition: background 0.12s;
     }
-    .result:hover { background: #f6f6f6; padding-left: 8px; padding-right: 8px; }
+    .result:hover { background: var(--c-surface-soft); padding-left: 8px; padding-right: 8px; }
     .rt {
       display: block;
-      font-family: "Poppins", sans-serif;
+      font-family: var(--font-sans);
       font-weight: 600;
       font-size: 16px;
-      color: #000;
+      color: var(--c-ink);
       margin-bottom: 4px;
     }
     .rd {
       display: block;
-      font-family: "EB Garamond", Georgia, serif;
+      font-family: var(--font-serif);
       font-size: 15px;
-      color: #555;
+      color: var(--c-body);
       line-height: 1.5;
     }
     .rm {
       display: block;
-      font-family: "Poppins", sans-serif;
+      font-family: var(--font-sans);
       font-size: 11px;
-      color: #888;
+      color: var(--c-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-top: 6px;
     }
     .empty-msg {
-      font-family: "EB Garamond", Georgia, serif;
+      font-family: var(--font-serif);
       font-style: italic;
-      color: #555;
+      color: var(--c-muted);
       padding: 16px 0;
     }
   </style>

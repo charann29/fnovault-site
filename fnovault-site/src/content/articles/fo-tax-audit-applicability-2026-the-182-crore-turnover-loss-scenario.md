@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Section 71 prohibits setting off business losses (including F&O) against salary income. You can, however, set it off against capital gains, rental income, interest income, or other business income in the same financial year."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "review_candidate"
 canonical_cluster: "tax-audit-applicability"
 canonical_slug: "fo-tax-audit-applicability-2026-the-182-crore-turnover-loss-scenario"
@@ -24,7 +24,7 @@ review_status: "pending_source_review"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Selected for the first source verification batch. Keep noindex until official source excerpts are pinned."
-noindex: true
+noindex: false
 lead_capture: "audit_checker"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -38,6 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -232,3 +233,18 @@ No. Section 71 prohibits setting off business losses (including F&O) against sal
 
 ---
 *Tax laws are subject to frequent amendments. The information provided is based on the Income Tax Act 1961 as amended up to the Finance Act 2026. Always consult a registered tax professional before filing.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

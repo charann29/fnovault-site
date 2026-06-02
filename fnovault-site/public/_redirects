@@ -1,0 +1,6 @@
+# Force apex (no www) — Cloudflare Pages serves both, this canonicalises to fnotax.com
+https://www.fnotax.com/* https://fnotax.com/:splat 301!
+
+# Cloudflare Pages preview subdomain → canonical (prevents SEO duplication)
+# Replace PROJECT-SLUG once you know the .pages.dev hostname
+# https://PROJECT-SLUG.pages.dev/* https://fnotax.com/:splat 301!

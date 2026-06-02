@@ -41,28 +41,47 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={collectionSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
     { label: 'F&O Turnover' },
   ]} />
 
-  <h1>F&O Turnover</h1>
-  <p class="lede">
-    The right turnover formula, the wrong ones most blogs publish, and the
-    examples that show why it matters for audit applicability.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">ICAI GN 2025</span>
+        <span class="pill">Turnover hub</span>
+      </div>
+      <h1>F&O turnover — the ICAI GN 2025 method.</h1>
+      <p class="lede">
+        The right formula, the wrong ones most blogs publish, and the worked
+        examples that show why it matters for audit applicability.
+      </p>
+      <div class="hero-actions">
+        <a href="/tools/fno-turnover-calculator/" class="cta">Open calculator</a>
+        <a href="/tools/fno-audit-checker/" class="cta secondary">Check audit applicability</a>
+      </div>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The formula</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Favourable + unfavourable + option-sale premium.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Per ICAI GN 2025 para 5.11(b). Anti-double-count: do not add option
+        premium separately when the broker P&L already nets it into the
+        per-trade result. Not contract value. Not net of expenses.
+      </p>
+      <a href="/articles/the-ultimate-guide-to-fo-turnover-calculation-tax-audit-ay-2026-27/" class="cta secondary">Read the method</a>
+    </aside>
+  </section>
 
-  <h2>The correct formula</h2>
-  <div class="callout ok">
-    <h4>ICAI GN 2025</h4>
-    <p style="margin:0">
-      <strong>Turnover = favourable differences + unfavourable differences + option-sale premium,</strong>
-      subject to avoiding double-counting where the premium is already included in the transaction result.
-    </p>
+  <div class="section-head">
+    <h2 id="example">Worked example</h2>
+    <span class="eyebrow">Absolute differences</span>
   </div>
-
-  <h2>Worked example</h2>
   <table>
     <thead>
       <tr><th>Trade</th><th>P&L (₹)</th><th>Absolute (₹)</th></tr>
@@ -77,7 +96,10 @@ const faqs = [
     </tbody>
   </table>
 
-  <h2>Articles in this hub</h2>
+  <div class="section-head">
+    <h2 id="articles">Guides in this hub</h2>
+    <span class="eyebrow">Read first</span>
+  </div>
   <div class="grid">
     <a href="/articles/how-is-fo-turnover-calculated-for-income-tax-ay-2026-27-guide/" class="card">
       <h3>F&O turnover calculator with ICAI formula and examples</h3>
@@ -87,27 +109,40 @@ const faqs = [
       <h3>Options turnover calculation for tax audit</h3>
       <p>How option premium interacts with trade differences under current ICAI guidance.</p>
     </a>
-  </div>
-
-  <h2>Tools</h2>
-  <div class="grid">
-    <a href="/tools/fno-turnover-calculator/" class="card">
-      <h3>F&O turnover calculator</h3>
-      <p>Upload broker P&L. Get ICAI-correct turnover in seconds.</p>
+    <a href="/articles/scrip-wise-vs-trade-by-trade-fo-turnover-the-2026-tax-audit-guide/" class="card">
+      <h3>Scrip-wise vs trade-by-trade turnover</h3>
+      <p>Which aggregation level matters for audit, and why most brokers default to one.</p>
     </a>
-    <a href="/tools/fno-audit-checker/" class="card">
-      <h3>Audit applicability checker</h3>
-      <p>Once you have your turnover, check whether audit applies.</p>
+    <a href="/articles/is-zerodhas-fo-turnover-calculation-incorrect-a-cas-guide-ay-2026-27/" class="card">
+      <h3>Is your broker's turnover figure correct?</h3>
+      <p>How to sanity-check a Zerodha/Upstox/Dhan turnover number against GN 2025.</p>
     </a>
   </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar</a></li>
-    <li><a href="/fno-tax-audit/">F&O tax audit</a></li>
-    <li><a href="/itr-3-for-traders/">ITR-3 for traders</a></li>
-  </ul>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Calculator</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Enter F, U, P. Get the right number.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Manual GN 2025 turnover calculator. No upload, no sign-up. Download the
+        result as PDF or CSV with the source line and formula attached.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta">Open calculator</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Next step</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Got the turnover. Now check the audit.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Turnover feeds s.44AB(a) and the cash-condition proviso. The audit
+        checker walks the full 44AD(4) and 44AB(e) decision tree.
+      </p>
+      <a href="/tools/fno-audit-checker/" class="cta">Run audit checker</a>
+    </section>
+  </div>
 
-  <FAQ items={faqs} />
-  <HubArticlesList hub="fno-turnover" heading="More guides in this hub" />
+  <div id="faq">
+    <FAQ items={faqs} />
+  </div>
+
+  <HubArticlesList hub="fno-turnover" heading="More turnover guides" />
 </BaseLayout>

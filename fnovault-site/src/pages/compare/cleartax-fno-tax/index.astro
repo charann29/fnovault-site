@@ -18,6 +18,8 @@ const articleSchema = {
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={articleSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -25,23 +27,40 @@ const articleSchema = {
     { label: 'vs ClearTax' },
   ]} />
 
-  <h1>ClearTax vs FnOTax India</h1>
-  <p class="lede">
-    ClearTax is broad tax content and filing infrastructure. FnOTax India is a
-    narrow F&O tax research site for traders who need source-linked decisions.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Comparison</span>
+        <span class="pill">vs ClearTax</span>
+      </div>
+      <h1>ClearTax vs FnOTax India.</h1>
+      <p class="lede">
+        ClearTax is broad tax content and filing infrastructure. FnOTax India
+        is a narrow F&O tax research site for traders who need source-linked
+        decisions before they file.
+      </p>
+      <div class="hero-actions">
+        <a href="#what-is-different" class="cta">See the differences</a>
+        <a href="/fno-tax/" class="cta secondary">Read the pillar guide</a>
+      </div>
+    </div>
+    <aside class="sig-card cream" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Short answer</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Use ClearTax for breadth. Use us for F&O depth.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        ClearTax when you want a broad tax platform. FnOTax India when your
+        immediate question is F&O-specific: turnover, tax audit, ITR-3,
+        ITR-4 eligibility, loss set-off, or 2025 Act transition.
+      </p>
+      <a href="/fno-turnover/" class="cta secondary">Start with turnover</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Short answer</h4>
-    <p>
-      Use ClearTax when you want a broad tax platform. Use FnOTax India when
-      your immediate question is F&O-specific: turnover, tax audit, ITR-3,
-      ITR-4 eligibility, loss set-off, or source-backed treatment of the 2025
-      Act transition.
-    </p>
+  <div class="section-head">
+    <h2 id="what-is-different">What is different</h2>
+    <span class="eyebrow">Topic by topic</span>
   </div>
-
-  <h2>What is different</h2>
   <table>
     <thead>
       <tr><th>Topic</th><th>ClearTax</th><th>FnOTax India</th></tr>
@@ -75,19 +94,34 @@ const articleSchema = {
     </tbody>
   </table>
 
-  <h2>How to use this page</h2>
-  <p>
-    This is not a claim that one platform is universally better. The point is
-    narrower: F&O traders often need a source-first answer before they decide
-    which form to file, whether audit applies, and how losses should flow.
-    FnOTax India is built for that pre-filing research step.
-  </p>
+  <div class="callout ok">
+    <h4>How to read this comparison</h4>
+    <p style="margin:0">
+      This is not a claim that one platform is universally better. F&O traders
+      often need a source-first answer before they decide which form to file,
+      whether audit applies, and how losses flow. FnOTax India is built for
+      that pre-filing research step.
+    </p>
+  </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
-    <li><a href="/fno-turnover/">F&O turnover (the correct formula)</a></li>
-    <li><a href="/fno-tax-audit/">F&O tax audit (with 44AD trap)</a></li>
-    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
-  </ul>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Start here</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Turnover. Audit. Form.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Three decisions, three calculators. No upload, no sign-up, no data
+        leaving your device.
+      </p>
+      <a href="/tools/" class="cta">Open the tools</a>
+    </section>
+    <section class="sig-card mint">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Or read</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">The pillar guide.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        F&O tax end-to-end: turnover, audit, ITR-3, loss carry-forward,
+        AY 2026-27 transition under the 2025 Act.
+      </p>
+      <a href="/fno-tax/" class="cta">Read the guide</a>
+    </section>
+  </div>
 </BaseLayout>

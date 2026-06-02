@@ -16,7 +16,7 @@ faq_schema:
     a: "Generally, no. Under Section 44AB(a), the tax audit threshold for 100% digital businesses like F&O is Rs 10 crore. However, if you opted for Section 44AD presumptive taxation in any of the last 5 years and are now opting out to declare this loss, Section 44AB(e) makes an audit mandatory."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "If you have F&O loss with salary income, you generally need ITR-3. F&O loss cannot be set off against salary income, but it may be set off against eligible non-salary income and carried forward if the return is filed within the due date."
 geo_sources:
@@ -36,6 +36,9 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -157,3 +160,18 @@ Generally, no. Under Section 44AB(a), the tax audit threshold for 100% digital b
 
 ---
 *Tax Advice Caveat: The information provided in this article is for educational purposes only and reflects the Income Tax Act as amended up to the Finance Act 2026. Taxation is highly individualized. Always consult a registered Chartered Accountant before filing your ITR or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+

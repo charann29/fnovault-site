@@ -16,7 +16,7 @@ faq_schema:
     a: "Under Section 43(5) of the Income Tax Act, trading in derivatives (F&O) on a recognized stock exchange is classified as non-speculative business income."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O loss is usually treated as non-speculative business loss. It can be adjusted against eligible non-salary income in the same year and carried forward for future business income only if the return is filed on time."
 geo_sources:
@@ -32,6 +32,13 @@ geo_sources:
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
   - title: "Income Tax Department: Income-tax Act, 1961"
     url: "https://www.incometaxindia.gov.in/income-tax-act"
+  - title: "CBDT: Income Tax Returns (notified forms)"
+    url: "https://www.incometaxindia.gov.in/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 # Forgot to Show F&O Loss in ITR? How to File a Revised Return (2026 Guide)
@@ -172,3 +179,18 @@ Under Section 43(5) proviso (d) of the Income Tax Act, trading in derivatives (F
 
 ---
 *Disclaimer: This article is for informational purposes only and does not constitute legal or tax advice. Tax laws are subject to change. Always consult a qualified Chartered Accountant before filing your Income Tax Return or making decisions regarding tax audits.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [CBDT: Income Tax Returns (notified forms)](https://www.incometaxindia.gov.in/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

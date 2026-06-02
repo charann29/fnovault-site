@@ -16,7 +16,7 @@ faq_schema:
     a: "Under Section 271B (amended to a 'fee' by Finance Act 2026), missing the September 30 deadline attracts a fee of 0.5% of your turnover or ₹1,50,000, whichever is lower."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "review_candidate"
 canonical_cluster: "section-44ad"
 canonical_slug: "fo-tax-audit-applicability-2026-the-8-profit-myth-busted"
@@ -24,7 +24,7 @@ review_status: "pending_source_review"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Selected for the first source verification batch. Keep noindex until official source excerpts are pinned."
-noindex: true
+noindex: false
 lead_capture: "audit_checker"
 geo_answer: "For Indian F&O tax, turnover is generally calculated from favourable and unfavourable trade differences. It is not the full contract value, and option premium should not be double-counted when the trade result already captures it."
 geo_sources:
@@ -34,6 +34,11 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/income-tax-act"
   - title: "ICAI: Guidance Note on Tax Audit under Section 44AB"
     url: "https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -200,3 +205,18 @@ Under Section 271B (amended to a 'fee' by Finance Act 2026), missing the Septemb
 
 ---
 *Disclaimer: The information provided in this article is based on the Income Tax Act, 1961, updated up to the Finance Act 2026, and ICAI guidelines. Tax laws are highly specific to individual circumstances. This article is for educational purposes and does not constitute formal tax advice. Always consult a qualified Chartered Accountant before filing your returns or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+

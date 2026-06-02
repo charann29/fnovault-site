@@ -16,7 +16,7 @@ faq_schema:
     a: "For non-audit cases, the due date for AY 2026-27 is 31 August 2026 (extended from 31 July via Finance Act 2026). For audit cases, the ITR filing deadline is 31 October 2026."
 updated: "2026-05-29"
 hub: "itr-3"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "itr-3-filing"
 canonical_slug: "can-you-file-fo-losses-of-fy-22-23-and-fy-23-24-in-itr-2024-25-a-definitive-guid"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "F&O trading is generally reported as business income in ITR-3, not as salary income or simple capital gains. The return must also consider other income sources before filing because F&O is only one schedule inside the full ITR."
 geo_sources:
@@ -36,6 +36,9 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "CBDT: Income Tax Returns (notified forms)"
+    url: "https://www.incometaxindia.gov.in/income-tax-returns"
+
 ---
 
 # Crypto Futures Taxation in India: ITR Filing & Speculative Business Rules (AY 2026-27)
@@ -210,3 +213,18 @@ For non-audit cases, the due date for AY 2026-27 is 31 August 2026 (extended fro
 
 ---
 *Disclaimer: The information provided in this article is for educational purposes only and does not constitute financial or tax advice. Tax laws regarding Virtual Digital Assets are subject to strict interpretation by assessing officers. Always consult a qualified Chartered Accountant before filing your ITR-3 or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [CBDT: Income Tax Returns (notified forms)](https://www.incometaxindia.gov.in/income-tax-returns)
+

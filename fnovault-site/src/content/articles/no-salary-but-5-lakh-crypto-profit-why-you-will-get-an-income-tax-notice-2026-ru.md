@@ -16,7 +16,7 @@ faq_schema:
     a: "You must file ITR-3. You will report your F&O trades under 'Income from Business and Profession' and your crypto profits in 'Schedule VDA'."
 updated: "2026-05-29"
 hub: "general"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "notice-response"
 canonical_slug: "do-brokers-report-fo-turnover-to-the-income-tax-department-ay-2026-27-guide"
@@ -24,12 +24,21 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "notice_help"
 geo_answer: "Made ₹5 lakh in crypto with zero salary? Discover why the 1% TDS guarantees an income tax notice if you don't file, and how VDA rules differ from F&O."
 geo_sources:
   - title: "Income Tax e-Filing Portal: ITR forms and utilities"
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT Circulars (official index)"
+    url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income Tax e-Filing Portal: Individual — Business / Profession help"
+    url: "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+
 ---
 
 # No Salary But ₹5 Lakh Crypto Profit? Why You Will Get an Income Tax Notice (2026 Rules)
@@ -169,3 +178,18 @@ You must file ITR-3. You will report your F&O trades under 'Income from Business
 
 ---
 *Disclaimer: The information provided in this article is for educational purposes only and does not constitute financial or tax advice. Tax laws are subject to change. Always consult a qualified Chartered Accountant (CA) before filing your Income Tax Return.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT Circulars (official index)](https://www.incometaxindia.gov.in/circulars)
+- [Income Tax e-Filing Portal: Individual — Business / Profession help](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession)
+

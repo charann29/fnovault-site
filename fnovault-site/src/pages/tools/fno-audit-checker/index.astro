@@ -31,6 +31,8 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={webAppSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -38,21 +40,39 @@ const faqs = [
     { label: 'Audit Applicability Checker' },
   ]} />
 
-  <h1>F&O Audit Applicability Checker</h1>
-  <p class="lede">
-    7-scenario decision tree, including the 44AD(4) trap that most blogs miss.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Section 44AB</span>
+        <span class="pill">44AD(4) trap</span>
+      </div>
+      <h1>Do you need a tax audit on your F&O?</h1>
+      <p class="lede">
+        A 7-scenario decision tree — including the 44AD(4) lock-in trap that
+        most blogs miss.
+      </p>
+      <div class="hero-actions">
+        <a href="#decision-table" class="cta">See the decision table</a>
+        <a href="/tools/fno-turnover-calculator/" class="cta secondary">Open turnover calculator</a>
+      </div>
+    </div>
+    <aside class="sig-card mint" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The trap</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Low turnover ≠ no audit.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Opted into 44AD in the last 5 years and then declared profit below
+        6%/8%? You sit under 44AB(e) audit even with ₹2 lakh turnover.
+        Most calculators miss this.
+      </p>
+      <a href="/fno-tax-audit/" class="cta secondary">Read the audit hub</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Manual checker</h4>
-    <p>
-      Start with turnover. Then test the cash-condition proviso. Separately test
-      whether Section 44AD(4) history creates an audit route even when turnover
-      is low.
-    </p>
+  <div class="section-head">
+    <h2 id="decision-table">Decision table</h2>
+    <span class="eyebrow">7 fact patterns</span>
   </div>
-
-  <h2>Decision table</h2>
   <table>
     <thead>
       <tr><th>Your fact pattern</th><th>Audit signal</th></tr>
@@ -77,7 +97,10 @@ const faqs = [
     </tbody>
   </table>
 
-  <h2>What it asks</h2>
+  <div class="section-head">
+    <h2>What it asks</h2>
+    <span class="eyebrow">Walk through</span>
+  </div>
   <ol>
     <li>What is your F&O turnover for this FY?</li>
     <li>Are ≥95% of your trading receipts/payments digital? (For F&O, almost always yes.)</li>
@@ -88,12 +111,26 @@ const faqs = [
     <li>When will you file your return?</li>
   </ol>
 
-  <h2>Related tools</h2>
-  <ul>
-    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
-    <li><a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a></li>
-    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
-  </ul>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Step before this</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get the turnover number right first.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Audit logic depends on the correct ICAI GN 2025 turnover. Use the
+        calculator before this checker.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta">Open calculator</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">After this</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Pick the right ITR form.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Audit applicability changes the form-choice math too. Run the ITR-3 vs
+        ITR-4 checker next.
+      </p>
+      <a href="/tools/itr-3-vs-itr-4-checker/" class="cta">Run ITR checker</a>
+    </section>
+  </div>
 
   <FAQ items={faqs} />
 </BaseLayout>

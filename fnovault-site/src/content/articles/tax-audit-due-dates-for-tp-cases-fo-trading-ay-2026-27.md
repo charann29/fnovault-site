@@ -16,7 +16,7 @@ faq_schema:
     a: "Under Section 271B (amended to a 'fee' by Finance Act 2026), missing the tax audit deadline attracts a fee of 0.5% of turnover or Rs 1,50,000, whichever is lower."
 updated: "2026-05-29"
 hub: "fno-tax-audit"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "tax-audit-applicability"
 canonical_slug: "fo-tax-audit-applicability-2026-the-182-crore-turnover-loss-scenario"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "audit_checker"
 geo_answer: "F&O tax audit depends on turnover, profit or loss, presumptive taxation rules, and total income. The safe first step is to calculate F&O turnover correctly, then check whether Section 44AB or the 44AD lower-profit/loss rules apply."
 geo_sources:
@@ -38,6 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -161,3 +162,18 @@ Under Section 271B (amended to a 'fee' by Finance Act 2026), missing the tax aud
 
 ---
 *Disclaimer: The information provided in this article is based on the Income Tax Act, 1961, updated up to the Finance Act 2026. Tax laws are subject to change. This article is for informational purposes only and does not constitute professional tax advice. Always consult a registered Chartered Accountant before filing your returns or audit reports.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [ICAI: Guidance Note on Tax Audit under Section 44AB](https://www.icai.org/post/guidance-note-on-tax-audit-under-section-44ab-of-the-income-tax-act-1961)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+

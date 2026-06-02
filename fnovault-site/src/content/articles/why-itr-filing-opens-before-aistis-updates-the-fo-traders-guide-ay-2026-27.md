@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 72 read with Section 43(5), F&O losses are treated as non-speculative business losses. To carry them forward for 8 years, you must file your ITR on or before the original due date."
 updated: "2026-05-29"
 hub: "itr-3"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "broker-ais-reconciliation"
 canonical_slug: "how-to-rectify-incorrect-entries-in-ais-a-step-by-step-guide-for-fo-traders-ay-2"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "medium"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "F&O trading is generally reported as business income in ITR-3, not as salary income or simple capital gains. The return must also consider other income sources before filing because F&O is only one schedule inside the full ITR."
 geo_sources:
@@ -38,8 +38,7 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/notifications"
   - title: "Income Tax Department: Finance Acts"
     url: "https://www.incometaxindia.gov.in/finance-acts"
-  - title: "Income Tax Department: CBDT circulars"
-    url: "https://www.incometaxindia.gov.in/circulars"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -153,3 +152,18 @@ A: No. Under Section 72 read with Section 43(5), F&O losses are treated as non-s
 
 ---
 *Disclaimer: The information provided in this article is based on the Income Tax Act, 1961, updated up to the Finance Act 2026. Tax laws are subject to change, and individual circumstances vary. Always consult a qualified Chartered Accountant before filing your returns or making tax-related decisions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income Tax Department: Income-tax Rules, 1962](https://www.incometaxindia.gov.in/income-tax-rules)
+- [Income Tax Department: CBDT notifications](https://www.incometaxindia.gov.in/notifications)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+

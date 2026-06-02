@@ -158,92 +158,127 @@ const breadcrumbSchema = {
   ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQs', href: '/faq/' }]} />
 
-  <article class="prose">
-    <h1>F&O Tax FAQs</h1>
-    <p class="lede">
-      The questions Indian F&O traders ask most, answered against the Income-tax Act 1961, the
-      Income-tax Act 2025, CBDT circulars and the ICAI Guidance Note on Tax Audit. Every answer
-      links to the deep-dive article with the full source citations.
-    </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">FAQs</span>
+        <span class="pill">Source-Verified</span>
+      </div>
+      <h1>F&amp;O Tax FAQs</h1>
+      <p class="lede">
+        Straightforward, source-backed answers to the most common tax questions retail futures and options traders ask, aligned to the Income-tax Act 1961, the Income-tax Act 2025, and official circulars.
+      </p>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Interactive Tools</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Check Your Applicability</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Determine your exact turnover, audit requirements, or loss carry-forward eligibility in seconds using our browser-based utilities.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta secondary">Turnover Calculator</a>
+    </aside>
+  </section>
 
-    <nav class="faq-toc" aria-label="FAQ topics">
-      <strong>Jump to:</strong>
+  <div class="toc" style="margin-bottom: 48px;">
+    <h4 style="margin: 0 0 12px; font-family: var(--font-sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-muted); font-weight: 600;">Jump to Topic</h4>
+    <ol style="display: flex; flex-wrap: wrap; gap: 10px 24px; padding-left: 0; list-style-type: none; margin: 0;">
       {groups.map((g) => (
-        <a href={`#${g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{g.title}</a>
+        <li>
+          <a href={`#${g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} style="color: var(--c-ink); text-decoration: none; font-weight: 500; font-family: var(--font-sans); font-size: 14px;">
+            {g.title}
+          </a>
+        </li>
       ))}
-    </nav>
+    </ol>
+  </div>
 
-    {groups.map((g) => (
-      <section id={g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')} class="faq-group">
-        <h2>{g.title}</h2>
-        {g.items.map((item) => (
-          <details class="faq-item">
-            <summary>{item.q}</summary>
-            <div class="faq-answer">
-              <p>{item.a}</p>
-              {item.link && <p><a href={item.link}>Read the full article →</a></p>}
-            </div>
-          </details>
-        ))}
-      </section>
-    ))}
+  {groups.map((g) => (
+    <div class="section-head" id={g.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+      <h2>{g.title}</h2>
+      <span class="eyebrow">Topic FAQ</span>
+    </div>
+    <div style="max-width: 800px; margin: 0 auto 40px;">
+      {g.items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.q}</summary>
+          <div class="faq-answer">
+            <p>{item.a}</p>
+            {item.link && <p style="margin-top: 12px;"><a href={item.link}>Read the full article &rarr;</a></p>}
+          </div>
+        </details>
+      ))}
+    </div>
+  ))}
 
-    <h2>Didn't find your question?</h2>
-    <ul>
-      <li>Browse the <a href="/articles/">full article library</a>.</li>
-      <li>Look up a term in the <a href="/glossary/">glossary</a>.</li>
-      <li>Write to <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>.</li>
+  <div class="section-head">
+    <h2 id="more-questions">Didn't find your question?</h2>
+    <span class="eyebrow">Support</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 60px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">Browse the <a href="/articles/">full article library</a> for detailed statutory deep-dives.</li>
+      <li style="margin-bottom: 10px;">Look up key terms and sections in our <a href="/glossary/">F&amp;O tax glossary</a>.</li>
+      <li style="margin-bottom: 10px;">Send your question to the editorial team at <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>.</li>
     </ul>
-  </article>
+  </div>
+
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get in Touch</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For editorial queries, corrections, or feedback, reach us directly.
+      </p>
+      <a href="/contact/" class="cta">Contact page</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">About</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">FnOTax India</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Learn more about our standards, who we are, and why we cover Indian trading taxes.
+      </p>
+      <a href="/about/" class="cta">About us</a>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
-  .faq-toc {
-    background: var(--color-card);
-    border: 1px solid var(--color-border-soft);
-    border-radius: 0;
-    padding: 0.85rem 1rem;
-    margin: 1rem 0 2rem;
-    font-size: 0.9rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    align-items: center;
-  }
-  .faq-toc a { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-muted-2); }
-  .faq-toc a:hover { text-decoration: underline; }
-  .faq-group { margin: 2.5rem 0; }
   .faq-item {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border-soft);
-    border-radius: 0;
-    margin: 0.75rem 0;
-    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--c-hairline);
+    padding: 18px 0;
   }
-  .faq-item[open] { background: var(--color-card); }
   .faq-item summary {
     cursor: pointer;
+    font-family: var(--font-sans);
     font-weight: 600;
-    color: var(--color-fg);
+    font-size: 16px;
     list-style: none;
+    padding-right: 32px;
+    position: relative;
+    color: var(--c-ink);
   }
   .faq-item summary::-webkit-details-marker { display: none; }
-  .faq-item summary::before {
-    content: '+';
-    display: inline-block;
-    width: 1.2em;
-    color: var(--color-fg);
-    font-weight: 700;
+  .faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: -2px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 22px;
+    color: var(--c-muted);
   }
-  .faq-item[open] summary::before { content: '−'; }
+  .faq-item[open] summary::after { content: "−"; }
+  .faq-item[open] summary { margin-bottom: 12px; }
   .faq-answer {
-    margin-top: 0.75rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--color-border-soft);
-    color: var(--color-fg);
+    color: var(--c-body);
+    font-family: var(--font-serif);
+    font-size: 18px;
     line-height: 1.65;
   }
 </style>

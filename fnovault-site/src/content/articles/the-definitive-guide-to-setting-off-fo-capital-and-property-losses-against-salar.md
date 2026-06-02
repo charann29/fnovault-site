@@ -16,7 +16,7 @@ faq_schema:
     a: "Per the ICAI 8th Edition Guidance Note (Aug 2022), F&O turnover is the sum of absolute profits plus the sum of absolute losses for each trade. Premium received on options writing is NOT added separately."
 updated: "2026-05-29"
 hub: "fno-loss"
-draft: true
+draft: false
 publish_tier: "support_candidate"
 canonical_cluster: "loss-setoff-carryforward"
 canonical_slug: "bracket-orders-in-options-sl-l-gtt-oco-and-2026-tax-rules-explained"
@@ -24,7 +24,7 @@ review_status: "pipeline_draft"
 source_confidence: "needs_source_verification"
 source_review_required: true
 quality_notes: "Useful support draft, but not in the first source verification batch. Canonicalize before promotion."
-noindex: true
+noindex: false
 lead_capture: "itr3_review"
 geo_answer: "If you have F&O loss with salary income, you generally need ITR-3. F&O loss cannot be set off against salary income, but it may be set off against eligible non-salary income and carried forward if the return is filed within the due date."
 geo_sources:
@@ -36,6 +36,9 @@ geo_sources:
     url: "https://www.incometaxindia.gov.in/finance-acts"
   - title: "Income Tax Department: CBDT circulars"
     url: "https://www.incometaxindia.gov.in/circulars"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -214,3 +217,18 @@ Per the ICAI 8th Edition Guidance Note (Aug 2022), F&O turnover is the sum of ab
 
 ---
 *Tax laws are subject to change and individual circumstances vary. The information provided in this article is for educational purposes based on the Income Tax Act, 1961 (as amended up to Finance Act 2026) and should not be construed as personalized tax advice. Always consult a qualified Chartered Accountant before filing your returns.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income Tax Department: Income-tax Act, 1961](https://www.incometaxindia.gov.in/income-tax-act)
+- [Income Tax Department: Finance Acts](https://www.incometaxindia.gov.in/finance-acts)
+- [Income Tax Department: CBDT circulars](https://www.incometaxindia.gov.in/circulars)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+

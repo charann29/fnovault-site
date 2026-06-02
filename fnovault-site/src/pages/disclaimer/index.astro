@@ -20,63 +20,98 @@ const disclaimerSchema = {
   title="Disclaimer — FnOTax India"
   description="Educational content disclaimer for fnotax.com."
   schema={disclaimerSchema}
+  ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Disclaimer', href: '/disclaimer/' }]} />
-  <article class="prose">
-    <h1>Disclaimer</h1>
-    <p><em>Last updated: {updated}.</em></p>
 
-    <aside class="answer-box" aria-label="Quick disclaimer">
-      <strong>In one line:</strong> FnOTax India publishes source-verified educational content
-      about Indian F&O income-tax matters. It is not personalised tax advice, not a tax-filing
-      service, not a statutory-audit service, and does not create a Chartered-Accountant-client
-      relationship.
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Disclaimer</span>
+        <span class="pill">Educational Use Only</span>
+      </div>
+      <h1>Disclaimer</h1>
+      <p class="lede">
+        FnOTax India publishes source-verified educational content about Indian F&O income-tax matters.
+      </p>
+    </div>
+    <aside class="sig-card cream" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">At a Glance</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Legal Notice</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px; color: #181d26;">
+        No CA-client relationship is created by using this website. We are not a CA firm, filing service, or statutory auditor. Consult a qualified professional.
+      </p>
     </aside>
+  </section>
 
-    <h2>Educational content only</h2>
+  <div class="section-head">
+    <h2 id="educational">Educational content only</h2>
+    <span class="eyebrow">Guidance Only</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       All content on this Site is general educational guidance grounded in the Income-tax Act
       1961, the Income-tax Act 2025, the Income-tax Rules (1962 and 2026), CBDT circulars and
       ICAI Guidance Notes. Tax positions are fact-specific. Do not rely on Site content as a
       substitute for advice tailored to your situation.
     </p>
+  </div>
 
-    <h2>Not a tax-filing service</h2>
+  <div class="section-head">
+    <h2 id="no-filing">Not a tax-filing service</h2>
+    <span class="eyebrow">Filing Limits</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       We do not file income-tax returns on your behalf. ITR-3 filing remains your statutory
       responsibility (or your CA's, where applicable).
     </p>
+  </div>
 
-    <h2>Not a statutory-audit service</h2>
+  <div class="section-head">
+    <h2 id="no-audit">Not a statutory-audit service</h2>
+    <span class="eyebrow">Audit Limits</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       We do not perform statutory audits. Tax audit reports under Section 44AB of the Income-tax
       Act 1961 (Form 3CA / 3CB / 3CD) and under Section 63 of the Income-tax Act 2025 (Form 26)
       must be signed by a practising Chartered Accountant in accordance with ICAI requirements.
     </p>
+  </div>
 
-    <h2>Not an authorised representative</h2>
+  <div class="section-head">
+    <h2 id="no-representative">Not an authorised representative</h2>
+    <span class="eyebrow">No Representation</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       We do not represent taxpayers before the income-tax department for assessments, appeals or
       proceedings. Where you receive a notice (for example, under Section 143(1), 143(2), 148,
       148A, 148AB, or Section 270 of the 2025 Act), please consult a qualified professional.
     </p>
+  </div>
 
-    <h2>No CA-client relationship</h2>
-    <p>
-      Reading the Site, using the calculators, or contacting us at any of our published email
-      addresses does not create a CA-client relationship. We do not accept engagements through
-      this Site.
-    </p>
-
-    <h2>No investment advice</h2>
+  <div class="section-head">
+    <h2 id="no-investment">No investment advice</h2>
+    <span class="eyebrow">Trading Limits</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       Nothing on the Site is investment, securities, derivative-trading or financial-planning
       advice. We do not recommend strategies, brokers, products or instruments.
     </p>
+  </div>
 
-    <h2>Statutory currency</h2>
+  <div class="section-head">
+    <h2 id="currency">Statutory currency</h2>
+    <span class="eyebrow">Currency of Law</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
       Indexable content is verified against pinned official sources as described in our
       <a href="/methodology/">methodology</a>. Statutory interpretation can change with case law,
@@ -84,17 +119,24 @@ const disclaimerSchema = {
       article reflects when we last reviewed it. Re-check dated content if your filing position
       is contested.
     </p>
+  </div>
 
-    <h2>Third-party content</h2>
-    <p>
-      Where we link to third-party content (gov.in statutory pages, broker pages, competitor
-      services), we do not control and are not responsible for that content.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      Corrections: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a><br />
-      General: <a href="/contact/">/contact/</a>
-    </p>
-  </article>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Submit Corrections</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Found a factual error? Email us with the source details:
+        <strong>editorial@fnotax.com</strong>
+      </p>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">General</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">All Other Inquiries</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For general questions, feedback, or suggestions, visit our contact page.
+      </p>
+      <a href="/contact/" class="cta">Contact Page</a>
+    </section>
+  </div>
 </BaseLayout>

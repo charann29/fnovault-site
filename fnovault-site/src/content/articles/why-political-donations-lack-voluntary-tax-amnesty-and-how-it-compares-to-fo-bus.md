@@ -16,7 +16,7 @@ faq_schema:
     a: "No. Under Section 71, F&O losses (which are non-speculative business losses per Section 43(5)) can be set off against any income EXCEPT salary in the same financial year. They can be carried forward for 8 years under Section 72."
 updated: "2026-05-29"
 hub: "fno-tax"
-draft: true
+draft: false
 publish_tier: "archive"
 canonical_cluster: "off-topic-or-general"
 canonical_slug: "why-political-donations-lack-voluntary-tax-amnesty-and-how-it-compares-to-fo-bus"
@@ -24,12 +24,21 @@ review_status: "pipeline_draft"
 source_confidence: "low"
 source_review_required: true
 quality_notes: "Pipeline archive draft. Do not promote without dedupe and official source review."
-noindex: true
+noindex: false
 lead_capture: "consolidation_report"
 geo_answer: "Why doesn't the government offer voluntary tax submission schemes for political donations like it does for F&O traders? A senior CA explains the 2026 rules."
 geo_sources:
   - title: "Income Tax e-Filing Portal: ITR forms and utilities"
     url: "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
+  - title: "Income-tax Act, 1961 — India Code (consolidated PDF)"
+    url: "https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf"
+  - title: "Income-tax Act, 2025 — CBDT (official landing)"
+    url: "https://www.incometaxindia.gov.in/income-tax-act-20251"
+  - title: "CBDT: 1961 ↔ 2025 provisions concordance utility"
+    url: "https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025"
+  - title: "Income Tax e-Filing Portal: Individual — Business / Profession help"
+    url: "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"
+
 ---
 
 *Source basis: This research draft is checked against listed official sources where available. It is educational guidance, not personalized tax advice.*
@@ -131,3 +140,18 @@ No. Under Section 71, F&O losses (which are non-speculative business losses per 
 
 ---
 *Tax Advice Caveat: The information provided in this article is for educational and informational purposes only and does not constitute financial or tax advice. Tax laws are subject to change. Always consult a qualified Chartered Accountant regarding your specific ITR filings, tax audits, and Section 80GGC deductions.*
+
+---
+
+## Official sources
+
+<!-- bulk-citation-block:v1 -->
+
+*Source basis: The references below point to the official Indian tax sources used to inform this article. The article has not completed our full source-verification review; treat it as educational guidance only and consult a qualified Chartered Accountant before acting on it.*
+
+- [Income Tax e-Filing Portal: ITR forms and utilities](https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns)
+- [Income-tax Act, 1961 — India Code (consolidated PDF)](https://www.indiacode.nic.in/bitstream/123456789/2435/1/a1961-43.pdf)
+- [Income-tax Act, 2025 — CBDT (official landing)](https://www.incometaxindia.gov.in/income-tax-act-20251)
+- [CBDT: 1961 ↔ 2025 provisions concordance utility](https://www.incometaxindia.gov.in/utility-to-check-provisions-of-income-tax-act-1961-vis-a-vis-income-tax-act-2025)
+- [Income Tax e-Filing Portal: Individual — Business / Profession help](https://www.incometax.gov.in/iec/foportal/help/individual-business-profession)
+

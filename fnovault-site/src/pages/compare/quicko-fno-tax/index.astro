@@ -18,6 +18,8 @@ const comparisonSchema = {
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={comparisonSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -25,24 +27,40 @@ const comparisonSchema = {
     { label: 'vs Quicko' },
   ]} />
 
-  <h1>Quicko vs FnOTax India</h1>
-  <p class="lede">
-    Quicko is a filing workflow. FnOTax India is a focused research layer for
-    F&O traders who want to understand the tax position before using any filing
-    workflow.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Comparison</span>
+        <span class="pill">vs Quicko</span>
+      </div>
+      <h1>Quicko vs FnOTax India.</h1>
+      <p class="lede">
+        Quicko is a filing workflow. FnOTax India is a focused research layer
+        for F&O traders who want to understand the tax position before using
+        any filing workflow.
+      </p>
+      <div class="hero-actions">
+        <a href="#flow-comparison" class="cta">See the flow comparison</a>
+        <a href="/tools/itr-3-vs-itr-4-checker/" class="cta secondary">Run ITR checker</a>
+      </div>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Short answer</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Use both. In the right order.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        FnOTax India first to validate form choice, turnover, audit, and loss
+        treatment. Quicko (or a CA) second to actually file. Filing screens
+        should not be where you discover a turnover error.
+      </p>
+      <a href="/fno-tax/" class="cta secondary">Start with the pillar</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Short answer</h4>
-    <p>
-      Use Quicko when your priority is completing the filing flow. Use FnOTax
-      India when your priority is checking whether F&O turnover, audit
-      applicability, ITR-3 vs ITR-4, and loss set-off have been understood
-      correctly first.
-    </p>
+  <div class="section-head">
+    <h2 id="flow-comparison">Flow comparison</h2>
+    <span class="eyebrow">What each does</span>
   </div>
-
-  <h2>Flow comparison</h2>
   <table>
     <thead>
       <tr><th>Question</th><th>Quicko</th><th>FnOTax India</th></tr>
@@ -71,17 +89,34 @@ const comparisonSchema = {
     </tbody>
   </table>
 
-  <h2>How to use both together</h2>
-  <p>
-    A practical workflow is to use FnOTax India first to understand the F&O
-    decision points, then use a filing product or professional preparer to file
-    the return. This avoids turning the filing screen into the first place you
-    discover a turnover, audit, or loss-carry-forward issue.
-  </p>
+  <div class="callout ok">
+    <h4>How to use both together</h4>
+    <p style="margin:0">
+      A practical workflow is to use FnOTax India first to understand the F&O
+      decision points, then use a filing product or professional preparer to
+      file the return. This avoids turning the filing screen into the first
+      place you discover a turnover, audit, or loss-carry-forward issue.
+    </p>
+  </div>
 
-  <h2>Related</h2>
-  <ul>
-    <li><a href="/fno-tax/">F&O tax pillar guide</a></li>
-    <li><a href="/tools/itr-3-vs-itr-4-checker/">ITR-3 vs ITR-4 checker</a></li>
-  </ul>
+  <div class="sig-row">
+    <section class="sig-card peach">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">First step</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Form, turnover, audit.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Three checkers, three decisions. Settle these before opening any
+        filing screen.
+      </p>
+      <a href="/tools/" class="cta">Open the tools</a>
+    </section>
+    <section class="sig-card yellow">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Background</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Why ITR-3, not ITR-4.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        The form trap most filing wizards walk traders into. With the 44AD
+        lock-in math.
+      </p>
+      <a href="/itr-3-for-traders/" class="cta">Read the ITR-3 hub</a>
+    </section>
+  </div>
 </BaseLayout>

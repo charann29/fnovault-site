@@ -172,66 +172,89 @@ const breadcrumbSchema = {
   ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Glossary', href: '/glossary/' }]} />
 
-  <article class="prose">
-    <h1>F&O Tax Glossary</h1>
-    <p class="lede">
-      Source-verified definitions of every term Indian F&O traders encounter — cited to the
-      Income-tax Act 1961 and the Income-tax Act 2025. Click any term to read the full deep-dive.
-    </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Glossary</span>
+        <span class="pill">Source-Verified</span>
+      </div>
+      <h1>F&amp;O Tax Glossary</h1>
+      <p class="lede">
+        Verifiable definitions of core F&amp;O tax terms and sections under both the Income-tax Act 1961 and the successor Income-tax Act 2025.
+      </p>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Methodology</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Statutory Mapping</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Every term is mapped to its exact corresponding section of the Income-tax Act and official notifications.
+      </p>
+      <a href="/methodology/" class="cta secondary">Our methodology</a>
+    </aside>
+  </section>
 
-    <nav class="glossary-toc" aria-label="Glossary terms">
+  <div class="toc" style="margin-bottom: 48px;">
+    <h4 style="margin: 0 0 12px; font-family: var(--font-sans); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-muted); font-weight: 600;">Jump to Term</h4>
+    <ol style="display: flex; flex-wrap: wrap; gap: 10px 24px; padding-left: 0; list-style-type: none; margin: 0;">
       {terms.map((t) => (
-        <a href={`#${t.id}`}>{t.name}</a>
+        <li>
+          <a href={`#${t.id}`} style="color: var(--c-ink); text-decoration: none; font-weight: 500; font-family: var(--font-sans); font-size: 14px;">
+            {t.name}
+          </a>
+        </li>
       ))}
-    </nav>
+    </ol>
+  </div>
 
-    {terms.map((t) => (
-      <section id={t.id} class="glossary-term" itemscope itemtype="https://schema.org/DefinedTerm">
-        <h2 itemprop="name">{t.name}</h2>
-        <p itemprop="description">{t.short}</p>
-        {t.long && <p>{t.long}</p>}
-        <p class="source"><strong>Source:</strong> {t.source}</p>
-        {t.link && <p><a href={t.link}>Read the full article →</a></p>}
-      </section>
-    ))}
+  {terms.map((t) => (
+    <div class="section-head" id={t.id} style="scroll-margin-top: 90px;">
+      <h2>{t.name}</h2>
+      <span class="eyebrow">Definition</span>
+    </div>
+    <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;" itemscope itemtype="https://schema.org/DefinedTerm">
+      <meta itemprop="name" content={t.name} />
+      <p itemprop="description" style="font-weight: 600; margin-bottom: 12px;">{t.short}</p>
+      {t.long && <p style="margin-bottom: 12px;">{t.long}</p>}
+      <p style="font-size: 15px; color: var(--c-muted); margin-bottom: 12px;">
+        <strong>Source:</strong> {t.source}
+      </p>
+      {t.link && <p style="margin-top: 12px;"><a href={t.link} style="font-family: var(--font-sans); font-size: 14px; font-weight: 500;">Read the full article &rarr;</a></p>}
+    </div>
+  ))}
 
+  <div class="section-head">
     <h2>Looking for something else?</h2>
-    <ul>
-      <li>Search the <a href="/articles/">article library</a>.</li>
-      <li>Check the <a href="/faq/">FAQs</a>.</li>
-      <li>Read our <a href="/methodology/">verification methodology</a>.</li>
+    <span class="eyebrow">Support</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 60px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">Search the <a href="/articles/">article library</a>.</li>
+      <li style="margin-bottom: 10px;">Check the <a href="/faq/">FAQs</a>.</li>
+      <li style="margin-bottom: 10px;">Read our <a href="/methodology/">verification methodology</a>.</li>
     </ul>
-  </article>
-</BaseLayout>
+  </div>
 
-<style>
-  .glossary-toc {
-    background: var(--color-card);
-    border: 1px solid var(--color-border-soft);
-    border-radius: 0;
-    padding: 0.85rem 1rem;
-    margin: 1rem 0 2rem;
-    font-size: 0.9rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-  }
-  .glossary-toc a { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-muted-2); }
-  .glossary-toc a:hover { text-decoration: underline; }
-  .glossary-term {
-    border-top: 1px solid var(--color-border-soft);
-    padding-top: 1.25rem;
-    margin-top: 1.5rem;
-    scroll-margin-top: 80px;
-  }
-  .glossary-term h2 {
-    margin-bottom: 0.5rem;
-  }
-  .glossary-term .source {
-    color: var(--color-muted);
-    font-size: 0.9rem;
-  }
-</style>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get in Touch</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For editorial queries, corrections, or feedback, reach us directly.
+      </p>
+      <a href="/contact/" class="cta">Contact page</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">About</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">FnOTax India</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Learn more about our standards, who we are, and why we cover Indian trading taxes.
+      </p>
+      <a href="/about/" class="cta">About us</a>
+    </section>
+  </div>
+</BaseLayout>

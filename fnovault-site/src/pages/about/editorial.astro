@@ -52,22 +52,38 @@ const editorialBoardSchema = {
   ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Editorial Board', href: '/about/editorial/' }]} />
 
-  <article class="prose">
-    <h1>Editorial Board & Source-Verification Standards</h1>
-
-    <aside class="answer-box" aria-label="Quick answer">
-      <strong>Quick answer:</strong> Every published article on FnOTax India is verified against pinned
-      official sources — the Income-tax Act 1961, the Income-tax Act 2025 (Act No. 30 of 2025), the
-      Income-tax (No. 2) Rules 2026, CBDT circulars and ICAI Guidance Notes — before it appears in
-      the public article index. Articles that fail source verification are kept out of the sitemap
-      until corrected and rechecked.
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Editorial</span>
+        <span class="pill">Source-Verified</span>
+      </div>
+      <h1>Editorial Board &amp; Standards</h1>
+      <p class="lede">
+        Our standards for accuracy and compliance are built on verbatim statutory source mapping. Learn how we verify every claim against the Income-tax Act 1961, the Income-tax Act 2025, CBDT circulars, and official guidelines.
+      </p>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The Standard</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Source-First Integrity.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Every published article on FnOTax India is verified against pinned official sources before it appears in the public article index.
+      </p>
+      <a href="/methodology/" class="cta secondary">Our methodology</a>
     </aside>
+  </section>
 
-    <h2>Who we are</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="who-we-are">Who we are</h2>
+    <span class="eyebrow">Governance</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       FnOTax India is an independent publication focused on the income-tax treatment of futures and
       options trading for Indian retail traders. We do not file returns or perform statutory audits
       ourselves. Where the law requires a Chartered Accountant — for example, signing Form 26 (Tax
@@ -80,71 +96,90 @@ const editorialBoardSchema = {
       badge. The Board operates independently of any product, brokerage or filing-service commercial
       relationship.
     </p>
+  </div>
 
-    <h2>What we cover</h2>
-    <ul>
-      <li>F&O turnover calculation under the ICAI Guidance Note on Tax Audit, including the GN 2025 option-premium update and earlier guidance for prior assessment years.</li>
-      <li>Tax audit applicability under Section 44AB of the Income-tax Act 1961 and successor Section 63 of the Income-tax Act 2025.</li>
-      <li>Presumptive taxation under Section 44AD / 44ADA / 44AE and successor Section 58.</li>
-      <li>Loss set-off and carry-forward under Sections 70, 71, 72, 73, 73A and 74 of the 1961 Act and successor Sections 109-114 of the 2025 Act.</li>
-      <li>ITR-3 filing for retail F&O traders, including the AIS / Form 26AS reconciliation workflow.</li>
-      <li>Reassessment and intimation notices under Sections 143(1), 148, 148A and 148AB.</li>
+  <div class="section-head">
+    <h2 id="what-we-cover">What we cover</h2>
+    <span class="eyebrow">Scope</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">F&O turnover calculation under the ICAI Guidance Note on Tax Audit, including the GN 2025 option-premium update and earlier guidance for prior assessment years.</li>
+      <li style="margin-bottom: 10px;">Tax audit applicability under Section 44AB of the Income-tax Act 1961 and successor Section 63 of the Income-tax Act 2025.</li>
+      <li style="margin-bottom: 10px;">Presumptive taxation under Section 44AD / 44ADA / 44AE and successor Section 58.</li>
+      <li style="margin-bottom: 10px;">Loss set-off and carry-forward under Sections 70, 71, 72, 73, 73A and 74 of the 1961 Act and successor Sections 109-114 of the 2025 Act.</li>
+      <li style="margin-bottom: 10px;">ITR-3 filing for retail F&O traders, including the AIS / Form 26AS reconciliation workflow.</li>
+      <li style="margin-bottom: 10px;">Reassessment and intimation notices under Sections 143(1), 148, 148A and 148AB.</li>
     </ul>
+  </div>
 
-    <h2>Our source-verification process</h2>
-    <ol>
-      <li>
+  <div class="section-head">
+    <h2 id="our-source-verification-process">Our source-verification process</h2>
+    <span class="eyebrow">Process</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ol style="padding-left: 20px; margin-bottom: 20px;">
+      <li style="margin-bottom: 14px;">
         <strong>Primary statutory text first.</strong> Every claim is traced to the verbatim text of
         the relevant section in the Income-tax Act 1961 (consolidated PDF on India Code) and the
         Income-tax Act 2025 (eGazette PDF, Act No. 30 of 2025, assented 21 August 2025). We use the
         CBDT Section Navigator to confirm 1961-↔-2025 section mapping.
       </li>
-      <li>
+      <li style="margin-bottom: 14px;">
         <strong>Rules and forms second.</strong> Procedural claims are checked against the Income-tax
         Rules 1962 and the Income-tax (No. 2) Rules 2026 (CBDT Notification 22/2026, G.S.R. 198(E),
         dated 20 March 2026, in force from 1 April 2026).
       </li>
-      <li>
+      <li style="margin-bottom: 14px;">
         <strong>CBDT clarifications third.</strong> Due-date, threshold and interpretation claims are
         cross-checked with the latest CBDT circulars (notably Circular 6/2025 and Circular 15/2025)
         and the CBDT FAQ on Interplay & Transitions for the Income-tax Act 2025.
       </li>
-      <li>
+      <li style="margin-bottom: 14px;">
         <strong>ICAI professional guidance fourth.</strong> Turnover formulae and tax-audit procedural
         items are checked against the ICAI Guidance Note on Tax Audit. For AY 2026-27 onward, we
         apply the GN 2025 option-premium treatment and preserve older guidance only for prior-year
         context.
       </li>
-      <li>
+      <li style="margin-bottom: 14px;">
         <strong>e-Filing portal evidence last.</strong> Where a claim depends on what the e-Filing
         portal actually does (form fields, validation rules, JSON schemas), we cite the relevant
         download or help page on <code>incometax.gov.in</code>.
       </li>
     </ol>
-
-    <p>
+    <p style="margin-top: 20px; margin-bottom: 10px;">
       Every <em>Source verified</em> article carries:
     </p>
-    <ul>
-      <li>5-7 inline citations to <code>gov.in</code> sources in the body.</li>
-      <li>An additional 2-3 sources in the Primary Sources strip at the top of the page.</li>
-      <li>A dual-citation callout naming both the 1961 Act section and its 2025 Act successor, with the relevant assessment-year cut-over.</li>
-      <li>The full citation list in JSON-LD <code>Article.citation</code> so structured-data consumers and AI assistants can verify our claims independently.</li>
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 8px;">5-7 inline citations to <code>gov.in</code> sources in the body.</li>
+      <li style="margin-bottom: 8px;">An additional 2-3 sources in the Primary Sources strip at the top of the page.</li>
+      <li style="margin-bottom: 8px;">A dual-citation callout naming both the 1961 Act section and its 2025 Act successor, with the relevant assessment-year cut-over.</li>
+      <li style="margin-bottom: 8px;">The full citation list in JSON-LD <code>Article.citation</code> so structured-data consumers and AI assistants can verify our claims independently.</li>
     </ul>
+  </div>
 
-    <h2>Dual-citation framing (1961 + 2025 Act)</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="dual-citation-framing">Dual-citation framing (1961 + 2025 Act)</h2>
+    <span class="eyebrow">Framing</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       The Income-tax Act 1961 stands repealed from 1 April 2026 by Section 536 of the Income-tax Act
       2025. The 2025 Act commences on the same date (per its Section 1(3)). This means:
     </p>
-    <ul>
-      <li>AY 2025-26 returns (FY 2024-25 income) are governed by the 1961 Act.</li>
-      <li>AY 2026-27 returns onwards (FY 2025-26 income and later) are governed by the 2025 Act.</li>
-      <li>Every article that touches a statutory section names both the 1961 section and the 2025 successor, with a "what changes" callout where the substance moved (most notably Section 271B → Section 428(c), where the old penalty became a fee).</li>
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">AY 2025-26 returns (FY 2024-25 income) are governed by the 1961 Act.</li>
+      <li style="margin-bottom: 10px;">AY 2026-27 returns onwards (FY 2025-26 income and later) are governed by the 2025 Act.</li>
+      <li style="margin-bottom: 10px;">Every article that touches a statutory section names both the 1961 section and the 2025 successor, with a "what changes" callout where the substance moved (most notably Section 271B → Section 428(c), where the old penalty became a fee).</li>
     </ul>
+  </div>
 
-    <h2>Reviewer credentials</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="reviewer-credentials">Reviewer credentials</h2>
+    <span class="eyebrow">Credentials</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       Articles carrying the <em>Source verified</em> badge are reviewed by the Editorial Board against
       the pinned sources above. Where an article has additionally been reviewed by a named Chartered
       Accountant with a verifiable ICAI Member Registration Number, the article's byline names the
@@ -156,21 +191,31 @@ const editorialBoardSchema = {
       review has not happened, the article carries the <em>Source verified</em> badge only — never
       <em>CA reviewed</em>.
     </p>
+  </div>
 
-    <h2>Corrections policy</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="corrections-policy">Corrections policy</h2>
+    <span class="eyebrow">Policy</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       If you find a factual or statutory error on any page, write to <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>
       with the URL, the disputed claim, and your source. We commit to:
     </p>
-    <ul>
-      <li>Acknowledging the report within 3 working days.</li>
-      <li>Publishing a corrected version within 10 working days of confirming the error.</li>
-      <li>Adding a <em>Corrected on</em> note at the bottom of the article describing what changed and why, and bumping <code>dateModified</code> in the article's JSON-LD.</li>
-      <li>Where the correction materially changes a reader's tax position, leaving the prior version archived under a stable URL so prior advice can be inspected.</li>
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">Acknowledging the report within 3 working days.</li>
+      <li style="margin-bottom: 10px;">Publishing a corrected version within 10 working days of confirming the error.</li>
+      <li style="margin-bottom: 10px;">Adding a <em>Corrected on</em> note at the bottom of the article describing what changed and why, and bumping <code>dateModified</code> in the article's JSON-LD.</li>
+      <li style="margin-bottom: 10px;">Where the correction materially changes a reader's tax position, leaving the prior version archived under a stable URL so prior advice can be inspected.</li>
     </ul>
+  </div>
 
-    <h2>Editorial independence</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="editorial-independence">Editorial independence</h2>
+    <span class="eyebrow">Independence</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       FnOTax India is not paid by brokerages, filing services, or product vendors for editorial
       coverage. We do not accept guest posts. Where we link to a third-party broker, calculator or
       filing service, it is because we use the same primary source data — not because of any
@@ -181,20 +226,37 @@ const editorialBoardSchema = {
       content and explain, with source citations, where we differ. We update those pages as the
       competitors update their content.
     </p>
+  </div>
 
-    <h2>What we do not do</h2>
-    <ul>
-      <li>We do not give personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
-      <li>We do not file returns. ITR-3 filing remains the taxpayer's (or their CA's) statutory responsibility.</li>
-      <li>We do not perform statutory audits. Form 26 / Form 3CA-3CD must be signed by a CA in practice.</li>
-      <li>We do not represent taxpayers before the income-tax department.</li>
+  <div class="section-head">
+    <h2 id="what-we-do-not-do">What we do not do</h2>
+    <span class="eyebrow">Limits</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">We do not give personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
+      <li style="margin-bottom: 10px;">We do not file returns. ITR-3 filing remains the taxpayer's (or their CA's) statutory responsibility.</li>
+      <li style="margin-bottom: 10px;">We do not perform statutory audits. Form 26 / Form 3CA-3CD must be signed by a CA in practice.</li>
+      <li style="margin-bottom: 10px;">We do not represent taxpayers before the income-tax department.</li>
     </ul>
+  </div>
 
-    <h2>Contact the Editorial Board</h2>
-    <p>
-      Editorial enquiries, corrections, and reviewer onboarding: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a><br />
-      General enquiries: <a href="/contact/">/contact/</a><br />
-      Methodology in full: <a href="/methodology/">/methodology/</a>
-    </p>
-  </article>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get in Touch</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For editorial enquiries, corrections, or general feedback, email us at:
+        <strong>editorial@fnotax.com</strong>
+      </p>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Methodology</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Our verification process</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Read our full methodology to see how we track government sources and official notifications.
+      </p>
+      <a href="/methodology/" class="cta">Verification Methodology</a>
+    </section>
+  </div>
 </BaseLayout>

@@ -31,6 +31,8 @@ const faqs = [
   ay="AY 2026-27"
   updated="2026-05-30"
   schema={webAppSchema}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[
     { label: 'Home', href: '/' },
@@ -38,33 +40,73 @@ const faqs = [
     { label: 'ITR-3 vs ITR-4 Checker' },
   ]} />
 
-  <h1>ITR-3 vs ITR-4 Checker</h1>
-  <p class="lede">
-    Find the right form in 60 seconds. With the 44AD lock-in math built in.
-  </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">AY 2026-27</span>
+        <span class="pill">Section 44AD</span>
+        <span class="pill">5-year lock-in</span>
+      </div>
+      <h1>ITR-3 or ITR-4? Find the right form in 60 seconds.</h1>
+      <p class="lede">
+        With the 44AD lock-in math built in. So you don't pick the form your
+        broker's "easy filing" page tells you to pick.
+      </p>
+      <div class="hero-actions">
+        <a href="#quick-rule" class="cta">See the quick rule</a>
+        <a href="/itr-3-for-traders/" class="cta secondary">Read the ITR-3 hub</a>
+      </div>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Short answer</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">ITR-3, unless you can clear every 44AD eligibility test.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Active F&O traders default to ITR-3. ITR-4 is only for eligible
+        presumptive cases — and you accept a 5-year commitment if you take it.
+      </p>
+      <a href="/articles/cant-find-itr-3-why-filing-itr-4-for-fo-is-a-compliance-trap-ay-2026-27/" class="cta secondary">Why ITR-4 is a trap</a>
+    </aside>
+  </section>
 
-  <div class="callout ok">
-    <h4>Short answer</h4>
-    <p>
-      ITR-3 is the safe default for active F&O traders. ITR-4 is only for
-      eligible presumptive cases where the taxpayer accepts the conditions and
-      tradeoffs of Section 44AD.
-    </p>
+  <div class="section-head">
+    <h2 id="quick-rule">Quick rule</h2>
+    <span class="eyebrow">3 fact patterns</span>
   </div>
-
-  <h2>Quick rule</h2>
   <ul>
     <li><strong>Active trader, no presumptive plan:</strong> ITR-3.</li>
     <li><strong>Wants to keep books optional, accepts 5-year 44AD lock-in:</strong> ITR-4 (only if all eligibility conditions met).</li>
     <li><strong>Has any speculative income (intraday equity):</strong> ITR-3 (44AD does not work cleanly).</li>
   </ul>
 
-  <h2>Related tools</h2>
-  <ul>
-    <li><a href="/tools/fno-turnover-calculator/">F&O turnover calculator</a></li>
-    <li><a href="/tools/fno-audit-checker/">Audit applicability checker</a></li>
-    <li><a href="/tools/fno-loss-set-off-checker/">Loss set-off checker</a></li>
-  </ul>
+  <div class="callout ok">
+    <h4>The eligibility conditions for ITR-4 + 44AD</h4>
+    <p style="margin:0">
+      Resident individual / HUF / firm (not LLP). Turnover ≤ ₹3 crore.
+      No foreign income. No commission or brokerage income. No agency business.
+      Plus: profit declared ≥ 6% (digital) or 8% (cash) of turnover.
+    </p>
+  </div>
+
+  <div class="sig-row">
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Before form choice</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Calculate turnover first.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Form choice depends on turnover bracket and 44AD eligibility. Use the
+        calculator with the GN 2025 method.
+      </p>
+      <a href="/tools/fno-turnover-calculator/" class="cta">Open calculator</a>
+    </section>
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">After form choice</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Check audit applicability.</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        ITR form doesn't override 44AB. Even ITR-4 filers can be pulled into
+        audit through the 44AD(4) trap.
+      </p>
+      <a href="/tools/fno-audit-checker/" class="cta">Run audit checker</a>
+    </section>
+  </div>
 
   <FAQ items={faqs} />
 </BaseLayout>
