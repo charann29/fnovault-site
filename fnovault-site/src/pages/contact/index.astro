@@ -45,46 +45,76 @@ const contactSchema = {
   title="Contact FnOTax India"
   description="Contact channels for FnOTax India — editorial corrections, general enquiries, privacy and data requests, and reviewer onboarding."
   schema={contactSchema}
+  ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }]} />
-  <article class="prose">
-    <h1>Contact FnOTax India</h1>
 
-    <h2>Editorial corrections and reviewer onboarding</h2>
-    <p>
-      If you have spotted a factual or statutory error in any indexable article, or you are a
-      practising Chartered Accountant interested in reviewing articles, write to
-      <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a> with the URL, the disputed
-      claim, and your source. See our <a href="/about/editorial/">corrections policy</a>.
-    </p>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">Contact</span>
+        <span class="pill">FnOTax India</span>
+      </div>
+      <h1>Contact FnOTax India</h1>
+      <p class="lede">
+        Have questions, feedback, or editorial corrections? Reach out to our dedicated channels for fast and direct assistance.
+      </p>
+    </div>
+    <aside class="sig-card peach" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">At a Glance</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Direct Channels</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        • Editorial: <a href="mailto:editorial@fnotax.com"><strong>editorial@fnotax.com</strong></a><br>
+        • General: <a href="mailto:hello@fnotax.com"><strong>hello@fnotax.com</strong></a><br>
+        • Privacy: <a href="mailto:privacy@fnotax.com"><strong>privacy@fnotax.com</strong></a>
+      </p>
+    </aside>
+  </section>
 
-    <h2>General enquiries</h2>
-    <p>
-      For everything else — product feedback, tool issues, partnership enquiries — write to
-      <a href="mailto:hello@fnotax.com">hello@fnotax.com</a>.
-    </p>
+  <div class="grid" style="margin-bottom: 40px;">
+    <div class="card">
+      <h3>Editorial & Corrections</h3>
+      <p>
+        If you spot a factual or statutory error in any guide, or you are a Chartered Accountant looking to onboard as a reviewer, email us at <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a>. Read our <a href="/about/editorial/">corrections policy</a>.
+      </p>
+    </div>
+    <div class="card">
+      <h3>General Enquiries</h3>
+      <p>
+        For general questions, tool suggestions, issues with calculation exports, or partnership proposals, reach out to us at <a href="mailto:hello@fnotax.com">hello@fnotax.com</a>.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Privacy & Data Requests</h3>
+      <p>
+        For data access, correction, or deletion requests under the Digital Personal Data Protection Act 2023, email <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>. Read our <a href="/privacy/">privacy policy</a>.
+      </p>
+    </div>
+  </div>
 
-    <h2>Privacy and data requests</h2>
-    <p>
-      For data access, correction or deletion requests under the Digital Personal Data Protection
-      Act 2023, write to <a href="mailto:privacy@fnotax.com">privacy@fnotax.com</a>. See our
-      <a href="/privacy/">privacy policy</a> for the full process and timelines.
-    </p>
-
-    <h2>Response times</h2>
-    <ul>
-      <li>Editorial corrections — acknowledgement within 3 working days; published correction within 10 working days of confirming the error.</li>
-      <li>General enquiries — within 5 working days.</li>
-      <li>Privacy and data requests — within 30 calendar days as required by the DPDP Act 2023.</li>
+  <div class="section-head">
+    <h2 id="response-times">Expected Response Times</h2>
+    <span class="eyebrow">Timelines</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;"><strong>Editorial corrections:</strong> Acknowledgement within 3 working days; published correction within 10 working days of confirming the error.</li>
+      <li style="margin-bottom: 10px;"><strong>General enquiries:</strong> Within 5 working days.</li>
+      <li style="margin-bottom: 10px;"><strong>Privacy and data requests:</strong> Within 30 calendar days as required by the DPDP Act 2023.</li>
     </ul>
+  </div>
 
-    <h2>What we do not handle</h2>
+  <div class="section-head">
+    <h2 id="limits">What we do not handle</h2>
+    <span class="eyebrow">Clear boundaries</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
     <p>
-      We do not file income-tax returns on your behalf, do not perform statutory audits, and do not
-      represent taxpayers before the income-tax department. Please consult a practising Chartered
-      Accountant for filing, audit, and representation. See our <a href="/disclaimer/">disclaimer</a>.
+      We do not file income-tax returns on your behalf, do not perform statutory audits, and do not represent taxpayers before the income-tax department. Please consult a practising Chartered Accountant for filing, audit, and representation. See our <a href="/disclaimer/">disclaimer</a>.
     </p>
-  </article>
+  </div>
 </BaseLayout>

@@ -51,21 +51,38 @@ const aboutSchema = {
   ay="AY 2026-27"
   updated={updated}
   verified={true}
+  wide={true}
+  hideMeta={true}
 >
   <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }]} />
 
-  <article class="prose">
-    <h1>About FnOTax India</h1>
-
-    <aside class="answer-box" aria-label="Quick answer">
-      <strong>Quick answer:</strong> FnOTax India is an independent, source-verified publication for
-      Indian retail futures and options traders. We translate the Income-tax Act 1961, the Income-tax
-      Act 2025, CBDT circulars and ICAI guidance into practical answers on turnover, tax audit, ITR-3
-      filing and loss carry-forward — with every indexable article citing the underlying gov.in source.
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="meta" style="margin-bottom: 20px;">
+        <span class="pill ok">FnOTax India</span>
+        <span class="pill">Source-verified</span>
+      </div>
+      <h1>About FnOTax India</h1>
+      <p class="lede">
+        An independent, source-verified publication for Indian retail F&O traders. We translate the Income-tax Act 1961, the Income-tax Act 2025, CBDT circulars and ICAI guidance into practical answers on turnover, tax audit, ITR-3 filing and loss carry-forward.
+      </p>
+    </div>
+    <aside class="sig-card forest" style="margin:0;">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">The Core Standard</span>
+      <h2 style="font-size: clamp(20px, 2vw, 26px); margin: 0 0 14px; line-height: 1.25;">Strictly Grounded in Primary Sources.</h2>
+      <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+        Every indexable guide cites the underlying gov.in source, the 1961 Act section, its 2025 Act successor, and the Assessment Year. No outdated thresholds.
+      </p>
+      <a href="/methodology/" class="cta secondary">Our methodology</a>
     </aside>
+  </section>
 
-    <h2>Why we exist</h2>
-    <p>
+  <div class="section-head">
+    <h2 id="why-we-exist">Why we exist</h2>
+    <span class="eyebrow">The information gap</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <p style="margin-bottom: 20px;">
       India had roughly 9.6 million active F&O traders in FY 2024-25. The income-tax treatment of
       their trading — what counts as turnover, when an audit is triggered, which ITR form applies,
       how losses set off and carry forward — is decided by a handful of sections in the Income-tax
@@ -78,56 +95,84 @@ const aboutSchema = {
       directly, names both the 1961 Act and the 2025 Act sections that apply, and flags the
       assessment year from which each change takes effect.
     </p>
+  </div>
 
-    <h2>How we are different</h2>
-    <ul>
-      <li>
-        <strong>Source-first.</strong> No claim ships without a pinned <code>gov.in</code> citation.
-        See <a href="/methodology/">methodology</a>.
-      </li>
-      <li>
-        <strong>Dual-citation framing.</strong> Every article names the 1961 Act section, its 2025
-        Act successor, and the AY from which the change takes effect.
-      </li>
-      <li>
-        <strong>Honest review labels.</strong> Articles read by the Editorial Board only carry the
-        <em>Source verified</em> badge. The <em>CA reviewed</em> badge is reserved for articles
-        reviewed by a named Chartered Accountant with a verifiable ICAI Member Registration Number.
-        We do not blur the two.
-      </li>
-      <li>
-        <strong>No paid editorial.</strong> We do not accept guest posts or paid placements. See
-        <a href="/about/editorial/">editorial standards</a>.
-      </li>
-      <li>
-        <strong>Tools that match the law.</strong> Our F&O turnover calculator, audit applicability
-        checker, loss set-off checker and ITR-3 vs ITR-4 checker use the same formulae cited in our
-        articles — not the rule-of-thumb shortcuts used by some popular calculators.
-      </li>
-    </ul>
+  <div class="section-head">
+    <h2 id="how-we-are-different">How we are different</h2>
+    <span class="eyebrow">Our standards</span>
+  </div>
+  <div class="grid" style="margin-bottom: 40px;">
+    <div class="card">
+      <h3>Source-first</h3>
+      <p>No claim ships without a pinned <code>gov.in</code> citation. We build strictly on verified tax law and official circulars.</p>
+    </div>
+    <div class="card">
+      <h3>Dual-citation framing</h3>
+      <p>Every article names the 1961 Act section, its 2025 Act successor, and the AY from which the change takes effect.</p>
+    </div>
+    <div class="card">
+      <h3>Honest review labels</h3>
+      <p>Badges are never blurred. The <em>Source verified</em> and <em>CA reviewed</em> badges are strictly gated and verifiable.</p>
+    </div>
+    <div class="card">
+      <h3>No paid editorial</h3>
+      <p>We do not accept guest posts, sponsorships, or paid placements. Our standards remain completely independent.</p>
+    </div>
+  </div>
 
-    <h2>What you can do here</h2>
-    <ul>
-      <li>Read the pillar guides: <a href="/fno-tax/">F&O tax</a>, <a href="/fno-loss/">F&O loss</a>, <a href="/fno-tax-audit/">F&O tax audit</a>, <a href="/fno-turnover/">F&O turnover</a>, <a href="/itr-3-for-traders/">ITR-3 for traders</a>.</li>
-      <li>Use the calculators: <a href="/tools/fno-turnover-calculator/">turnover</a>, <a href="/tools/fno-audit-checker/">audit</a>, <a href="/tools/fno-loss-set-off-checker/">loss set-off</a>, <a href="/tools/itr-3-vs-itr-4-checker/">ITR form selector</a>.</li>
-      <li>Browse the full <a href="/articles/">article library</a> or the <a href="/glossary/">glossary</a>.</li>
-      <li>Read our <a href="/faq/">FAQs</a> for the questions traders ask most.</li>
-    </ul>
+  <div class="section-head">
+    <h2 id="what-you-can-do">What you can do here</h2>
+    <span class="eyebrow">Explore the vault</span>
+  </div>
+  <div class="grid" style="margin-bottom: 40px;">
+    <a href="/fno-tax/" class="card">
+      <h3>Pillar Hubs</h3>
+      <p>Explore our deep-dives on F&O Tax, F&O Loss, Tax Audits, Turnover, and ITR-3 filings.</p>
+    </a>
+    <a href="/tools/fno-turnover-calculator/" class="card">
+      <h3>Interactive Tools</h3>
+      <p>Calculate your turnover, check audit applicability, and select the correct ITR forms.</p>
+    </a>
+    <a href="/articles/" class="card">
+      <h3>Article Library</h3>
+      <p>Read detailed, question-routed guides verified against official tax sources.</p>
+    </a>
+    <a href="/faq/" class="card">
+      <h3>Common FAQs</h3>
+      <p>Find straightforward answers to the most common tax questions asked by retail traders.</p>
+    </a>
+  </div>
 
-    <h2>What we are not</h2>
-    <ul>
-      <li>We are not a CA firm. We do not perform statutory audits or sign Form 26 / Form 3CA-3CD.</li>
-      <li>We are not a filing service. We do not file ITR-3 on your behalf.</li>
-      <li>We are not authorised representatives. We do not appear before the income-tax department on your behalf.</li>
-      <li>We are not a substitute for personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
+  <div class="section-head">
+    <h2 id="what-we-are-not">What we are not</h2>
+    <span class="eyebrow">Clear boundaries</span>
+  </div>
+  <div style="max-width: 800px; margin: 0 auto 40px; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.6; color: #181d26;">
+    <ul style="padding-left: 20px; margin-bottom: 20px; list-style-type: disc;">
+      <li style="margin-bottom: 10px;">We are not a CA firm. We do not perform statutory audits or sign Form 3CA-3CD.</li>
+      <li style="margin-bottom: 10px;">We are not a filing service. We do not file ITRs on your behalf.</li>
+      <li style="margin-bottom: 10px;">We are not authorised representatives. We do not appear before the tax department.</li>
+      <li style="margin-bottom: 10px;">We are not a substitute for personalised tax advice. Our content is educational guidance grounded in primary sources.</li>
     </ul>
+  </div>
 
-    <h2>Contact</h2>
-    <ul>
-      <li>Editorial enquiries and corrections: <a href="mailto:editorial@fnotax.com">editorial@fnotax.com</a></li>
-      <li>General contact: <a href="/contact/">/contact/</a></li>
-      <li>Methodology: <a href="/methodology/">/methodology/</a></li>
-      <li>Editorial board and standards: <a href="/about/editorial/">/about/editorial/</a></li>
-    </ul>
-  </article>
+  <div class="sig-row">
+    <section class="sig-card coral">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.85; margin-bottom:14px;">Contact</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Get in Touch</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        For editorial enquiries, corrections, or general feedback, email us at:
+        <strong>editorial@fnotax.com</strong> or visit our contact page.
+      </p>
+      <a href="/contact/" class="cta">Contact page</a>
+    </section>
+    <section class="sig-card cream">
+      <span style="display:inline-block; font-size:12px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:14px;">Standards</span>
+      <h2 style="font-size: 24px; margin: 0 0 12px; line-height: 1.2;">Editorial Board</h2>
+      <p style="font-size: 15px; line-height: 1.55; margin: 0 0 22px;">
+        Our team reviews every piece of content against strict citation requirements. Read our guidelines.
+      </p>
+      <a href="/about/editorial/" class="cta">Editorial Standards</a>
+    </section>
+  </div>
 </BaseLayout>
